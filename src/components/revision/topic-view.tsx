@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Star, BookOpen, Lightbulb, GitBranch, Scale, PenLine, Layers, Sparkles, MessageCircle, ChevronDown, AlertTriangle, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Star, BookOpen, Lightbulb, GitBranch, Scale, PenLine, Layers, Sparkles, MessageCircle, ChevronDown, AlertTriangle, CheckCircle2, ArrowLeft, MessageSquareText } from 'lucide-react';
 import type { TopicContent, Leveled } from '@/content/types';
 import type { DiagramSpec } from '@/content/diagrams/types';
 import type { TopicRef } from '@/content';
@@ -76,6 +76,7 @@ export function TopicView({ topic, content, diagrams, prev, next }: { topic: Top
             <Star className={cn('size-4', bookmarked && 'fill-amber-400 text-amber-400')} /> {bookmarked ? 'Saved' : 'Save'}
           </Button>
           <ButtonLink href={`/exams/new?topics=${topic.code}`} variant="secondary" size="sm"><Sparkles className="size-4" /> Practice questions</ButtonLink>
+          <ButtonLink href={`/tutor?topic=${topic.code}`} variant="ghost" size="sm"><MessageSquareText className="size-4" /> Ask the tutor</ButtonLink>
           <ButtonLink href={`/revision/flashcards?topic=${topic.code}`} variant="secondary" size="sm"><Layers className="size-4" /> Flashcards</ButtonLink>
           <ButtonLink href={`/tutor?topic=${topic.code}`} variant="secondary" size="sm"><MessageCircle className="size-4" /> Ask the tutor</ButtonLink>
         </div>

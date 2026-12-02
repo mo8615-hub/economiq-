@@ -24,6 +24,9 @@ export type UserPreferences = {
   reducedMotion?: boolean;
   explanationLevel?: 'simple' | 'standard' | 'advanced';
   targetGrade?: string;
+  revisionLevel?: 'simple' | 'standard' | 'advanced';
+  defaultDifficulty?: 'foundation' | 'standard' | 'challenging' | 'advanced';
+  dailyGoalMinutes?: number;
 };
 
 export const sessions = pgTable('sessions', {

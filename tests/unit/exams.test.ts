@@ -129,3 +129,30 @@ describe('marking safety rules', async () => {
     expect(resolveChoices(qs, { C: 'a' }, new Set(['b']))).toEqual({ C: 'a' });
   });
 });
+
+describe('analytics', async () => {
+  const { streak, dayKey, recommend, lastNDays } = await import('@/lib/analytics');
+  const now = new Date('2026-03-10T12:00:00Z');
+  const d = (offset: number) => { const x = new Date(now); x.setUTCDate(x.getUTCDate() - offset); return dayKey(x); };
+  it('counts consecutive days including today', () => expect(streak(new Set([d(0), d(1), d(2), d(4)]), now)).toBe(3));
+  it('keeps a streak alive before today’s session', () => expect(streak(new Set([d(1), d(2)]), now)).toBe(2));
+  it('is zero after a missed day', () => expect(streak(new Set([d(2), d(3)]), now)).toBe(0));
+  it('fills the activity window with zeros', () => {
+    const w = lastNDays(7, new Map([[d(0), 3]]), now);
+    expect(w).toHaveLength(7);
+    expect(w[6]).toEqual({ day: d(0), count: 3 });
+    expect(w.slice(0, 6).every((x) => x.count === 0)).toBe(true);
+  });
+  const topics = [{ code: '1.1.1', slug: '1-1-1', title: 'A' }, { code: '1.1.2', slug: '1-1-2', title: 'B' }];
+  it('recommends a first paper and the next topic for a new student, with no invented data', () => {
+    const r = recommend({ topicScores: {}, topicStatus: new Map(), openMistakes: [], dueCards: 0, markedAttempts: 0, allTopics: topics, categoryLabel: {} });
+    expect(r.map((x) => x.kind)).toEqual(['first-paper', 'not-started']);
+  });
+  it('prioritises weak exam topics only with enough evidence', () => {
+    const r = recommend({ topicScores: { '1.1.1': { awarded: 2, max: 10 }, '1.1.2': { awarded: 0, max: 4 } }, topicStatus: new Map([['1.1.1', 'learning'], ['1.1.2', 'revised']]), openMistakes: [{ category: 'weak_evaluation', topicCode: null, marksLost: 5 }], dueCards: 3, markedAttempts: 2, allTopics: topics, categoryLabel: { weak_evaluation: 'Weak evaluation' } });
+    expect(r[0]).toMatchObject({ kind: 'exam-weak', topicCode: '1.1.1' });
+    expect(r.some((x) => x.topicCode === '1.1.2' && x.kind === 'exam-weak')).toBe(false);
+    expect(r.map((x) => x.kind)).toContain('mistake');
+    expect(r.map((x) => x.kind)).toContain('flashcards');
+  });
+});

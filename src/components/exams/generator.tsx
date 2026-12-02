@@ -1,4 +1,5 @@
 'use client';
+import { useUser } from '@/components/shell/user-context';
 import { useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
@@ -37,11 +38,12 @@ const QTYPES: { id: QType; label: string }[] = [
 
 export function ExamGenerator() {
   const router = useRouter();
+  const user = useUser();
   const sp = useSearchParams();
   const preset = useMemo(() => (sp.get('topics') ?? '').split(',').filter(Boolean), [sp]);
   const status = useAiStatus();
   const [kind, setKind] = useState<Kind>(preset.length ? 'custom' : 'paper1');
-  const [difficulty, setDifficulty] = useState<Difficulty>('standard');
+  const [difficulty, setDifficulty] = useState<Difficulty>(user.preferences?.defaultDifficulty ?? 'standard');
   const [topics, setTopics] = useState<Set<string>>(new Set(preset));
   const [types, setTypes] = useState<Set<QType>>(new Set(['multiple-choice', 'calculation', 'explain', 'examine', 'evaluate']));
   const [totalMarks, setTotalMarks] = useState(40);
