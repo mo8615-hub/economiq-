@@ -96,3 +96,36 @@ describe('custom plan tariffs', async () => {
         }
   });
 });
+
+describe('marking safety rules', async () => {
+  const { normaliseMark, resolveChoices } = await import('@/lib/exams/marking-rules');
+  const base = { levelReached: null, assessment: '', strengths: [], lostMarks: [], improvements: [], improvedAnswer: '', examinerInsight: '', calculationCheck: null, diagramCheck: null, confidence: 'high' as const, needsReview: false, reviewReason: null };
+  const aoMax = { ao1: 2, ao2: 2, ao3: 3, ao4: 3 };
+  it('caps marks above the maximum and flags it', () => {
+    const r = normaliseMark({ ...base, awarded: 14, aoAwarded: { ao1: 2, ao2: 2, ao3: 5, ao4: 5 } }, { max: 10, aoMax, answer: 'x' });
+    expect(r.awarded).toBe(10);
+    expect(r.ao.ao1 + r.ao.ao2 + r.ao.ao3 + r.ao.ao4).toBe(10);
+    expect(r.flagged).toBe(true);
+  });
+  it('blank answers always score zero', () => {
+    const r = normaliseMark({ ...base, awarded: 4, aoAwarded: { ao1: 2, ao2: 2, ao3: 0, ao4: 0 } }, { max: 10, aoMax, answer: '   ' });
+    expect(r.awarded).toBe(0);
+    expect(Object.values(r.ao).every((v) => v === 0)).toBe(true);
+  });
+  it('reconciles AO split to the total without exceeding AO caps', () => {
+    const r = normaliseMark({ ...base, awarded: 7, aoAwarded: { ao1: 1, ao2: 1, ao3: 1, ao4: 0 }, lostMarks: [{ issue: 'x', category: 'weak_evaluation', topicCode: null, marksLost: 3 }] }, { max: 10, aoMax, answer: 'x' });
+    expect(r.ao.ao1 + r.ao.ao2 + r.ao.ao3 + r.ao.ao4).toBe(7);
+    for (const k of ['ao1', 'ao2', 'ao3', 'ao4'] as const) expect(r.ao[k]).toBeLessThanOrEqual(aoMax[k]);
+  });
+  it('flags low confidence and needsReview', () => {
+    const r = normaliseMark({ ...base, awarded: 5, aoAwarded: { ao1: 2, ao2: 2, ao3: 1, ao4: 0 }, confidence: 'low', needsReview: true, reviewReason: 'Partly illegible', lostMarks: [{ issue: 'x', category: 'weak_evaluation', topicCode: null, marksLost: 5 }] }, { max: 10, aoMax, answer: 'x' });
+    expect(r.flagged).toBe(true);
+    expect(r.flagReason).toMatch(/illegible/);
+  });
+  it('resolves unchosen essay groups to the answered question', () => {
+    const qs = [{ id: 'a', choiceGroup: 'C' }, { id: 'b', choiceGroup: 'C' }, { id: 'c', choiceGroup: null }];
+    expect(resolveChoices(qs, {}, new Set(['b']))).toEqual({ C: 'b' });
+    expect(resolveChoices(qs, {}, new Set())).toEqual({ C: 'a' });
+    expect(resolveChoices(qs, { C: 'a' }, new Set(['b']))).toEqual({ C: 'a' });
+  });
+});
