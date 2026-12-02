@@ -2015,3 +2015,424 @@ Evaluation: the impact depends on the elasticity of demand for labour – if lab
       { id: '3.5.3-f8', front: 'Name three current labour market issues.', back: 'Gig economy/zero-hours contracts; skills shortages; automation; migration; pay gaps; real wage squeeze.' },
     ],
   },
+  // ───────────────────────────── 3.6.1 Government intervention ─────────────────────────────
+  {
+    code: '3.6.1',
+    specOutcomes: [
+      { ref: 'a', text: "Explain how and why the government controls mergers, e.g. the CMA investigating and blocking or attaching conditions to mergers that would substantially lessen competition." },
+      { ref: 'b', text: "Explain the tools used to control monopolies: price regulation (e.g. RPI − X price caps), profit regulation (rate-of-return), quality standards and performance targets." },
+      { ref: 'c', text: "Explain policies to promote competition and contestability: helping small businesses, deregulation, competitive tendering for government contracts, and privatisation." },
+      { ref: 'd', text: "Explain how government protects suppliers and employees, by restricting the buying (monopsony) power of firms and by nationalisation." },
+    ],
+    summary: "Governments intervene in markets to limit the abuse of market power and to make markets more competitive. Tools include merger control by the CMA, regulation of monopolies through price caps, profit limits, quality standards and performance targets, pro-competition policies such as deregulation and privatisation, and measures to protect suppliers and workers.",
+    knowledge: {
+      notes: {
+        simple: `When a few big firms control a market, they may charge high prices, offer poor service or squeeze suppliers and workers. The government can step in. The **Competition and Markets Authority (CMA)** can stop mergers that would reduce competition too much. Industry **regulators** such as Ofgem (energy), Ofwat (water) and Ofcom (communications) can cap prices, limit profits, set quality standards and set targets (e.g. for train punctuality or water leaks). The government can also make markets more competitive: helping small businesses start up, removing unnecessary rules (**deregulation**), letting private firms bid for public contracts (**competitive tendering**) and selling state-owned firms (**privatisation**). To protect suppliers and workers it can limit the buying power of large firms, or even take an industry into public ownership (**nationalisation**).`,
+        standard: `**(a) Merger control.** In the UK, the CMA reviews mergers that meet turnover or share-of-supply thresholds (a combined share of supply of 25% or more is a key test). It applies a 'substantial lessening of competition' (SLC) test. Phase 1 is an initial review; if concerns arise, a detailed Phase 2 investigation follows. Outcomes: clearance, clearance with remedies (e.g. selling off stores or brands – structural remedies – or behavioural commitments), or prohibition. Rationale: horizontal mergers raise concentration, increasing the risk of higher prices and reduced choice; but mergers may also generate economies of scale, so the CMA weighs efficiencies.
+
+**(b) Controlling monopolies.**
+• **Price regulation:** the RPI − X (or CPI − X) formula allows regulated prices to rise by inflation minus an efficiency factor X, set by the regulator for a period (often five years). If the firm cuts costs faster than X it keeps the extra profit, giving an incentive for efficiency. RPI + K in water allows for investment. The Ofgem energy price cap (from 2019) limits default tariffs.
+• **Profit regulation (rate-of-return):** limits profits to a set percentage return on capital employed. Ensures prices are not excessive but weakens incentives to cut costs and encourages over-investment in capital (gold-plating).
+• **Quality standards:** minimum standards (e.g. Royal Mail's universal service obligation; drinking water quality) prevent firms cutting costs by lowering quality under a price cap.
+• **Performance targets:** targets for punctuality, leakage, complaints or connection times, with penalties or rewards attached.
+
+**(c) Promoting competition and contestability.**
+• **Promoting small businesses:** start-up loans, tax reliefs (small business rate relief), simplified regulation and access to finance (British Business Bank) increase the number of potential entrants.
+• **Deregulation:** removing legal barriers to entry, e.g. bus deregulation outside London (1986), opening telecoms and energy supply to competition.
+• **Competitive tendering:** private firms bid for contracts to provide public services (e.g. refuse collection, rail franchises), introducing competition 'for the market' where competition 'in the market' is impossible.
+• **Privatisation:** transferring state-owned firms to the private sector (e.g. BT 1984, British Gas 1986), introducing the profit motive and, where combined with deregulation, competition.
+
+**(d) Protecting suppliers and employees.**
+• **Restricting monopsony power:** codes of practice and adjudicators (e.g. the Groceries Code Adjudicator), prompt-payment rules, minimum wages and support for collective bargaining.
+• **Nationalisation:** taking firms or industries into public ownership, e.g. to protect strategic services, jobs or supply chains, or when private operators fail (rail franchises returned to public operation).`,
+        advanced: `Each form of intervention involves trade-offs between allocative efficiency, productive efficiency and investment. Price caps (developed by Stephen Littlechild for BT) were designed to overcome the poor incentives of rate-of-return regulation, but they require the regulator to estimate the efficiency gains achievable – an information problem – and periodic resets can turn price-cap regulation into de facto profit regulation. Setting X too low leaves excessive profits; too high may deter investment, as debates over underinvestment and high debt levels in the privatised water industry illustrate.
+
+Merger control faces the 'counterfactual' problem: the CMA must predict market outcomes with and without the merger, including dynamic effects on innovation; global tech acquisitions of nascent rivals ('killer acquisitions') are particularly hard to assess. Privatisation's benefits depend largely on whether it introduces competition – a privatised monopoly may simply replace public with private monopoly, requiring regulation. Nationalisation can address natural monopoly and externalities and allow social objectives, but risks X-inefficiency, political interference and soft budget constraints. The optimal mix varies by industry – structure (natural monopoly or contestable?), information, and institutional capacity of regulators all matter.`,
+      },
+      definitions: [
+        { term: 'Competition and Markets Authority (CMA)', definition: 'The UK\'s principal competition authority, responsible for investigating mergers, markets and anti-competitive behaviour.' },
+        { term: 'Substantial lessening of competition (SLC)', definition: 'The test used by the CMA to decide whether a merger or market feature is harmful to competition.' },
+        { term: 'RPI − X price cap', definition: 'A form of price regulation where a firm\'s prices can rise by no more than the rate of inflation (RPI) minus an efficiency factor X set by the regulator.' },
+        { term: 'Rate-of-return regulation', definition: 'Regulation that limits a firm\'s profits to a set percentage return on its capital employed.' },
+        { term: 'Deregulation', definition: 'The removal of rules and legal barriers that restrict entry or competition in a market.' },
+        { term: 'Competitive tendering', definition: 'Inviting private firms to bid for the right to provide a good or service on behalf of the government, usually awarded to the best-value bid.' },
+        { term: 'Privatisation', definition: 'The transfer of ownership of assets or firms from the public sector to the private sector.' },
+        { term: 'Nationalisation', definition: 'The transfer of ownership of firms or industries from the private sector to the public sector.' },
+      ],
+      theories: [
+        { name: 'Incentive (price-cap) regulation', explanation: 'By fixing prices for a period, RPI − X lets firms keep the profit from cost savings beyond X, encouraging productive efficiency while protecting consumers from excessive prices.' },
+        { name: 'Competition for the market (Demsetz)', explanation: 'Where only one firm can efficiently supply, competition can be introduced by auctioning the right to supply – the basis of franchising and competitive tendering.' },
+        { name: 'Public interest theory of regulation', explanation: 'Regulation is introduced to correct market failures such as monopoly power and improve social welfare.' },
+      ],
+      equations: [
+        { name: 'Price-cap formula', formula: 'Maximum % price change = RPI − X', notes: 'E.g. RPI 4%, X 1% → prices can rise by at most 3%. If X > RPI, prices must fall in nominal terms.' },
+        { name: 'Water price formula', formula: 'Maximum % price change = RPI + K', notes: 'K is an adjustment allowing for required investment (can be positive or negative).' },
+        { name: 'Rate of return', formula: 'Rate of return = profit ÷ capital employed × 100', notes: 'Profit regulation caps this percentage.' },
+      ],
+      assumptions: [
+        'Regulators have sufficient information about firms\' costs and demand.',
+        'Firms respond to incentives (profit maximisation).',
+        'Regulators act in the public interest and are not captured.',
+        'Greater competition generally improves outcomes for consumers.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `A price cap like RPI − X says: 'you can raise prices by inflation, minus a bit'. To make more profit, the firm must cut its costs faster than required – which is good for efficiency. Profit caps stop excessive profits but give firms little reason to save money, as any savings would push them over the limit. Quality standards and targets stop firms from cutting corners. Opening markets to new firms is often better than regulating, because competition forces firms to improve on their own.`,
+        standard: `**How merger control works:** suppose two of the four largest firms in a market propose to merge. The CR4 and combined share rise, and the merged firm faces less competitive pressure. Using the monopoly model, the merged firm may restrict output and raise price (P > MC), causing a deadweight loss. The CMA would weigh this against claimed efficiency gains (economies of scale lowering MC) and the potential for entry. It might allow the merger only if the firms sell overlapping stores or brands to a rival (a structural remedy).
+
+**How RPI − X works:** with RPI at 3% and X at 2%, the firm can raise prices by only 1%. Real prices fall by 2% a year. If the firm cuts real costs by 4% a year, its profit rises, which it keeps until the next price review. Consumers gain through lower real prices; at review, X is reset to pass gains on.
+
+**Why combine price caps with quality standards and targets:** a firm under a price cap can raise profit by cutting quality (fewer staff, less maintenance). Quality standards and performance targets, enforced by fines, prevent this.
+
+**How privatisation and deregulation promote competition:** private ownership introduces a profit motive and shareholder pressure to cut costs, reducing X-inefficiency. Deregulation removes barriers so new firms can enter, increasing contestability. Competitive tendering introduces bidding competition, lowering the cost of public services.
+
+**Protecting suppliers and employees:** codes of practice limit unfair practices by powerful buyers; minimum wages and support for unions counter employer monopsony; nationalisation can protect jobs and supply where private provision has failed, though at a cost to taxpayers.`,
+        advanced: `Interventions interact: privatisation without competition requires heavy regulation, while competition reduces the need for regulation. Regulators increasingly use 'yardstick competition' – comparing the performance of regional monopolies (e.g. water companies) to set targets and X factors – to overcome information asymmetry. Behavioural remedies in mergers are cheaper but require ongoing monitoring, while structural remedies are cleaner but may lose efficiencies. Nationalisation and privatisation are as much political as economic choices, involving judgements about public accountability, distribution of gains, and the state's capacity to run businesses efficiently.`,
+      },
+      steps: [
+        'Identify the source of market power or failure (merger, monopoly, monopsony, lack of entry).',
+        'Choose the appropriate intervention (merger control, price/profit regulation, quality/targets, pro-competition, protection).',
+        'Explain the mechanism by which the intervention changes firms\' incentives or market structure.',
+        'Analyse the expected effects on price, output, efficiency and quality, using diagrams where useful.',
+        'Consider unintended consequences and information problems.',
+        'Evaluate against alternative interventions and the industry context.',
+      ],
+      examples: [
+        { title: 'Ofgem energy price cap', body: 'Since 2019 Ofgem has set a cap on the unit rates and standing charges that energy suppliers can charge households on default tariffs in Great Britain.', kind: 'real-world' },
+        { title: 'Privatisation of BT and British Gas', body: 'BT was privatised in 1984 and British Gas in 1986; both were initially regulated with price caps, and competition was later introduced into telecoms and gas supply.', kind: 'real-world' },
+        { title: 'Bus deregulation', body: 'The Transport Act 1985 deregulated local bus services outside London from 1986, allowing operators to enter routes freely.', kind: 'real-world' },
+        { title: 'Rail returned to public operation', body: 'When private operators of some rail franchises (e.g. the East Coast main line in 2018) failed, services were taken over by government-owned operators, an example of nationalisation as a last resort.', kind: 'real-world' },
+        { title: 'Price cap calculation', body: 'If RPI = 5% and X = 2%, regulated prices can rise by at most 3%. If the firm cuts its costs by 4% in real terms, it earns extra profit until the next review. (Illustrative figures.)', kind: 'illustrative' },
+      ],
+      diagrams: ['monopoly', 'consumer-producer-surplus', 'maximum-price', 'monopsony'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Blocking a merger protects consumers', steps: [
+          'Two large rivals propose a horizontal merger, increasing concentration.',
+          'The merged firm would face less competition and a less elastic demand curve.',
+          'It could raise price above MC and restrict output, reducing consumer surplus.',
+          'The CMA applies the SLC test and blocks the merger or requires divestments.',
+          'Competition is maintained, keeping prices lower and preserving choice – though potential scale economies are forgone.',
+        ] },
+        { title: 'RPI − X incentivises efficiency', steps: [
+          'The regulator sets a price cap of RPI − X for five years.',
+          'Prices fall in real terms by X% each year.',
+          'The firm can raise profit only by cutting costs faster than X.',
+          'Managers have an incentive to reduce X-inefficiency and innovate.',
+          'At the next review, X is reset so consumers share the efficiency gains.',
+        ] },
+        { title: 'Privatisation and competition', steps: [
+          'A state-owned monopoly is sold to private shareholders.',
+          'Profit motive and the threat of takeover pressure managers to cut costs.',
+          'If combined with deregulation, new firms enter, increasing competition.',
+          'Prices fall and quality and innovation improve.',
+          'But if the firm remains a monopoly, regulation is required to prevent exploitation.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, price caps and merger prohibitions protect consumers immediately. In the long run, their effectiveness depends on incentives: an overly tight cap may deter investment, reducing quality and capacity; a generous cap allows excessive profits. Privatisation and deregulation take years to generate competitive entry, and early gains may come mostly from cost-cutting. Nationalisation can stabilise a failing service quickly but may lead to long-run X-inefficiency without competitive pressure.`,
+      microMacroLinks: [
+        'Links to 3.4.5 monopoly and 3.4.4 oligopoly: intervention aims to reduce deadweight loss and anti-competitive behaviour.',
+        'Links to 3.4.7 contestability: deregulation and competitive tendering increase the threat of entry.',
+        'Links to 3.6.2 impact of intervention: regulatory capture and asymmetric information limit effectiveness.',
+        'Links to 1.4.2 government failure: regulation can produce unintended consequences and information gaps.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Information asymmetry', body: 'Regulators know less about costs than firms, so setting X, profit limits or targets accurately is difficult.' },
+        { title: 'Investment incentives', body: 'Tight price caps may reduce investment and quality; rate-of-return regulation may encourage over-investment.' },
+        { title: 'Merger efficiencies', body: 'Blocking mergers may prevent economies of scale or the rescue of failing firms; the CMA must weigh SLC against efficiencies.' },
+        { title: 'Privatisation without competition', body: 'Replacing a public monopoly with a private one may raise profits rather than efficiency unless combined with competition and regulation.' },
+        { title: 'Costs of nationalisation', body: 'Public ownership may protect jobs and services but risks X-inefficiency, political interference and burdens on taxpayers.' },
+        { title: 'Regulatory capture', body: 'Regulators may come to serve the interests of the firms they regulate.' },
+      ],
+      stakeholders: [
+        { group: 'Consumers', impact: 'Lower prices, better quality and more choice if intervention works; may face higher prices if investment is underfunded.' },
+        { group: 'Regulated firms/shareholders', impact: 'Lower profits and compliance costs; incentives to be efficient.' },
+        { group: 'Employees', impact: 'Privatisation and tendering may bring job losses or worse conditions; nationalisation may protect jobs.' },
+        { group: 'Suppliers', impact: 'Protected from abuse of buyer power through codes and adjudicators.' },
+        { group: 'Taxpayers/government', impact: 'Privatisation raises revenue; nationalisation and regulation have costs.' },
+      ],
+      limitations: [
+        'Assumes regulators act in the public interest and have adequate information.',
+        'Effects depend heavily on industry structure (natural monopoly or contestable).',
+        'Political objectives may conflict with economic efficiency.',
+      ],
+      advanced: `A top-band answer matches the policy to the problem: natural monopolies need regulation of price and quality (or public ownership), contestable markets need lower barriers, and concentrated oligopolies need merger and anti-cartel enforcement. It evaluates each tool's incentive effects, information requirements and risk of government failure, and recognises that the best outcomes usually come from combining competition with proportionate regulation.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.6.1-q1', question: 'A regulated water company faces a price cap of RPI − X. RPI is 4% and X is set at 1.5%. Calculate the maximum percentage price increase and explain one advantage of this form of regulation.', marks: 4, commandWord: 'Calculate',
+          modelAnswer: `Maximum price increase = RPI − X = 4% − 1.5% = 2.5%. One advantage is that it gives the firm an incentive to be productively efficient. Because the price is fixed for the period of the cap, if the firm cuts its costs by more than X it keeps the extra profit. This encourages managers to reduce X-inefficiency, while consumers benefit from prices falling in real terms by 1.5% a year.`,
+          markScheme: ['1 mark: correct method RPI − X.', '1 mark: correct answer 2.5%.', '1 mark: identifies an advantage (efficiency incentive / real price falls / simplicity).', '1 mark: explanation of the advantage.'],
+          examinerTip: 'Show the formula, then interpret the result in real terms.',
+        },
+        {
+          id: '3.6.1-q2', question: 'Assess the effectiveness of privatisation as a means of promoting competition.', marks: 12, commandWord: 'Assess',
+          modelAnswer: `Privatisation is the transfer of firms or assets from the public to the private sector, e.g. BT in 1984 and British Gas in 1986.
+
+Privatisation can promote competition in several ways. First, it introduces the profit motive: private shareholders demand returns, so managers have an incentive to cut costs and reduce X-inefficiency, which state-owned firms with soft budget constraints may lack. Second, privatised firms face the threat of takeover if they perform poorly, increasing pressure to be efficient. Third, privatisation is often combined with deregulation, allowing new firms to enter the industry; for example, in telecoms, competition from new entrants drove down prices and increased innovation. Increased competition moves price closer to MC and improves allocative efficiency.
+
+However, privatisation does not in itself create competition. If a natural monopoly such as a water network is privatised, a public monopoly simply becomes a private monopoly, which may set P > MC and earn supernormal profit. This is why regulators such as Ofwat were created. Moreover, some privatised industries have become highly concentrated through mergers, while profits have been paid out as dividends rather than invested. In rail, some franchises failed and were returned to public operation.
+
+Evaluation: the effectiveness of privatisation depends on the structure of the industry. Where the industry is contestable (telecoms, energy supply), privatisation with deregulation has increased competition significantly. Where it is a natural monopoly (water, rail infrastructure), privatisation has not created competition and has required extensive regulation, whose success is debated. Overall, privatisation is effective in promoting competition only when combined with measures to lower barriers to entry.`,
+          markScheme: ['KAA L3 (6–8): definition; profit motive; takeover threat; deregulation enabling entry; link to efficiency and prices; UK examples.', 'KAA L2 (3–5): some analysis.', 'KAA L1 (1–2): basic knowledge.', 'Evaluation L2 (3–4): natural monopoly – private monopoly; need for regulation; concentration/mergers; underinvestment; depends on industry structure; judgement.', 'Evaluation L1 (1–2): unsupported.'],
+          examinerTip: 'Distinguish between change of ownership and introduction of competition – the strongest point of evaluation.',
+        },
+        {
+          id: '3.6.1-q3', question: 'Evaluate the methods a government could use to control the behaviour of firms with monopoly power.', marks: 25, commandWord: 'Evaluate',
+          modelAnswer: `A firm with monopoly power can set price above marginal cost, restricting output and causing a deadweight welfare loss. It may also be X-inefficient and offer poor quality because consumers lack alternatives. The government can respond through merger control, regulation of prices, profits, quality and performance, and policies to promote competition or public ownership.
+
+**Merger control.** The CMA can prevent firms gaining monopoly power in the first place by investigating mergers that would cause a substantial lessening of competition. Blocking or imposing divestments maintains the number of competitors and keeps prices closer to the competitive level. However, it is preventative – it does not address existing monopolies – and may block mergers that would generate economies of scale and lower costs. Predicting the counterfactual is difficult.
+
+**Price regulation.** An RPI − X price cap directly limits the price a monopolist can charge. On a monopoly diagram, a cap below the profit-maximising price but above AC makes AR horizontal at the cap up to the demand curve, so the firm increases output and the deadweight loss shrinks. The cap also incentivises efficiency, since the firm keeps cost savings beyond X. However, the regulator needs accurate information on costs; if X is too low, the firm earns excessive profits; if too high, it may underinvest, reducing quality and long-term capacity – concerns raised in the UK water sector.
+
+**Profit regulation.** Limiting the rate of return prevents excessive profits. But it removes the incentive to cut costs, since savings cannot be kept, and encourages firms to inflate their capital base. It may also encourage X-inefficiency.
+
+**Quality standards and performance targets.** These prevent firms from raising profits by cutting quality under a price cap, e.g. targets for water leakage or rail punctuality, backed by fines. However, targets may distort behaviour – firms focus on what is measured – and penalties may be passed on to consumers through higher prices in future reviews.
+
+**Promoting competition.** Deregulation, privatisation with entry, and competitive tendering reduce monopoly power at its source by making markets contestable. Competition is self-enforcing and avoids the information problems of regulation. But where there is a natural monopoly, competition in the market is impossible or wasteful, so regulation or competition for the market (franchising) is needed.
+
+**Nationalisation.** Public ownership allows the government to set prices at P = MC or P = AC and pursue social objectives. However, it can suffer from X-inefficiency, political interference and limited investment due to fiscal constraints.
+
+**Overall evaluation.** All regulation faces asymmetric information and the risk of regulatory capture, where regulators become too close to the industry. The best method depends on the type of monopoly. For natural monopolies, price-cap regulation combined with quality standards and performance targets is likely to be most effective, perhaps strengthened with yardstick comparisons between regional firms. For monopolies protected by artificial barriers, promoting competition through deregulation and enforcement against anti-competitive behaviour is preferable because it tackles the root cause. Merger control is essential to prevent new monopolies forming.
+
+**Conclusion.** There is no single best method. Policies that increase competition are generally preferable because they avoid information problems, but where competition is not feasible, price caps backed by quality standards provide the best balance between protecting consumers and preserving incentives for efficiency and investment.`,
+          markScheme: ['KAA L4 (13–16): analysis of at least three methods with mechanisms and diagrams (price cap on monopoly diagram); clear links to efficiency, price and quality; UK examples (CMA, Ofwat, Ofgem).', 'KAA L3 (9–12): good analysis of two or more methods.', 'KAA L2 (5–8): descriptive.', 'KAA L1 (1–4): basic knowledge.', 'Evaluation L3 (7–9): information asymmetry; regulatory capture; investment incentives; target distortion; natural monopoly vs artificial barriers; prioritised conclusion.', 'Evaluation L2 (4–6): some evaluation.', 'Evaluation L1 (1–3): generic.'],
+          examinerTip: 'Evaluate each method in turn, then make an overall judgement that depends on the type of monopoly.',
+        },
+      ],
+      examinerAdvice: [
+        'Use the exact names of UK bodies: CMA, Ofgem, Ofwat, Ofcom, ORR, Groceries Code Adjudicator.',
+        'Show RPI − X calculations clearly and explain the incentive effect.',
+        'Distinguish privatisation (ownership) from deregulation (removing barriers).',
+        'Link each policy back to market failure: P > MC, X-inefficiency, abuse of buyer power.',
+      ],
+      commonMistakes: [
+        'Assuming privatisation automatically creates competition.',
+        'Confusing price regulation with profit regulation.',
+        'Writing that the CMA blocks all mergers above 25% market share – it applies the SLC test.',
+        'Ignoring the incentive problems of rate-of-return regulation.',
+        'Treating nationalisation as costless for taxpayers.',
+      ],
+    },
+    flashcards: [
+      { id: '3.6.1-f1', front: 'Which UK body controls mergers?', back: 'The Competition and Markets Authority (CMA), using the substantial lessening of competition test.' },
+      { id: '3.6.1-f2', front: 'What is RPI − X?', back: 'A price cap allowing prices to rise by inflation minus an efficiency factor X.' },
+      { id: '3.6.1-f3', front: 'Main advantage of price-cap regulation?', back: 'Firms keep cost savings beyond X, so incentive to be efficient.' },
+      { id: '3.6.1-f4', front: 'Main drawback of rate-of-return regulation?', back: 'Weak incentive to cut costs; encourages over-investment in capital.' },
+      { id: '3.6.1-f5', front: 'Why are quality standards needed with price caps?', back: 'To stop firms raising profit by cutting quality.' },
+      { id: '3.6.1-f6', front: 'Four ways to promote competition (spec)?', back: 'Support small businesses; deregulation; competitive tendering; privatisation.' },
+      { id: '3.6.1-f7', front: 'How can government restrict monopsony power?', back: 'Codes of practice/adjudicators (e.g. Groceries Code Adjudicator), minimum wages, prompt payment rules.' },
+      { id: '3.6.1-f8', front: 'Give one argument for and one against nationalisation.', back: 'For: protects strategic services/jobs, can price at P = MC. Against: X-inefficiency, political interference, cost to taxpayers.' },
+    ],
+  },
+  // ───────────────────────────── 3.6.2 The impact of government intervention ─────────────────────────────
+  {
+    code: '3.6.2',
+    specOutcomes: [
+      { ref: 'a', text: "Analyse how government intervention in markets affects prices, firms' profits, efficiency, product and service quality, and consumer choice." },
+      { ref: 'b', text: "Explain why government intervention may fail to achieve its aims, focusing on regulatory capture (regulators acting in firms' interests) and asymmetric information (regulators knowing less than the firms they regulate)." },
+    ],
+    summary: "Competition policy and regulation aim to lower prices, limit excessive profits, raise efficiency and improve quality and choice – but the results depend on design and context. Regulatory capture and asymmetric information mean intervention can fall short or even make outcomes worse.",
+    knowledge: {
+      notes: {
+        simple: `When the government steps into markets – for example by capping energy prices or blocking a merger – it wants lower **prices**, fair **profits**, more **efficiency**, better **quality** and more **choice** for consumers. Often this works: price caps can stop firms overcharging, and opening markets to competition can give consumers more options. But there are also problems. A price cap set too low may cause firms to cut investment or quality, or even go bust. Regulators often know less than the firms about their costs (**asymmetric information**), so they may set the wrong rules. Over time regulators may also become too friendly with the industry they are meant to control (**regulatory capture**).`,
+        standard: `**Impact on prices:** price caps and competition reduce prices towards cost, raising consumer surplus. However, a cap that is too tight can cause supplier exit, reducing competition and leading to higher prices later; regulated firms may also raise unregulated prices.
+
+**Impact on profit:** regulation reduces supernormal profit, transferring surplus to consumers. Under RPI − X, efficient firms can still earn higher profits by beating X. Excessively low profits can deter investment and raise the cost of capital; excessively high profits signal a generous regime.
+
+**Impact on efficiency:** price caps encourage productive efficiency and reduce X-inefficiency; lower prices improve allocative efficiency (P moves towards MC). Profit regulation weakens incentives for cost control. Merger control may preserve competition but prevent economies of scale. Dynamic efficiency depends on whether regulated profits allow investment.
+
+**Impact on quality:** under price caps firms may cut quality to protect profit unless quality standards and targets are enforced. Competition from deregulation and privatisation can improve quality and innovation (e.g. telecoms), but sometimes leads to fragmented services.
+
+**Impact on choice:** deregulation, support for small businesses and blocking mergers increase the number of suppliers and products. However, regulation can raise compliance costs and act as a barrier to entry, reducing choice; and price caps can reduce the range of tariffs offered.
+
+**Limits to intervention:**
+• **Regulatory capture:** regulators come to act in the interests of the industry rather than consumers – through close relationships, the 'revolving door' of staff between regulator and industry, reliance on industry data and expertise, and lobbying. Result: lenient caps, weak enforcement, excessive profits.
+• **Asymmetric information:** firms know more about their costs, efficiency potential and demand than regulators. Firms may overstate costs to obtain a generous cap or understate potential efficiency gains. Regulators may set the cap too loose (excess profit) or too tight (underinvestment, exit).
+Other limits include unintended consequences, high administrative and compliance costs, time lags and political interference – all forms of government failure.`,
+        advanced: `Stigler's 'capture' theory argues that regulation is acquired by the industry and designed primarily for its benefit; the concentrated benefits to firms outweigh diffuse benefits to individual consumers, so firms lobby more effectively. Public choice theory extends this: regulators may pursue their own objectives (budget, reputation, avoiding blame) rather than welfare. Solutions include fixed-term appointments, transparency, consumer representation (e.g. Citizens Advice), and limits on the revolving door.
+
+Asymmetric information is a principal–agent problem. Incentive regulation (price caps with menus of options, yardstick competition comparing similar firms, benchmarking) is designed to elicit information and reward genuine efficiency. However, periodic resets that claw back gains reduce incentives in the final years of a regulatory period, and firms may defer cost reductions until after a review – the 'ratchet effect'.
+
+The overall impact of intervention should be judged against realistic alternatives: imperfect regulation may still be better than unregulated monopoly. Equally, market failure is not a sufficient justification if government failure would be larger. Recent UK debates – the collapse of numerous energy suppliers in 2021–22 under the price cap, and criticism of the water industry's investment record and debt – show how design choices interact with external shocks and financial structures to produce outcomes regulators did not intend.`,
+      },
+      definitions: [
+        { term: 'Regulatory capture', definition: 'When a regulator comes to act in the interests of the firms it regulates rather than in the interests of consumers or society.' },
+        { term: 'Asymmetric information', definition: 'A situation in which one party (e.g. a regulated firm) has more or better information than another (e.g. the regulator).' },
+        { term: 'Government failure', definition: 'When government intervention leads to a net welfare loss or a less efficient allocation of resources than before.' },
+        { term: 'Compliance costs', definition: 'The costs incurred by firms in meeting regulatory requirements, such as reporting and administration.' },
+        { term: 'Yardstick competition', definition: 'A regulatory method that compares the performance of similar regulated firms to set targets and price controls.' },
+        { term: 'Unintended consequences', definition: 'Outcomes of a policy that were not foreseen or intended by policymakers.' },
+        { term: 'Revolving door', definition: 'The movement of staff between regulatory bodies and the industries they regulate, which may contribute to capture.' },
+      ],
+      theories: [
+        { name: 'Capture theory (Stigler)', explanation: 'Industries acquire regulation and shape it for their own benefit because they have concentrated interests and resources to lobby.' },
+        { name: 'Principal–agent problem', explanation: 'The regulator (principal) cannot fully observe the firm\'s (agent\'s) costs and effort, so the firm can exploit its information advantage.' },
+        { name: 'Public choice theory', explanation: 'Politicians and regulators act in their own self-interest, which may lead to decisions that do not maximise social welfare.' },
+      ],
+      equations: [
+        { name: 'Price-cap formula', formula: 'Maximum % price change = RPI − X', notes: 'Impact on prices and profit depends on whether X is set accurately – asymmetric information makes this difficult.' },
+        { name: 'Deadweight loss (welfare measure)', formula: 'DWL ≈ ½ × (P − MC) × (Qc − Qm)', notes: 'Intervention that moves P towards MC and Q towards Qc reduces deadweight loss (for linear curves).' },
+      ],
+      assumptions: [
+        'Regulators intend to maximise social welfare (before considering capture).',
+        'Firms respond to incentives created by regulation.',
+        'Regulators can observe at least some measures of performance.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `Imagine a referee who knows less about the rules than the players and is friends with one team. That is what asymmetric information and regulatory capture look like. Even with good intentions, a regulator might set a price cap based on costs the firm has exaggerated, so the firm still makes big profits. Or the regulator might go easy on fines to keep good relations. So intervention can improve markets but rarely achieves perfect results.`,
+        standard: `**Diagram – effect of a price cap on a monopolist:** without intervention, the monopolist sets output where MC = MR, at price Pm. If the regulator sets a maximum price Pc below Pm (ideally where AR = MC), the firm's AR curve becomes horizontal at Pc up to the demand curve, so MR = Pc over that range. The firm now maximises profit by producing more (where MC = Pc), so price falls, output rises, consumer surplus increases, supernormal profit falls and deadweight loss shrinks. If the cap is set below AC, the firm makes a loss and may exit in the long run or cut investment and quality.
+
+**How asymmetric information undermines this:** the regulator needs to know MC and AC to set Pc. The firm has an incentive to overstate its costs so that the cap is generous. If the regulator relies on the firm's own data, the cap may be set too high, leaving excessive profits. Conversely, if the regulator underestimates necessary costs, investment may fall.
+
+**How capture undermines this:** if the regulator is captured, it may set lenient caps, accept weak performance, and impose small penalties. Outcomes look like unregulated monopoly with added administrative costs.
+
+**Impact on choice and quality:** strict regulation may cause small suppliers to exit, reducing choice. Quality may suffer when firms protect margins under a cap. On the other hand, deregulation and merger control maintain more suppliers and stimulate innovation.`,
+        advanced: `The net impact of intervention depends on a comparison of imperfect alternatives. Policymakers can reduce capture through institutional design – independence, transparency, consumer panels and rotation of officials – and reduce information asymmetry through benchmarking, independent audits and incentive schemes. But these add complexity and cost. Moreover, intervention is often reactive: rules are tightened after failures (e.g. stricter financial resilience requirements on energy suppliers after many exits in 2021–22), suggesting that regulation evolves through learning. A sophisticated judgement weighs the size of the market failure, the likely scale of government failure and the availability of more competitive solutions.`,
+      },
+      steps: [
+        'Identify the intervention and its objective (lower prices, curb profit, raise quality).',
+        'Analyse the expected impact on prices, profit, efficiency, quality and choice in turn.',
+        'Use a monopoly diagram with a price cap to show changes in output, surplus and deadweight loss.',
+        'Identify possible unintended consequences (underinvestment, exit, quality cuts).',
+        'Apply regulatory capture and asymmetric information as limits.',
+        'Reach a judgement comparing outcomes with and without intervention.',
+      ],
+      examples: [
+        { title: 'Energy supplier failures', body: 'In 2021–22, a large number of smaller UK energy suppliers failed when wholesale gas prices surged while retail prices were limited by the Ofgem price cap, reducing consumer choice and leading Ofgem to strengthen financial resilience rules.', kind: 'real-world' },
+        { title: 'Water industry criticism', body: 'The privatised water companies in England and Wales, regulated by Ofwat, have faced sustained criticism over sewage discharges, investment levels and high debt, prompting debate about whether regulation has been effective or captured.', kind: 'real-world' },
+        { title: 'Telecoms competition', body: 'Liberalisation and regulation of UK telecoms, including Ofcom requiring access to Openreach\'s network, increased choice of broadband and mobile providers.', kind: 'real-world' },
+        { title: 'Asymmetric information example', body: 'A regulated firm claims it needs £100m a year for maintenance; its true efficient cost is £80m. If the regulator accepts the claim, the cap is set too high and the firm earns an extra £20m a year. (Illustrative figures.)', kind: 'illustrative' },
+      ],
+      diagrams: ['monopoly', 'maximum-price', 'consumer-producer-surplus'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Effective price cap increases welfare', steps: [
+          'A regulator sets a maximum price below the monopoly price but at or above AC.',
+          'The firm\'s MR becomes equal to the capped price over the relevant range.',
+          'The firm increases output to where MC equals the capped price.',
+          'Price falls and output rises, increasing consumer surplus and reducing deadweight loss.',
+          'Supernormal profit falls but the firm still covers its costs and remains in the market.',
+        ] },
+        { title: 'Regulatory capture leads to poor outcomes', steps: [
+          'Regulators rely on industry expertise and staff move between regulator and industry.',
+          'Regulators begin to share the industry\'s perspective and priorities.',
+          'Price caps are set generously and penalties for poor performance are weak.',
+          'Firms earn excessive profits and have little incentive to improve quality.',
+          'Consumers pay higher prices for poorer service – a form of government failure.',
+        ] },
+        { title: 'Asymmetric information and a cap set too low', steps: [
+          'The regulator underestimates the firm\'s necessary costs.',
+          'The cap is set below the firm\'s true average cost of efficient operation.',
+          'The firm cuts investment and maintenance to protect cash flow.',
+          'Quality falls and long-run capacity is reduced; some firms may exit.',
+          'Consumers suffer reduced quality and choice despite lower short-run prices.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, price caps and competition interventions usually reduce prices and profits quickly. In the long run, the outcomes depend on incentives: well-designed caps promote efficiency and pass gains to consumers through resets, while poorly calibrated caps can reduce investment, quality and competition. Capture tends to develop over time as relationships form, so regulation that is effective initially may become less effective. Long-run evaluation should therefore consider dynamic efficiency and the sustainability of the industry.`,
+      microMacroLinks: [
+        'Links to 1.4.2 government failure: regulatory capture and information gaps are types of government failure.',
+        'Links to 3.6.1 government intervention: this topic evaluates the impact of those policies.',
+        'Links to 1.3.4 information gaps: asymmetric information is a cause of market failure and also limits government.',
+        'Links to 3.4.1 efficiency: intervention aims to improve allocative, productive and dynamic efficiency.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Counterfactual', body: 'Even imperfect regulation may produce lower prices than unregulated monopoly; judge intervention against realistic alternatives, not perfect markets.' },
+        { title: 'Design matters', body: 'Outcomes depend on how caps, targets and penalties are designed – e.g. combining price caps with quality standards and financial resilience rules.' },
+        { title: 'Trade-off between prices and investment', body: 'Lower prices today may mean less investment and lower quality in the future.' },
+        { title: 'Extent of capture is contested', body: 'Capture is hard to prove; lenient decisions may reflect genuine trade-offs rather than industry influence.' },
+        { title: 'External shocks', body: 'Interventions designed for normal conditions may fail under shocks, as with energy price spikes in 2021–22.' },
+      ],
+      stakeholders: [
+        { group: 'Consumers', impact: 'Gain lower prices and protection if intervention is effective; may lose quality or choice if poorly designed.' },
+        { group: 'Firms/shareholders', impact: 'Lower profits and compliance costs; benefit from capture if it occurs.' },
+        { group: 'Regulators', impact: 'Face information disadvantages and pressure from industry and politicians.' },
+        { group: 'Employees', impact: 'Cost-cutting under caps may reduce jobs or wages; investment may create jobs.' },
+        { group: 'Government/taxpayers', impact: 'Bear the cost of supplier failure or bailouts if regulation fails.' },
+      ],
+      limitations: [
+        'Measures of quality and efficiency are imperfect.',
+        'Hard to separate the effects of regulation from other factors (technology, demand shocks).',
+        'Assumes regulators can enforce rules effectively.',
+      ],
+      advanced: `A top-band answer evaluates each impact – prices, profits, efficiency, quality, choice – separately, recognising trade-offs between them (e.g. lower prices vs investment and quality). It treats regulatory capture and asymmetric information as reasons for caution rather than proof that intervention fails, and suggests design solutions such as yardstick competition, transparency and stronger quality incentives. Its conclusion compares the scale of market failure with the risk of government failure in the specific industry.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.6.2-q1', question: 'Explain what is meant by regulatory capture and why it limits the effectiveness of government intervention.', marks: 4, commandWord: 'Explain',
+          modelAnswer: `Regulatory capture occurs when a regulator acts in the interests of the firms it regulates rather than in the public interest. It can happen because regulators rely on the industry for information and expertise, because staff move between the regulator and the industry, or because firms lobby intensively. As a result, the regulator may set price caps that are too generous, fail to enforce quality standards or impose weak penalties. Firms continue to earn excessive profits and consumers pay high prices for poor service, so the intervention fails to correct the market failure it was designed to address.`,
+          markScheme: ['1 mark: definition of regulatory capture.', '1 mark: cause (reliance on information, revolving door, lobbying).', '1 mark: consequence for regulatory decisions (lenient caps/enforcement).', '1 mark: outcome – market failure not corrected / government failure.'],
+          examinerTip: 'Follow the chain: cause → regulator behaviour → market outcome.',
+        },
+        {
+          id: '3.6.2-q2', question: 'With the help of a diagram, examine the impact of a price cap on a monopoly\'s price, output and profit.', marks: 8, commandWord: 'Examine',
+          modelAnswer: `Diagram: monopoly with AR, MR, MC, AC; unregulated output Qm at Pm; price cap Pc below Pm. New AR is horizontal at Pc until it meets demand, then follows demand; MR = Pc over the horizontal section. New output Qc where MC = Pc; smaller profit rectangle.
+
+Without regulation, the monopolist produces Qm where MC = MR and charges Pm, earning supernormal profit and creating deadweight loss.
+
+When the regulator imposes a maximum price Pc, the firm cannot charge above Pc. Its AR becomes horizontal at Pc up to the original demand curve, and over this range each extra unit adds Pc to revenue, so MR = Pc. The firm maximises profit where MC = MR = Pc, producing a larger output Qc. Price falls from Pm to Pc and output rises from Qm to Qc. Consumer surplus increases, deadweight loss falls, and supernormal profit is reduced as the margin between price and AC narrows. If Pc is set where AR = MC, allocative efficiency is achieved.
+
+Evaluation: the outcome depends on the regulator setting the cap accurately. Because of asymmetric information, the regulator may not know the firm's true costs: a cap set too high has little effect, while one below AC causes losses, reduced investment, lower quality or exit in the long run. Firms may also cut quality to protect profits unless quality standards are enforced.`,
+          markScheme: ['KAA (6 marks): accurate diagram with kinked AR and discontinuous MR; MC = MR before and after; lower price, higher output; reduced profit and DWL; increased consumer surplus.', 'Evaluation (2 marks): asymmetric information; cap below AC → losses/underinvestment; quality cuts; capture.'],
+          examinerTip: 'Explain why output rises – the cap makes MR equal to the capped price, so the firm expands until MC equals it.',
+        },
+        {
+          id: '3.6.2-q3', question: 'Evaluate the impact of government regulation of privatised utilities on consumers in the UK.', marks: 25, commandWord: 'Evaluate',
+          modelAnswer: `Privatised utilities – such as energy, water and telecoms – were transferred from public to private ownership from the 1980s. Because many have natural monopoly elements, they are regulated by bodies such as Ofgem, Ofwat and Ofcom, using price caps, quality standards and performance targets.
+
+**Impact on prices.** Price caps such as RPI − X limit the prices utilities can charge. On a monopoly diagram, a cap below the profit-maximising price increases output, lowers price and reduces deadweight loss. Price caps also give firms an incentive to cut costs, since they keep savings beyond X until the next review, and these savings are then passed to consumers. The Ofgem default tariff cap protects households who do not switch supplier from excessive prices.
+
+**Impact on profits and efficiency.** Regulation limits supernormal profit, transferring surplus to consumers. The incentive structure of price caps encourages productive efficiency and reduces the X-inefficiency associated with state ownership. In telecoms, regulation requiring access to Openreach's network has encouraged entry, competition and lower prices.
+
+**Impact on quality and choice.** Quality standards and performance targets, enforced by penalties, aim to ensure firms do not cut quality to raise profits. In telecoms and energy supply, regulation alongside liberalisation increased choice of provider and tariff.
+
+**Evaluation – asymmetric information.** Regulators know less about firms' costs than the firms themselves. Firms may overstate costs to obtain generous caps, leading to high profits and dividends. In the water industry, critics argue that companies paid substantial dividends and accumulated large debts while underinvesting in infrastructure, contributing to sewage discharges – suggesting regulation did not secure adequate investment or quality for consumers.
+
+**Evaluation – regulatory capture.** Close relationships between regulators and firms, reliance on industry data and the movement of staff may lead to lenient decisions. If capture occurs, consumers pay higher prices for poorer service. However, capture is difficult to prove, and regulators have imposed significant penalties on some firms.
+
+**Evaluation – unintended consequences.** The energy price cap protected consumers from immediate price rises in 2021, but when wholesale prices surged, many suppliers whose costs exceeded the cap failed, reducing choice and imposing costs that were ultimately recovered from consumers' bills. Tight caps can therefore reduce competition and resilience.
+
+**Evaluation – trade-offs and time.** There is a trade-off between low prices now and investment for the future: low caps benefit current consumers but may harm future consumers through underinvestment. The impact also varies by sector: telecoms, with strong competition and technological change, has delivered clear gains; water, a regional natural monopoly, has produced more mixed outcomes.
+
+**Conclusion.** Regulation of privatised utilities has delivered benefits to consumers through lower real prices, efficiency incentives and, where competition was introduced, more choice. However, asymmetric information, possible regulatory capture and unintended consequences have limited its effectiveness, especially in natural monopoly sectors where quality and investment have suffered. The impact on consumers is therefore positive where regulation is combined with competition, and more mixed where firms remain monopolies – suggesting that regulatory design, including stronger quality incentives and financial resilience requirements, matters as much as the existence of regulation.`,
+          markScheme: ['KAA L4 (13–16): analysis of price caps (with diagram), profits, efficiency, quality and choice; UK application (Ofgem, Ofwat, Ofcom, Openreach).', 'KAA L3 (9–12): good analysis with some application.', 'KAA L2 (5–8): limited, descriptive.', 'KAA L1 (1–4): isolated knowledge.', 'Evaluation L3 (7–9): asymmetric information; capture; unintended consequences (supplier failures); investment trade-off; variation by sector; supported conclusion.', 'Evaluation L2 (4–6): some evaluation.', 'Evaluation L1 (1–3): generic.'],
+          examinerTip: 'Structure the answer around the five impacts named in the specification (prices, profit, efficiency, quality, choice), then use the two named limits as evaluation.',
+        },
+      ],
+      examinerAdvice: [
+        'Use the five spec headings – prices, profit, efficiency, quality, choice – to structure impact answers.',
+        'Draw the price-cap diagram with a kinked AR and a vertical gap in MR.',
+        'Name the two spec limits – regulatory capture and asymmetric information – and explain mechanisms.',
+        'Use qualitative UK examples; avoid inventing figures for fines or profits.',
+      ],
+      commonMistakes: [
+        'Claiming a price cap always reduces output (it increases output for a monopolist if set between Pm and the AR = MC price).',
+        'Defining regulatory capture vaguely as "the regulator being bad".',
+        'Ignoring trade-offs between lower prices and investment or quality.',
+        'Confusing asymmetric information between firms and consumers with that between firms and regulators.',
+        'Not reaching a judgement on overall impact.',
+      ],
+    },
+    flashcards: [
+      { id: '3.6.2-f1', front: 'Five impacts of government intervention named in the spec?', back: 'Prices, profit, efficiency, quality, choice.' },
+      { id: '3.6.2-f2', front: 'What is regulatory capture?', back: 'When a regulator acts in the interests of the regulated firms rather than the public.' },
+      { id: '3.6.2-f3', front: 'Why is asymmetric information a problem for regulators?', back: 'Firms know their costs better and may overstate them, so caps or targets are set wrongly.' },
+      { id: '3.6.2-f4', front: 'Effect of a price cap (between Pm and AR = MC) on a monopolist\'s output?', back: 'Output increases; price falls; profit and deadweight loss fall.' },
+      { id: '3.6.2-f5', front: 'Risk of a price cap set below AC?', back: 'Losses, underinvestment, quality cuts or exit.' },
+      { id: '3.6.2-f6', front: 'Two causes of regulatory capture?', back: 'Revolving door of staff; reliance on industry data/expertise; lobbying.' },
+      { id: '3.6.2-f7', front: 'What is yardstick competition?', back: 'Comparing similar regulated firms to set targets/caps, reducing information asymmetry.' },
+      { id: '3.6.2-f8', front: 'Example of an unintended consequence of UK regulation?', back: 'Energy supplier failures in 2021–22 when wholesale prices exceeded levels allowed under the price cap.' },
+    ],
+  },
+];

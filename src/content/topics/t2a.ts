@@ -1943,3 +1943,405 @@ const t231: TopicContent = {
     { id: '2.3.1-f8', front: `Evaluate: does the economy self-correct?`, back: `Classical: yes via flexible wages; Keynesian: sticky wages, slow/no return; hysteresis may reduce LRAS.` },
   ],
 };
+
+const t232: TopicContent = {
+  code: '2.3.2',
+  specOutcomes: [
+    { ref: 'a', text: `Explain what shifts short-run aggregate supply: changes in the cost of raw materials and energy, changes in exchange rates (which alter the cost of imported inputs), and changes in tax rates (especially indirect taxes and taxes on employment).` },
+  ],
+  summary: `Short-run AS shifts when firms' costs of production change. Higher raw material and energy costs, a depreciation that raises import costs, or higher taxes shift SRAS left; falls in these costs shift it right.`,
+  knowledge: {
+    notes: {
+      simple: `Short-run aggregate supply (SRAS) shows how much firms produce at each price level when their costs are fixed. If costs change, the whole SRAS curve shifts. If oil, gas, metals or food ingredients get more expensive, it costs more to make everything, so firms produce less at each price level and SRAS shifts left. If the pound falls in value, imported raw materials and components cost more in pounds, so SRAS also shifts left. If the government raises taxes on firms, such as VAT or employers' National Insurance, costs rise and SRAS shifts left. Cheaper energy, a stronger pound or lower taxes shift SRAS right.`,
+      standard: `SRAS is drawn on the assumption that factor prices are constant. A change in any cost of production at all levels of output **shifts** SRAS.\n\n- **Raw materials and energy:** oil, gas, electricity, metals and agricultural commodities are inputs to almost every industry. A rise in their prices increases unit costs, shifting SRAS left (upwards): at each price level firms supply less, and to supply the same output they need a higher price. Because energy is used so widely, energy price shocks have economy-wide effects.\n- **Exchange rates:** the UK imports a large share of its energy, food, raw materials and components. A **depreciation** of sterling raises the sterling price of these imports, increasing costs and shifting SRAS left. An **appreciation** lowers import costs, shifting SRAS right. (A depreciation also shifts AD right via net exports, so both curves move.)\n- **Tax rates:** higher **indirect taxes** (VAT, excise duties such as fuel duty) raise the cost of supplying goods and shift SRAS left; **taxes on employment** such as employers' National Insurance contributions raise labour costs. Cuts in these taxes, or **subsidies**, shift SRAS right. (Changes in income tax mainly affect AD via disposable income, though they may affect labour supply.)\n\nOther short-run cost factors include money wage rates and short-run changes in productivity.\n\nA leftward shift of SRAS, with AD unchanged, raises the price level and reduces real output: **cost-push inflation** and potentially **stagflation**. A rightward shift lowers the price level and raises output – a favourable supply shock.`,
+      advanced: `The macroeconomic impact of an SRAS shock depends on its size, persistence and the economy's position. A temporary commodity price spike causes a one-off rise in the price level; measured inflation rises for around a year and then falls back as the base effect drops out. But if workers seek compensating wage rises and firms expect higher inflation, **second-round effects** shift SRAS left repeatedly, producing persistent inflation. Central banks therefore watch inflation expectations and wage settlements closely.\n\nSupply shocks create a **policy dilemma**: tightening monetary policy to curb inflation deepens the output fall, whereas accommodating it risks de-anchoring expectations. This is why the 1970s oil shocks were so damaging and why the response to the 2021–22 energy shock was hotly debated.\n\nThe pass-through of exchange rate changes is incomplete and lagged: firms may absorb some cost increases in margins, use hedging contracts, or invoice in sterling. Exchange rate effects on SRAS are larger for open economies dependent on imported inputs, like the UK. Similarly, the incidence of a tax change on prices depends on elasticities: with inelastic demand, most of an indirect tax is passed on to consumers. Governments may use temporary tax cuts or subsidies (e.g. energy price guarantees, fuel duty cuts) to offset SRAS shocks, but these have fiscal costs and may sustain demand for scarce resources.`,
+    },
+    definitions: [
+      { term: 'Short-run aggregate supply (SRAS)', definition: `The total output firms plan to supply at each price level, assuming factor prices are constant.` },
+      { term: 'Supply shock', definition: `An unexpected event that changes the costs of production across the economy, shifting SRAS.` },
+      { term: 'Cost-push inflation', definition: `A rise in the price level caused by an increase in costs of production, shown by a leftward shift in SRAS.` },
+      { term: 'Stagflation', definition: `A combination of rising inflation and falling (or stagnant) real output and rising unemployment.` },
+      { term: 'Indirect tax', definition: `A tax on expenditure, such as VAT or excise duty, which raises firms' costs of supply.` },
+      { term: 'Depreciation', definition: `A fall in the value of a currency under a floating exchange rate, raising the domestic price of imports.` },
+      { term: 'Second-round effects', definition: `Further rises in prices caused when workers and firms respond to an initial price shock by raising wages and prices.` },
+    ],
+    theories: [
+      { name: 'Cost-push inflation', explanation: `Higher input costs shift SRAS left, raising the price level and reducing real output.` },
+      { name: 'Exchange rate pass-through', explanation: `Changes in the exchange rate feed through into domestic import prices and production costs, though usually partially and with a lag.` },
+      { name: 'Tax incidence', explanation: `How much of a tax increase is passed on in higher prices depends on the price elasticities of demand and supply.` },
+    ],
+    equations: [
+      { name: 'Sterling cost of an import', formula: `Sterling price = Foreign-currency price ÷ Exchange rate (foreign currency per £)`, notes: `A fall in the exchange rate raises the sterling cost of imported inputs.` },
+      { name: 'Unit cost', formula: `Unit cost = Total cost ÷ Output`, notes: `Higher input prices raise unit costs, shifting SRAS left.` },
+    ],
+    assumptions: [
+      `Firms pass on at least part of higher costs in higher prices.`,
+      `Money wages are fixed in the short run.`,
+      `AD is unchanged when analysing the effect of a single SRAS shift (ceteris paribus).`,
+      `The cost change applies broadly across the economy rather than to one market only.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Think of a bakery. If the price of flour, gas for the ovens and electricity rises, each loaf costs more to make. The bakery either raises its prices or makes fewer loaves – usually both. When this happens across the whole economy, prices rise and output falls. If the pound weakens, imported flour costs more in pounds, with the same effect. If VAT goes up, the bakery must charge more. The opposite happens when costs fall: firms can produce more at lower prices.`,
+      standard: `Each factor works through firms' unit costs. Rising unit costs reduce profit margins at each price level, so firms either cut output or need higher prices to supply the same amount – SRAS shifts left. The economy moves along AD to a new equilibrium with a higher price level and lower real output.\n\nThe exchange rate case is particularly important for the UK. A depreciation raises the sterling cost of imported inputs (oil priced in dollars, components from the EU), shifting SRAS left. At the same time, it makes exports cheaper and imports dearer for consumers, shifting AD right. The overall effect is a higher price level, while the effect on output depends on which shift is larger.\n\nTax changes affect SRAS directly. A VAT rise raises prices of most goods immediately; a rise in employers' National Insurance raises the cost of hiring, which firms may pass on in prices, absorb in profits, or offset by holding down wages or employment.\n\nFavourable shocks – e.g. falling oil prices, an appreciation, a cut in fuel duty – shift SRAS right, lowering the price level and raising output: low inflation with growth.`,
+      advanced: `The effect of an SRAS shift on the economy depends on the slope of AD and the policy response. If the Bank of England keeps interest rates unchanged, the leftward SRAS shift raises prices and reduces output; if it raises rates to prevent second-round effects, AD shifts left too, further reducing output but limiting inflation. If expectations are well anchored, the Bank can "look through" a temporary shock.\n\nThe persistence of shocks matters: a temporary commodity price spike shifts SRAS only, but a permanent rise in energy costs may make energy-intensive capital uneconomic, reducing potential output (LRAS). Distributional consequences also arise: energy and food shocks are regressive, prompting political pressure for subsidies or tax cuts. These offset the SRAS shift for consumers, but by supporting demand they may prolong inflationary pressure and add to public borrowing.`,
+    },
+    steps: [
+      `Identify the cost change: raw materials/energy, exchange rate, or tax.`,
+      `Explain its effect on firms' unit costs of production across the economy.`,
+      `Shift SRAS left (cost rise) or right (cost fall).`,
+      `Find the new equilibrium: price level and real output change in opposite directions.`,
+      `Consider simultaneous AD effects (e.g. a depreciation also raises net exports).`,
+      `Evaluate: size and persistence of the shock, pass-through, second-round effects and policy response.`,
+    ],
+    examples: [
+      { title: 'Oil shocks of the 1970s', body: `The large oil price rises of 1973–74 and 1979 caused stagflation in many advanced economies, including the UK, combining high inflation with rising unemployment.`, kind: 'real-world' },
+      { title: 'Energy prices 2021–22', body: `Wholesale gas and electricity prices rose sharply in 2021–22, especially after Russia's invasion of Ukraine, raising costs for UK firms and households; the government introduced the Energy Price Guarantee and support for businesses to limit the impact.`, kind: 'real-world' },
+      { title: 'VAT changes', body: `The UK standard rate of VAT was temporarily cut to 15% in 2008–09 and raised to 20% in January 2011, directly affecting the prices of a wide range of goods and services.`, kind: 'real-world' },
+      { title: 'Depreciation and input costs (hypothetical)', body: `A UK manufacturer imports components costing $120. At £1 = $1.50 they cost £80; if sterling falls to £1 = $1.20, they cost £100 – a 25% rise in the sterling cost of this input.`, kind: 'illustrative' },
+    ],
+    diagrams: ['ad-as', 'exchange-rate', 'indirect-tax'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Energy price rise and stagflation',
+        steps: [
+          `World gas prices rise sharply.`,
+          `Energy-intensive firms and transport costs rise; unit costs increase across the economy.`,
+          `SRAS shifts left.`,
+          `The price level rises (cost-push inflation) while real output falls.`,
+          `Unemployment rises and real incomes fall – stagflation, posing a policy dilemma.`,
+        ],
+      },
+      {
+        title: 'Depreciation and SRAS',
+        steps: [
+          `Sterling depreciates against the dollar.`,
+          `Dollar-priced inputs such as oil and commodities cost more in pounds.`,
+          `Firms' unit costs rise, shifting SRAS left.`,
+          `Simultaneously, exports become more competitive, shifting AD right.`,
+          `The price level rises clearly; the net effect on output depends on the relative size of the shifts.`,
+        ],
+      },
+      {
+        title: 'Cut in indirect taxes',
+        steps: [
+          `The government cuts VAT or fuel duty.`,
+          `Firms' costs of supplying goods fall.`,
+          `SRAS shifts right.`,
+          `The price level falls (or rises more slowly) and real output rises.`,
+          `Government revenue falls, increasing borrowing unless offset elsewhere.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, cost shocks shift SRAS and cause the price level and output to move in opposite directions. In the long run, a one-off cost increase raises the price level once; inflation returns to normal unless second-round effects create a wage-price spiral. In the classical model, if wages adjust downward, SRAS shifts back and output returns to LRAS. However, persistent cost changes – such as permanently higher energy prices – may reduce the economy's productive potential, shifting LRAS too.`,
+    microMacroLinks: [
+      `Links to 2.1.2 inflation: SRAS shifts explain cost-push inflation.`,
+      `Links to 4.1.8 exchange rates: depreciation raises import costs and inflation.`,
+      `Links to 1.2.9 indirect taxes and subsidies: taxes shift individual market supply curves, and collectively SRAS.`,
+      `Links to 2.6.2 monetary policy: the Bank's response to supply shocks and the inflation-output trade-off.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Size and persistence of the shock', body: `A small, temporary cost rise has limited effect; large or permanent shocks can cause stagflation and affect LRAS.` },
+      { title: 'Pass-through', body: `Firms may absorb cost increases in margins, or be protected by hedging and long-term contracts, so prices rise less than costs.` },
+      { title: 'Second-round effects', body: `If workers win compensating pay rises, SRAS shifts left again and inflation persists; anchored expectations limit this.` },
+      { title: 'Simultaneous AD effects', body: `Factors like a depreciation also shift AD, so the overall effect on output is ambiguous.` },
+      { title: 'Energy intensity', body: `Economies and sectors that use less energy, or have more domestic energy supply, are less affected by energy shocks.` },
+      { title: 'Policy response', body: `Government subsidies or tax cuts can offset the shock, but at a fiscal cost and with risks of sustaining demand.` },
+    ],
+    stakeholders: [
+      { group: 'Firms', impact: `Face higher costs and squeezed margins; energy-intensive manufacturers are worst affected.` },
+      { group: 'Consumers', impact: `Pay higher prices and suffer falling real incomes; low-income households are hit hardest by energy and food price rises.` },
+      { group: 'Workers', impact: `Real wages fall; jobs may be lost as output falls.` },
+      { group: 'Government', impact: `May need to support households and firms; tax changes affect revenue.` },
+      { group: 'Bank of England', impact: `Faces a trade-off between controlling inflation and supporting output.` },
+    ],
+    limitations: [
+      `It can be hard to tell whether a cost shock is temporary (SRAS) or permanent (LRAS).`,
+      `The AD/AS model treats cost changes as uniform, but they affect sectors very differently.`,
+      `Exchange rate pass-through and tax incidence vary, so the size of the SRAS shift is uncertain.`,
+    ],
+    advanced: `A top-band answer analyses SRAS shifts precisely and then judges their significance by considering the size and persistence of the shock, the degree of pass-through, the risk of second-round effects, and simultaneous AD effects (notably for exchange rates). It recognises the policy dilemma posed by adverse supply shocks and evaluates possible responses – looking through, tightening, or fiscal support – in context.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.3.2-q1',
+        question: `Explain how a depreciation of sterling may affect short-run aggregate supply in the UK. (4 marks)`,
+        marks: 4,
+        commandWord: 'Explain',
+        modelAnswer: `A depreciation is a fall in the value of sterling against other currencies. The UK imports a significant proportion of its raw materials, energy and components, many priced in dollars or euros. After a depreciation, these imports cost more in pounds, so UK firms' costs of production rise. With higher unit costs at every level of output, firms supply less at each price level, so SRAS shifts to the left, raising the price level and reducing real output.`,
+        markScheme: [
+          `1 mark: definition/understanding of depreciation.`,
+          `1 mark: imported inputs become more expensive in sterling.`,
+          `1 mark: firms' costs of production rise.`,
+          `1 mark: SRAS shifts left (with effect on price level/output).`,
+        ],
+        examinerTip: `Focus on costs – the question is about SRAS, not net exports.`,
+      },
+      {
+        id: '2.3.2-q2',
+        question: `Examine the likely effects on the UK economy of a significant fall in world oil prices. (8 marks)`,
+        marks: 8,
+        commandWord: 'Examine',
+        modelAnswer: `Oil is an input into transport, manufacturing, chemicals and energy generation. A significant fall in its price reduces firms' costs of production across the economy, shifting SRAS to the right. With AD unchanged, the price level falls (or inflation slows) and real output rises – a favourable supply shock. Lower petrol and heating costs also raise households' real disposable incomes, increasing consumption and shifting AD right, adding to growth. Lower inflation may allow the Bank of England to keep interest rates lower.\n\nHowever, the effects depend on several factors. The UK is also an oil producer, so falling prices reduce North Sea revenues, investment and tax receipts. Pass-through to consumers may be slow if firms keep prices high to rebuild margins, or if hedging contracts lock in older prices. If oil prices fall because of a global recession, falling world demand for UK exports may outweigh the benefit. On balance, a fall in oil prices is likely to be beneficial for a net energy-importing economy like the UK, lowering inflation and supporting growth.`,
+        markScheme: [
+          `KAA (up to 6): lower costs → SRAS right → lower price level, higher output; real income effect → AD right; possible lower interest rates.`,
+          `Evaluation (2): UK oil production, pass-through, cause of the fall (global recession), size/persistence.`,
+        ],
+        examinerTip: `Consider why oil prices fell – a fall caused by weak global demand has different implications from one caused by increased supply.`,
+      },
+      {
+        id: '2.3.2-q3',
+        question: `Evaluate the policy options available to the UK government and the Bank of England in response to a large rise in global energy prices. (25 marks)`,
+        marks: 25,
+        commandWord: 'Evaluate',
+        modelAnswer: `A large rise in global energy prices is an adverse supply shock. Energy is an input into virtually all production, so firms' costs rise and SRAS shifts left. The price level rises and real output falls – cost-push inflation and potentially stagflation. Households' real incomes fall, especially those on low incomes, for whom energy is a larger share of spending.\n\n**Option 1: Tighten monetary policy.** The Bank of England could raise Bank Rate to prevent higher inflation becoming embedded. Higher rates reduce consumption and investment, shifting AD left. This reduces demand-pull pressures and signals commitment to the 2% target, helping anchor inflation expectations and preventing second-round effects from a wage-price spiral. However, raising rates does nothing about the cause – energy prices are set globally – and it deepens the fall in output and raises unemployment. The trade-off is severe: the economy suffers a double hit to output.\n\n**Option 2: Look through the shock.** If the energy price rise is temporary, its effect on inflation will drop out after a year as the base effect disappears. The Bank could keep rates unchanged, avoiding unnecessary output losses. This works if expectations are well anchored and wage growth does not accelerate. The risk is that, if the shock is persistent or large, expectations rise and inflation becomes embedded, requiring larger rate rises later.\n\n**Option 3: Fiscal support for households and firms.** The government could subsidise energy bills (as with the Energy Price Guarantee in 2022) or cut taxes such as fuel duty. This directly reduces costs, partly shifting SRAS back right, lowering measured inflation and protecting vulnerable households. It also supports AD, limiting the recession. However, it is expensive, increasing the budget deficit and debt; untargeted support benefits wealthy households who do not need it; and keeping energy cheap weakens incentives to reduce consumption, which may keep global prices high. Targeted support, such as cost-of-living payments to low-income households, is cheaper and more efficient but administratively harder.\n\n**Option 4: Supply-side measures.** In the longer term, the government could invest in renewable energy, nuclear power, energy efficiency and storage, reducing dependence on imported fossil fuels and shifting LRAS right. Insulation programmes reduce energy use. These address the root vulnerability, but take years to have an effect and require significant investment.\n\n**Evaluation.** The best response depends on the expected persistence of the shock, the state of inflation expectations, the fiscal position and the distributional impact. A temporary shock with anchored expectations suggests the Bank should look through it, with targeted fiscal support for vulnerable households. A persistent shock with rising wage growth requires monetary tightening despite output costs. In all cases, supply-side investment reduces future vulnerability. Coordination matters: if fiscal policy is very expansionary while monetary policy is tightening, they work against each other.\n\n**Conclusion.** No policy can avoid the fact that an energy price shock makes an energy-importing country poorer. The most effective combination is likely to be targeted, temporary fiscal support to protect vulnerable households, monetary policy focused on preventing second-round effects rather than the first-round price rise, and long-term supply-side investment in energy security.`,
+        markScheme: [
+          `KAA L4 (13–16): accurate SRAS analysis of the shock; developed analysis of monetary tightening, looking through, fiscal support and supply-side responses; UK context.`,
+          `KAA L3 (9–12): good analysis of at least two options.`,
+          `KAA L2 (5–8): limited chains.`,
+          `KAA L1 (1–4): descriptive.`,
+          `Evaluation L3 (7–9): persistence, expectations, fiscal space, targeting, time lags, policy coordination; reasoned overall judgement.`,
+          `Evaluation L2 (4–6): some evaluation.`,
+          `Evaluation L1 (1–3): asserted.`,
+        ],
+        examinerTip: `Show the policy dilemma on an AD/AS diagram: tightening AD reduces inflation but makes the output fall worse.`,
+      },
+    ],
+    examinerAdvice: [
+      `Know the three spec factors for SRAS: raw material and energy costs, exchange rates and tax rates.`,
+      `Always explain the mechanism through firms' costs of production.`,
+      `Show cost-push effects with a leftward SRAS shift and label the new price level and output.`,
+      `For exchange rate questions, recognise that both AD and SRAS shift.`,
+    ],
+    commonMistakes: [
+      `Shifting LRAS for a temporary cost shock.`,
+      `Saying a depreciation shifts SRAS right – it raises import costs, so SRAS shifts left.`,
+      `Confusing income tax (mainly affects AD) with indirect taxes (affect SRAS).`,
+      `Forgetting to show the fall in real output alongside the rise in the price level.`,
+      `Assuming all cost increases are fully passed on to consumers.`,
+    ],
+  },
+  flashcards: [
+    { id: '2.3.2-f1', front: `Three spec factors that shift SRAS?`, back: `Costs of raw materials and energy, exchange rates, tax rates.` },
+    { id: '2.3.2-f2', front: `Effect of higher energy costs on AD/AS?`, back: `SRAS shifts left: price level up, real output down.` },
+    { id: '2.3.2-f3', front: `How does a depreciation affect SRAS?`, back: `Imported inputs cost more in pounds → costs rise → SRAS shifts left.` },
+    { id: '2.3.2-f4', front: `How does a VAT rise affect SRAS?`, back: `Raises costs of supplying goods → SRAS shifts left.` },
+    { id: '2.3.2-f5', front: `What is stagflation?`, back: `Rising inflation with falling output and rising unemployment.` },
+    { id: '2.3.2-f6', front: `What are second-round effects?`, back: `Wage and price rises in response to an initial shock, making inflation persistent.` },
+    { id: '2.3.2-f7', front: `Policy dilemma of a supply shock?`, back: `Raising rates curbs inflation but deepens the output fall.` },
+    { id: '2.3.2-f8', front: `Evaluate: will a cost shock cause lasting inflation?`, back: `Depends on size, persistence, pass-through, expectations and wage response.` },
+  ],
+};
+
+const t233: TopicContent = {
+  code: '2.3.3',
+  specOutcomes: [
+    { ref: 'a', text: `Understand the two views on the shape of the long-run AS curve: Keynesian (flat at low output, then rising, then vertical at full capacity) and classical (vertical at the full-employment level of output).` },
+    { ref: 'b', text: `Explain what shifts long-run AS: technological advances, changes in relative productivity, changes in education and skills, changes in government regulations, demographic change and migration, and competition policy.` },
+  ],
+  summary: `Long-run AS shows the economy's productive potential. Classical economists draw it vertical; Keynesians draw it flat when there is spare capacity and vertical at full employment. It shifts right when the quantity or quality of resources rises or they are used more efficiently.`,
+  knowledge: {
+    notes: {
+      simple: `Long-run aggregate supply (LRAS) shows how much an economy can produce when it uses all its resources – its productive potential. There are two views of its shape. Classical economists say it is a vertical line: in the long run, output depends only on resources and technology, not on the price level. Keynesian economists say that when there is lots of spare capacity, output can rise without prices rising (a flat section); as the economy gets closer to full capacity, prices start to rise; and at full capacity, the curve becomes vertical. LRAS shifts right when the economy can produce more – for example because of new technology, a better-educated workforce, more workers through migration, less red tape, or more competition.`,
+      standard: `**Classical LRAS** is vertical at the full-employment (potential) level of output, Yfe. In the long run wages and prices are flexible, so markets clear and output is determined by the quantity and quality of factors of production and technology, not by the price level or AD. An increase in AD only raises the price level in the long run.\n\n**Keynesian LRAS** has three sections: (1) **perfectly elastic** at low output, where there is substantial spare capacity and unemployment, so output can increase without raising the price level; (2) **upward-sloping** as the economy approaches full capacity and bottlenecks appear in some industries and skills, pushing up costs; (3) **vertical** at full capacity, where output cannot increase further. Keynesians argue the economy can be in equilibrium below full employment for long periods.\n\n**Factors shifting LRAS right** (increasing the quantity or quality of factors, or efficiency):\n- **Technological advances:** new methods and capital raise output per worker (e.g. automation, AI, digital technology).\n- **Changes in relative productivity:** higher output per worker or per hour relative to competitors increases potential output and competitiveness.\n- **Education and skills:** improved human capital raises labour productivity and occupational mobility.\n- **Government regulations:** reducing unnecessary regulation (red tape) lowers costs and encourages enterprise; but well-designed regulation can support productivity.\n- **Demographic changes and migration:** a growing working-age population, higher participation, or net inward migration increases the labour force; an ageing population reduces it.\n- **Competition policy:** stronger competition (e.g. by the CMA) pushes firms to cut costs and innovate, improving efficiency.\n\nOn a classical diagram, LRAS shifts right; on a Keynesian diagram, the vertical section moves right. These correspond to an outward shift of the PPF.`,
+      advanced: `The two LRAS shapes embody different views about market flexibility. In the classical model, a positive output gap generates rising wages that shift SRAS left until output returns to potential; a negative gap leads to falling wages. Policy implication: demand management cannot raise long-run output, so supply-side policies are the route to growth. In the Keynesian model, sticky wages and weak demand can keep the economy in the horizontal section; expanding AD raises output without inflation, so demand management is crucial in recessions. Most modern economists accept elements of both: classical in the long run, Keynesian in the short to medium run, particularly during deep recessions.\n\nShifts in LRAS are uncertain in size and timing. Education reforms may take a decade or more to affect productivity. Technology adoption depends on investment, skills and management quality – the UK's "productivity puzzle" since 2008 illustrates that technological progress does not automatically raise measured productivity. Deregulation can lower costs but may increase negative externalities or financial instability. Migration raises total potential output, but its effect on GDP per capita depends on migrants' skills and productivity. Competition policy improves dynamic efficiency, though some argue that large firms with supernormal profits fund more R&D (Schumpeter). Finally, hysteresis means demand shortfalls can reduce LRAS, blurring the demand–supply distinction.`,
+    },
+    definitions: [
+      { term: 'Long-run aggregate supply (LRAS)', definition: `The economy's productive potential: the maximum sustainable output when all resources are fully employed and factor prices have adjusted.` },
+      { term: 'Classical LRAS', definition: `A vertical LRAS curve at the full-employment level of output, implying long-run output is independent of the price level.` },
+      { term: 'Keynesian LRAS', definition: `An AS curve that is perfectly elastic at low output, upward-sloping as bottlenecks emerge, and vertical at full capacity.` },
+      { term: 'Productivity', definition: `Output per unit of input, commonly labour productivity: output per worker or per hour worked.` },
+      { term: 'Human capital', definition: `The skills, knowledge and experience of the workforce, which raise labour productivity.` },
+      { term: 'Competition policy', definition: `Government measures to promote competition and prevent abuse of market power, e.g. through the Competition and Markets Authority.` },
+      { term: 'Full employment level of output', definition: `The level of real output produced when all factors of production are employed at their natural rates, also called potential output.` },
+    ],
+    theories: [
+      { name: 'Classical (neo-classical) view', explanation: `Flexible wages and prices mean the economy self-corrects to full employment; LRAS is vertical and only supply-side factors determine long-run output.` },
+      { name: 'Keynesian view', explanation: `Sticky wages and deficient demand can cause long-lasting under-employment equilibrium; in the horizontal section of AS, raising AD increases output without inflation.` },
+      { name: 'Endogenous growth', explanation: `Investment in human capital, R&D and innovation generates ongoing productivity growth, so policy can permanently raise the growth rate of LRAS.` },
+    ],
+    equations: [
+      { name: 'Labour productivity', formula: `Labour productivity = Real output ÷ Number of workers (or hours worked)`, notes: `Output per hour is the preferred UK measure (ONS).` },
+      { name: 'Potential output (approx.)', formula: `Potential output ≈ Size of labour force × Productivity per worker`, notes: `LRAS grows if the labour force or productivity grows.` },
+      { name: 'Growth of potential output (approx.)', formula: `% growth in potential ≈ % growth in labour input + % growth in productivity`, notes: `` },
+    ],
+    assumptions: [
+      `In the classical model, wages and prices are fully flexible in the long run.`,
+      `In the Keynesian model, wages are sticky downward and there may be long-term spare capacity.`,
+      `LRAS depends on the quantity and quality of factors of production and on technology.`,
+      `Supply-side changes are assumed to be fully used; resources do not lie idle in the long run (classical).`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `The classical view says that in the long run the economy always uses all its resources, so the only way to grow is to get more or better resources – more workers, more skills, better technology. Spending more just pushes up prices. The Keynesian view says that in a deep recession there are lots of idle workers and factories, so if spending rises, output can rise without prices rising. Only when the economy gets close to its limit do prices start to rise. Both agree that improving education, technology and competition increases the economy's long-run potential.`,
+      standard: `Each LRAS factor works by increasing either the quantity of resources or their productivity.\n\n- **Technology** allows more output from the same inputs and creates new products, raising productivity across many sectors.\n- **Relative productivity** matters both for potential output and competitiveness: if UK productivity rises faster than competitors', unit labour costs fall relative to them.\n- **Education and skills** raise human capital; better-trained workers are more productive, more adaptable and better able to use new technology, reducing structural unemployment.\n- **Regulation:** excessive regulation raises compliance costs and deters entry and investment; streamlining it (e.g. faster planning decisions) can raise potential output. But regulation also corrects market failures, so the effect depends on its design.\n- **Demographics and migration:** the size and age structure of the population determine labour supply; net migration of working-age people increases the labour force and can fill skills gaps.\n- **Competition policy:** preventing monopolies and cartels forces firms to become more efficient and innovative, raising productive and dynamic efficiency.\n\nThe shape of LRAS determines the effect of AD changes. With a classical LRAS, an AD increase raises only prices in the long run. With a Keynesian AS, an AD increase in the horizontal section raises output with no inflation; in the intermediate section both rise; in the vertical section only prices rise.`,
+      advanced: `Judging the effect of an LRAS shift requires attention to magnitude, time lag and distribution. Technology and education may have large long-run effects but take years; deregulation and competition policy may be faster but their effects are uncertain and contested. Demographic shifts are slow but powerful: the UK's ageing population is expected to reduce labour force growth unless offset by higher participation or migration.\n\nAn outward shift of LRAS raises potential output but not necessarily actual output: if AD does not increase, a negative output gap may open, so supply-side improvements may need demand support. Conversely, in the Keynesian framework, AD expansion can achieve output gains only up to full capacity; beyond that, supply-side improvement is the only route to growth. This suggests a complementary role for demand-side and supply-side policies. Productivity data also show the importance of diffusion: gains are concentrated among frontier firms, and policies that help lagging firms adopt existing technologies (management practices, digital adoption) may raise LRAS more than frontier innovation alone.`,
+    },
+    steps: [
+      `Draw LRAS: vertical (classical) or three-section (Keynesian), with price level and real output axes.`,
+      `Identify the supply-side factor in the scenario and whether it affects quantity or quality of resources.`,
+      `Explain the mechanism (e.g. better skills → higher labour productivity).`,
+      `Shift LRAS right (or left for adverse factors such as a shrinking workforce).`,
+      `Analyse effects on output, the price level and potential growth, depending on AD.`,
+      `Evaluate: time lags, magnitude, cost, and whether AD keeps pace.`,
+    ],
+    examples: [
+      { title: 'UK productivity puzzle', body: `UK labour productivity growth has been markedly weaker since the 2008 financial crisis than in previous decades, limiting growth of potential output; explanations offered include low investment, weak diffusion of technology and misallocation of resources.`, kind: 'real-world' },
+      { title: 'Competition and Markets Authority', body: `The CMA investigates mergers and anti-competitive practices in the UK, aiming to promote competition that encourages efficiency and innovation.`, kind: 'real-world' },
+      { title: 'Ageing population', body: `The share of the UK population of pension age is projected to rise over coming decades, reducing the proportion of the population of working age unless offset by higher participation or migration.`, kind: 'real-world' },
+      { title: 'Productivity and potential (hypothetical)', body: `If the labour force grows by 0.5% a year and productivity by 1.5%, potential output grows by about 2% a year. If productivity growth halves to 0.75%, potential growth falls to around 1.25%.`, kind: 'illustrative' },
+    ],
+    diagrams: ['lras-keynesian', 'ad-as', 'ppf', 'economic-growth'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Education and skills',
+        steps: [
+          `The government increases investment in apprenticeships and technical education.`,
+          `Workers acquire skills that match employers' needs.`,
+          `Labour productivity rises and occupational mobility improves, reducing structural unemployment.`,
+          `The economy can produce more with the same inputs: LRAS shifts right.`,
+          `Potential growth rises and, if AD keeps pace, real output grows without inflationary pressure.`,
+        ],
+      },
+      {
+        title: 'Technological advance',
+        steps: [
+          `Firms adopt new digital technologies and automation.`,
+          `Output per worker rises and unit costs fall.`,
+          `Both SRAS and LRAS shift right.`,
+          `The price level falls or inflation slows while potential output rises.`,
+          `International competitiveness improves, supporting exports and growth.`,
+        ],
+      },
+      {
+        title: 'Competition policy',
+        steps: [
+          `The CMA blocks an anti-competitive merger and tackles a cartel.`,
+          `Firms face stronger competitive pressure.`,
+          `They cut x-inefficiency and invest in innovation to survive.`,
+          `Productive and dynamic efficiency improve across the industry.`,
+          `Higher productivity contributes to a rightward shift of LRAS.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, the economy can operate away from LRAS, with output determined by AD and SRAS. In the classical long run, output returns to the vertical LRAS, so growth depends solely on supply-side factors. In the Keynesian view, the economy may stay below full capacity for long periods, so AD matters for output well beyond the short run. Most supply-side improvements (education, technology, demographics) shift LRAS only gradually, with long time lags, so their effects are felt in the long run.`,
+    microMacroLinks: [
+      `Links to 2.6.3 supply-side policies: market-based and interventionist policies to shift LRAS.`,
+      `Links to 2.5.1 causes of growth: LRAS shifts are the source of long-run (trend) growth.`,
+      `Links to 3.4.1 efficiency and 3.6.1 government intervention: competition policy and dynamic efficiency.`,
+      `Links to 3.5.2 supply of labour: demographics and migration determine labour supply.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Which shape of LRAS?', body: `The appropriate model depends on circumstances: Keynesian analysis fits deep recessions with spare capacity; classical analysis fits economies close to full capacity.` },
+      { title: 'Time lags', body: `Education and infrastructure take years to raise LRAS, so they cannot address short-term problems.` },
+      { title: 'Uncertain magnitude', body: `The productivity gains from technology, deregulation or competition policy are hard to predict and may be small.` },
+      { title: 'Per capita effects', body: `Migration and population growth raise total potential output, but GDP per capita rises only if productivity rises.` },
+      { title: 'Trade-offs of deregulation', body: `Reducing regulation may cut costs but increase negative externalities, risks or inequality.` },
+      { title: 'AD must keep pace', body: `If AD does not grow with LRAS, a negative output gap can result and potential output is unused.` },
+    ],
+    stakeholders: [
+      { group: 'Workers', impact: `Gain from training and higher productivity through higher wages; some lose from technological displacement.` },
+      { group: 'Firms', impact: `Benefit from skilled labour, new technology and lower regulatory costs; face more competition.` },
+      { group: 'Consumers', impact: `Benefit from lower prices, better products and choice.` },
+      { group: 'Government', impact: `Bears the cost of education and infrastructure, but gains higher tax revenue from growth.` },
+      { group: 'Future generations', impact: `Benefit most from long-term increases in productive potential.` },
+    ],
+    limitations: [
+      `The classical and Keynesian models are simplifications; real economies show elements of both.`,
+      `Potential output cannot be observed directly and estimates are frequently revised.`,
+      `The model does not show how LRAS factors interact, e.g. technology requires skills to be effective.`,
+    ],
+    advanced: `A top-band answer applies the appropriate LRAS shape to the context, recognising that the effect of AD changes depends on spare capacity. It evaluates LRAS factors by their magnitude, time lag, cost and side-effects, distinguishes total from per capita potential output, and recognises complementarities – for example, technology raises productivity only if workers have the skills to use it and AD supports investment. It concludes that sustained growth requires supply-side improvement, while recognising a role for demand management when the economy is well below capacity.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.3.3-q1',
+        question: `With reference to the shape of the Keynesian aggregate supply curve, explain the likely effect of an increase in aggregate demand when the economy has a large amount of spare capacity. (5 marks)`,
+        marks: 5,
+        commandWord: 'Explain',
+        modelAnswer: `The Keynesian AS curve is perfectly elastic at low levels of output, upward-sloping as the economy approaches full capacity, and vertical at full capacity. When there is a large amount of spare capacity – high unemployment and idle machinery – the economy is on the horizontal section. An increase in AD shifts AD right, and firms can increase output by employing idle resources without bidding up wages or costs. Therefore real output rises and unemployment falls, with little or no increase in the price level. Only when the economy approaches full capacity would further increases in AD cause inflation.`,
+        markScheme: [
+          `1 mark: description of Keynesian AS shape.`,
+          `1 mark: spare capacity places economy on the horizontal section.`,
+          `1 mark: AD shifts right.`,
+          `1 mark: output rises (unemployment falls).`,
+          `1 mark: price level unchanged/little inflation, with reason (idle resources, no cost pressure).`,
+        ],
+        examinerTip: `A labelled sketch of the Keynesian AS with AD shifting in the horizontal section supports full marks.`,
+      },
+      {
+        id: '2.3.3-q2',
+        question: `Assess the likely impact of an ageing population on long-run aggregate supply in the UK. (12 marks)`,
+        marks: 12,
+        commandWord: 'Assess',
+        modelAnswer: `An ageing population means a rising proportion of people above working age, due to longer life expectancy and lower birth rates. LRAS depends on the quantity and quality of factors of production, including labour.\n\nThe main effect is on labour supply. As more people retire, the working-age share of the population falls, so the labour force grows more slowly or shrinks. With fewer workers relative to the population, potential output grows more slowly, so LRAS shifts right more slowly or even left. Experienced older workers retiring may also reduce average skill levels in some sectors, and labour shortages may arise in sectors such as health and social care. In addition, rising spending on pensions and health care may require higher taxes or reduce public investment in education and infrastructure, further limiting LRAS growth. An older population may also be less geographically and occupationally mobile.\n\nHowever, the impact may be mitigated. People are working longer, and the state pension age has been rising, increasing participation among older workers. Net migration of working-age people can offset the decline in labour supply. Automation and AI can raise productivity, reducing the need for workers. Older workers bring experience that may raise productivity in some roles. Moreover, the effect occurs gradually over decades, giving time for adjustment.\n\nOverall, an ageing population is likely to slow the growth of LRAS by reducing labour force growth, but the magnitude depends on policy – raising participation, migration and productivity growth can largely offset it. The impact on GDP per capita may be greater than on total GDP.`,
+        markScheme: [
+          `KAA L3 (7–8): developed analysis of labour supply, skills, fiscal pressures and effect on LRAS; diagram/application.`,
+          `KAA L2 (4–6): some explanation.`,
+          `KAA L1 (1–3): limited.`,
+          `Evaluation L2 (3–4): participation, pension age, migration, automation, time scale; judgement.`,
+          `Evaluation L1 (1–2): unsupported.`,
+        ],
+        examinerTip: `Distinguish between effects on total potential output and on potential output per capita.`,
+      },
+      {
+        id: '2.3.3-q3',
+        question: `Evaluate the view that improving education and skills is the most effective way to increase long-run aggregate supply in the UK. (25 marks)`,
+        marks: 25,
+        commandWord: 'Evaluate',
+        modelAnswer: `Long-run aggregate supply (LRAS) represents the productive potential of the economy, determined by the quantity and quality of factors of production and technology. Improving education and skills raises the quality of labour – human capital.\n\n**Why education and skills may be most effective.** A better-educated workforce is more productive: workers can perform more complex tasks, use advanced technology and work with less supervision. Higher labour productivity shifts LRAS right and lowers unit labour costs, improving international competitiveness. Skills improve occupational mobility, reducing structural unemployment, so more of the labour force is employed productively. Education also complements other drivers of growth: firms adopt new technology only if workers can use it, and innovation depends on a supply of scientists and engineers. Endogenous growth theory suggests human capital generates positive externalities and ongoing productivity growth, raising the long-run growth rate, not just the level of output. The UK has long-standing weaknesses in technical and vocational skills relative to some competitors, suggesting large potential gains.\n\n**Limitations.** First, there are long time lags: changes to schooling take many years to affect the workforce, so education cannot address current productivity problems quickly. Second, the effectiveness depends on quality and relevance: more qualifications do not necessarily mean more useful skills, and graduates may end up in non-graduate jobs (under-employment), suggesting a mismatch. Third, education is expensive, with an opportunity cost in other spending or higher taxes. Fourth, skilled workers may emigrate, so the UK may not capture all the returns.\n\n**Alternative ways to increase LRAS.** Technological advances, supported by investment and R&D, can raise productivity directly. The UK's low business investment rate suggests capital deepening may be a key constraint – skills are of limited use without modern equipment. Infrastructure investment, such as transport and digital networks, reduces costs and improves connectivity. Competition policy and deregulation can increase efficiency, and planning reform can increase housing supply, improving labour mobility. Net migration of skilled workers increases labour supply and fills shortages much faster than domestic training. Each has its own limits: deregulation may raise externalities, migration can be politically contested, and investment depends on business confidence.\n\n**Evaluation.** The effectiveness of education depends on the binding constraint on UK productivity. If the main problem is low investment, management practices or infrastructure, then education alone will have limited impact. The factors are complementary: skills raise the return on investment and technology, and vice versa. The time horizon matters: for the next few years, investment incentives and migration may raise LRAS faster; over decades, education is likely to have the greatest cumulative effect. The quality of provision – especially technical and vocational training aligned with employers' needs – matters more than the quantity of spending.\n\n**Conclusion.** Improving education and skills is probably the most important long-term foundation of LRAS growth, because it raises productivity, supports technology adoption and reduces structural unemployment. However, it is not sufficient on its own and not the fastest route; it is most effective as part of a package with policies to raise investment, improve infrastructure and promote competition.`,
+        markScheme: [
+          `KAA L4 (13–16): precise LRAS analysis; human capital → productivity → LRAS with diagram; links to technology, competitiveness and structural unemployment; UK application.`,
+          `KAA L3 (9–12): good analysis, some gaps.`,
+          `KAA L2 (5–8): basic chains.`,
+          `KAA L1 (1–4): descriptive.`,
+          `Evaluation L3 (7–9): time lags, quality/mismatch, cost, emigration, comparison with alternatives (investment, technology, infrastructure, competition, migration), complementarity; justified judgement on "most effective".`,
+          `Evaluation L2 (4–6): some evaluation.`,
+          `Evaluation L1 (1–3): asserted.`,
+        ],
+        examinerTip: `"Most effective" requires comparison – evaluate education against at least two alternative LRAS factors.`,
+      },
+    ],
+    examinerAdvice: [
+      `Draw both the classical (vertical) and Keynesian (three-section) LRAS accurately with labelled axes.`,
+      `Use the spec list of LRAS factors and explain the mechanism – quantity or quality of resources.`,
+      `Link LRAS shifts to PPF shifts and long-run growth.`,
+      `Evaluate supply-side factors using time lags, cost, uncertainty and whether AD keeps pace.`,
+    ],
+    commonMistakes: [
+      `Shifting LRAS for temporary cost changes such as an oil price rise.`,
+      `Drawing the Keynesian AS without a vertical section at full capacity.`,
+      `Claiming increases in AD raise long-run output in the classical model.`,
+      `Assuming population growth automatically raises GDP per capita.`,
+      `Describing LRAS factors without explaining how they raise productivity or labour supply.`,
+    ],
+  },
+  flashcards: [
+    { id: '2.3.3-f1', front: `Shape of classical LRAS?`, back: `Vertical at the full-employment level of output.` },
+    { id: '2.3.3-f2', front: `Three sections of Keynesian AS?`, back: `Horizontal (spare capacity), upward-sloping (bottlenecks), vertical (full capacity).` },
+    { id: '2.3.3-f3', front: `Six spec factors shifting LRAS?`, back: `Technology, relative productivity, education/skills, regulation, demographics/migration, competition policy.` },
+    { id: '2.3.3-f4', front: `Effect of AD rise with classical LRAS (long run)?`, back: `Only the price level rises; real output unchanged.` },
+    { id: '2.3.3-f5', front: `Effect of AD rise on the horizontal Keynesian section?`, back: `Real output rises with no rise in the price level.` },
+    { id: '2.3.3-f6', front: `Labour productivity formula?`, back: `Real output ÷ number of workers (or hours worked).` },
+    { id: '2.3.3-f7', front: `How does competition policy raise LRAS?`, back: `More competition → firms cut inefficiency and innovate → higher productivity.` },
+    { id: '2.3.3-f8', front: `Evaluate supply-side factors for LRAS.`, back: `Time lags, uncertain size, cost, side-effects; AD must keep pace; factors are complementary.` },
+  ],
+};
+
+export const topics: TopicContent[] = [
+  t211, t212, t213, t214,
+  t221, t222, t223, t224, t225,
+  t231, t232, t233,
+];

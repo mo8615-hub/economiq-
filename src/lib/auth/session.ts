@@ -1,5 +1,6 @@
 import 'server-only';
 import { cookies, headers } from 'next/headers';
+import { connection } from 'next/server';
 import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { db, schema } from '@/lib/db';
@@ -37,6 +38,8 @@ type schema_UserPreferences = typeof schema.users.$inferSelect['preferences'];
 /** Returns the signed-in user or null. Reads request cookies, so callers must be dynamic. */
 export async function getSessionUser(): Promise<SessionUser | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  // Session validity depends on the current time, so this must run at request time, never in a prerender.
+  await connection();
   if (!token || token.length > 200) return null;
   const rows = await db
     .select({ user: schema.users })

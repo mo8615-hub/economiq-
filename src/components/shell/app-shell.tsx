@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
@@ -9,19 +10,34 @@ import { PRIMARY_NAV, SECONDARY_NAV, isActive } from './nav-items';
 import { Logo } from './logo';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
-  // The exam room hides navigation so nothing interferes with answering.
-  const focusMode = /^\/exams\/attempt\/[^/]+$/.test(path);
   return (
     <div className="relative min-h-dvh">
       <Backdrop />
-      {!focusMode && <Sidebar path={path} />}
-      {!focusMode && <MobileTopBar />}
-      <main id="main" className={cn('relative z-10 min-w-0', !focusMode && 'lg:pl-72')}>
-        <div className={cn(!focusMode && 'mx-auto w-full max-w-6xl px-4 pb-safe pt-4 sm:px-6 lg:px-10 lg:pt-10')}>{children}</div>
+      {/* The pathname is request-time data on dynamic routes, so the chrome that depends on it streams in. */}
+      <Suspense fallback={<Chrome path="" />}>
+        <RoutedChrome />
+      </Suspense>
+      <main id="main" className="relative z-10 min-w-0 lg:pl-72">
+        <div className="mx-auto w-full max-w-6xl px-4 pb-safe pt-4 sm:px-6 lg:px-10 lg:pt-10">{children}</div>
       </main>
-      {!focusMode && <BottomNav path={path} />}
     </div>
+  );
+}
+
+function RoutedChrome() {
+  const path = usePathname();
+  // The exam room (a full-screen overlay) hides navigation so nothing interferes with answering.
+  if (/^\/exams\/attempt\/[^/]+$/.test(path)) return null;
+  return <Chrome path={path} />;
+}
+
+function Chrome({ path }: { path: string }) {
+  return (
+    <>
+      <Sidebar path={path} />
+      <MobileTopBar />
+      <BottomNav path={path} />
+    </>
   );
 }
 

@@ -152,6 +152,13 @@ export const TYPE_DEFAULTS: Record<QuestionType, { cw: CommandWord; marks: numbe
  * Custom topic exam: build slots from requested question types until the requested total is reached.
  * Data-response slots share one set of extracts.
  */
+/** Realistic 9EC0 tariffs per question type. */
+export const TARIFFS: Record<QuestionType, number[]> = {
+  'multiple-choice': [1], definition: [2, 3], calculation: [2, 3, 4], explain: [3, 4, 5], examine: [8], assess: [10, 12],
+  discuss: [12, 15], evaluate: [12, 15, 25], 'data-response': [8, 10, 12], 'extended-essay': [25],
+};
+const LEVELLED: QuestionType[] = ['examine', 'assess', 'discuss', 'evaluate', 'data-response', 'extended-essay'];
+
 export function customPlan(opts: { types: QuestionType[]; totalMarks: number; questionCount: number }): SectionPlan[] {
   const types = opts.types.length ? opts.types : (['multiple-choice', 'explain', 'examine', 'evaluate'] as QuestionType[]);
   const slots: Slot[] = [];
@@ -160,16 +167,20 @@ export function customPlan(opts: { types: QuestionType[]; totalMarks: number; qu
   for (let i = 0; i < count && remaining > 0; i++) {
     const t = types[i % types.length];
     let m = TYPE_DEFAULTS[t].marks;
-    if (i === count - 1 && remaining > m) {
-      // put leftover marks into the last question only if a valid tariff exists
-      const options = [25, 20, 15, 12, 10, 8, 5, 4, 3, 2, 1].filter((x) => x <= remaining);
-      m = t === 'multiple-choice' ? 1 : options[0];
+    if (i === count - 1 && remaining > m && LEVELLED.includes(t)) {
+      // Leftover marks go into a final levelled question, using a real 9EC0 tariff.
+      m = Math.max(m, ...TARIFFS[t].filter((x) => x <= remaining));
     }
-    m = Math.min(m, remaining);
+    if (m > remaining) {
+      const fit = TARIFFS[t].filter((x) => x <= remaining).sort((a, b) => b - a)[0];
+      if (!fit) continue;
+      m = fit;
+    }
     remaining -= m;
-    const type: QuestionType = m >= 25 && t !== 'extended-essay' ? 'extended-essay' : t;
+    const type: QuestionType = t;
     const cw = m >= 25 ? 'Evaluate' : m >= 15 && !['evaluate', 'discuss', 'extended-essay'].includes(type) ? 'Evaluate' : TYPE_DEFAULTS[type].cw;
-    slots.push({ number: String(i + 1), questionGroup: String(i + 1), section: 'A', marks: m, type, commandWord: cw, usesExtracts: type === 'data-response' });
+    const n = String(slots.length + 1);
+    slots.push({ number: n, questionGroup: n, section: 'A', marks: m, type, commandWord: cw, usesExtracts: type === 'data-response' });
   }
   return [{ id: 'A', title: 'Questions', instructions: 'Answer ALL questions.', marks: slots.reduce((a, s) => a + s.marks, 0), slots }];
 }

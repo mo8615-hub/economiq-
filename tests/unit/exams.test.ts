@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { paperPlan, attainableMarks, customPlan, levelBands } from '@/lib/exams/structure';
+import { checkSection, checkPaperTotals, SYNTHETIC_NOTE } from '@/lib/exams/validate';
+import { fixtureSection } from '@/lib/ai/fixtures';
+
+const slotsOf = (k: 'paper1' | 'paper2' | 'paper3') => paperPlan(k).flatMap((s) => s.slots);
+
+describe('9EC0 paper structure', () => {
+  it.each(['paper1', 'paper2', 'paper3'] as const)('%s totals 100 attainable marks', (k) => {
+    expect(attainableMarks(slotsOf(k))).toBe(100);
+    expect(checkPaperTotals(slotsOf(k), 100, attainableMarks(slotsOf(k)))).toEqual([]);
+  });
+  it('papers 1 and 2 have 8 numbered question groups with one essay choice', () => {
+    const s = slotsOf('paper1');
+    expect(new Set(s.map((x) => x.questionGroup)).size).toBe(8);
+    expect(s.filter((x) => x.choiceGroup).map((x) => x.number)).toEqual(['7', '8']);
+  });
+  it('paper 3 has two 50-mark sections', () => {
+    expect(paperPlan('paper3').map((s) => attainableMarks(s.slots))).toEqual([50, 50]);
+  });
+  it('custom plan never exceeds requested marks', () => {
+    for (const total of [5, 17, 40, 100]) {
+      const p = customPlan({ types: ['explain', 'evaluate'], totalMarks: total, questionCount: 6 });
+      expect(attainableMarks(p[0].slots)).toBeLessThanOrEqual(total);
+      expect(p[0].slots.every((s) => s.marks > 0)).toBe(true);
+    }
+  });
+  it('level bands only for levelled tariffs and cover the full mark', () => {
+    expect(levelBands(5)).toBeNull();
+    for (const m of [8, 10, 12, 15, 25]) {
+      const lb = levelBands(m)!;
+      const top = Math.max(...lb.kaa.map((l) => l.range[1])) + Math.max(0, ...lb.evaluation.map((l) => l.range[1]));
+      expect(top).toBe(m);
+    }
+  });
+});
+
+describe('section validator', () => {
+  const plan = paperPlan('paper1');
+  const allowed = ['1.2.2', '3.1.1'];
+  it('accepts the fixture for every section and labels synthetic data', () => {
+    for (const sec of plan) {
+      const r = checkSection(fixtureSection(sec.slots, allowed), sec.slots, allowed);
+      expect(r.errors).toEqual([]);
+      for (const e of r.section.extracts) if (e.table) expect(e.table.note).toContain(SYNTHETIC_NOTE);
+    }
+  });
+  it('rejects wrong numbering, bad AO sums, broken MCQ and missing calc', () => {
+    const sec = plan[0];
+    const bad = fixtureSection(sec.slots, allowed);
+    bad.questions[0].options = bad.questions[0].options.slice(0, 3);
+    bad.questions[1].markScheme.aoMarks.ao1 += 1;
+    bad.questions[3].markScheme.calculation = null;
+    bad.questions.pop();
+    const r = checkSection(bad, sec.slots, allowed);
+    expect(r.errors.join(' ')).toMatch(/exactly four options/);
+    expect(r.errors.join(' ')).toMatch(/AO marks sum/);
+    expect(r.errors.join(' ')).toMatch(/calculation but has no worked answer/);
+    expect(r.errors.join(' ')).toMatch(/Questions must be exactly/);
+  });
+  it('rejects invented data attributed to a real body', () => {
+    const sec = plan[1];
+    const bad = fixtureSection(sec.slots, allowed);
+    bad.extracts[0].table!.note = 'Source: ONS';
+    expect(checkSection(bad, sec.slots, allowed).errors.join(' ')).toMatch(/real organisation/);
+  });
+  it('strips disallowed topic codes and bogus extract refs', () => {
+    const sec = plan[1];
+    const s = fixtureSection(sec.slots, allowed);
+    s.questions[0].topicCodes.push('9.9.9');
+    s.questions[0].extractRefs.push('Z');
+    const r = checkSection(s, sec.slots, allowed);
+    expect(r.errors).toEqual([]);
+    expect(r.section.questions[0].topicCodes).not.toContain('9.9.9');
+    expect(r.section.questions[0].extractRefs).not.toContain('Z');
+  });
+  it('flags a section that uses only disallowed topics', () => {
+    const sec = plan[2];
+    const s = fixtureSection(sec.slots, ['2.1.1']);
+    expect(checkSection(s, sec.slots, allowed).errors.join(' ')).toMatch(/allowed specification topic/);
+  });
+});
+
+describe('custom plan tariffs', async () => {
+  const { TARIFFS } = await import('@/lib/exams/structure');
+  it('only uses real tariffs for each type', () => {
+    const all = ['multiple-choice', 'definition', 'calculation', 'explain', 'examine', 'assess', 'discuss', 'evaluate', 'data-response', 'extended-essay'] as const;
+    for (let total = 5; total <= 100; total += 7)
+      for (let n = 1; n <= 12; n += 3)
+        for (let k = 0; k < all.length; k++) {
+          const types = [all[k], all[(k + 3) % all.length], all[(k + 7) % all.length]];
+          const slots = customPlan({ types: [...types], totalMarks: total, questionCount: n })[0].slots;
+          expect(attainableMarks(slots)).toBeLessThanOrEqual(total);
+          for (const s of slots) expect(TARIFFS[s.type]).toContain(s.marks);
+          expect(slots.map((s) => s.number)).toEqual(slots.map((_, i) => String(i + 1)));
+        }
+  });
+});

@@ -53,7 +53,7 @@ export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRe
             </defs>
             {/* axes */}
             <path d={`M${sx(0)},${sy(100) - 6} L${sx(0)},${sy(0)} L${sx(100) + 6},${sy(0)}`} fill="none" stroke="rgba(231,234,243,.55)" strokeWidth="1.4" />
-            <text x={sx(0) - 8} y={sy(100) - 2} fill="#c4cadb" fontSize="12" textAnchor="end">{spec.yLabel}</text>
+            <text x={sx(0) - 6} y={sy(100) - 9} fill="#c4cadb" fontSize="12" textAnchor="start">{spec.yLabel}</text>
             <text x={sx(100) + 4} y={sy(0) + 30} fill="#c4cadb" fontSize="12" textAnchor="end">{spec.xLabel}</text>
             <text x={sx(0) - 8} y={sy(0) + 14} fill="#6b7591" fontSize="11" textAnchor="end">O</text>
             <AnimatePresence>
