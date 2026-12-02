@@ -1,0 +1,108 @@
+import type { DiagramSpec } from './types';
+
+/** Reference diagrams. Coordinates: 0–100 on both axes, origin bottom-left. */
+export const coreDiagrams: DiagramSpec[] = [
+  {
+    id: 'supply-demand',
+    title: 'Supply, demand and equilibrium',
+    topics: ['1.2.2', '1.2.4', '1.2.6', '1.2.7'],
+    summary: 'How the price mechanism moves a market to a new equilibrium after an increase in demand.',
+    xLabel: 'Quantity',
+    yLabel: 'Price',
+    elements: [
+      { key: 'S', kind: 'curve', points: [[10, 10], [90, 90]], label: 'S', tone: 'supply' },
+      { key: 'D1', kind: 'curve', points: [[10, 90], [90, 10]], label: 'D₁', tone: 'demand' },
+      { key: 'E1', kind: 'point', at: [50, 50], label: 'E₁' },
+      { key: 'g1', kind: 'guide', at: [50, 50], xTick: 'Q₁', yTick: 'P₁' },
+      { key: 'D2', kind: 'curve', points: [[20, 95], [95, 20]], label: 'D₂', tone: 'demand' },
+      { key: 'shift', kind: 'arrow', from: [62, 38], to: [72, 48], tone: 'highlight' },
+      { key: 'excess', kind: 'arrow', from: [50, 50.5], to: [65, 50.5], label: 'excess demand', tone: 'loss' },
+      { key: 'E2', kind: 'point', at: [57.5, 57.5], label: 'E₂' },
+      { key: 'g2', kind: 'guide', at: [57.5, 57.5], xTick: 'Q₂', yTick: 'P₂' },
+    ],
+    steps: [
+      { title: 'Initial equilibrium', text: 'The market clears at E₁ where quantity demanded equals quantity supplied, giving price P₁ and quantity Q₁.', show: ['S', 'D1', 'E1', 'g1'] },
+      { title: 'Demand increases', text: 'A non-price determinant changes (e.g. rising incomes for a normal good), so demand shifts right from D₁ to D₂. More is demanded at every price.', show: ['S', 'D1', 'E1', 'g1', 'D2', 'shift'], highlight: ['D2'] },
+      { title: 'Excess demand at P₁', text: 'At the old price P₁ quantity demanded now exceeds quantity supplied. This shortage acts as a signal: consumers compete for limited goods and price is bid up (rationing function).', show: ['S', 'D1', 'g1', 'D2', 'excess'], highlight: ['excess'] },
+      { title: 'New equilibrium', text: 'The higher price rations demand (contraction along D₂) and acts as an incentive for firms to supply more (extension along S). The market clears at E₂: higher price P₂ and higher quantity Q₂.', show: ['S', 'D1', 'g1', 'D2', 'E2', 'g2'], highlight: ['E2'] },
+    ],
+    explanations: [
+      { title: 'Shift vs movement', text: 'A change in the good’s own price causes a movement along a curve (extension/contraction). A change in any other determinant (income, tastes, price of substitutes) shifts the whole curve.' },
+      { title: 'Signalling, incentive, rationing', text: 'The rising price signals scarcity, gives producers an incentive to expand output, and rations the good to those most willing and able to pay.' },
+    ],
+    quiz: [
+      { q: 'What causes the movement from D₁ to D₂?', options: ['A fall in the price of the good', 'A change in a non-price determinant of demand', 'An increase in supply', 'A government maximum price'], answer: 1, explain: 'Curves shift only when a non-price determinant changes. A change in the good’s own price causes a movement along the curve.' },
+      { q: 'At P₁ after the demand increase, the market has…', options: ['Excess supply', 'Excess demand', 'An equilibrium', 'Allocative efficiency'], answer: 1, explain: 'Quantity demanded on D₂ at P₁ exceeds quantity supplied on S, so there is a shortage.' },
+      { q: 'The move from E₁ to E₂ along the supply curve is called…', options: ['An increase in supply', 'A contraction of supply', 'An extension of supply', 'A shift in supply'], answer: 2, explain: 'Higher price → firms supply more → an extension (movement along) the supply curve.' },
+    ],
+  },
+  {
+    id: 'indirect-tax',
+    title: 'Specific indirect tax: incidence and welfare',
+    topics: ['1.2.9', '1.4.1'],
+    summary: 'A specific (per-unit) tax shifts supply vertically up by the tax. The burden is shared according to the relative price elasticities.',
+    xLabel: 'Quantity',
+    yLabel: 'Price',
+    elements: [
+      { key: 'S', kind: 'curve', points: [[10, 10], [90, 90]], label: 'S', tone: 'supply' },
+      { key: 'St', kind: 'curve', points: [[10, 30], [75, 95]], label: 'S + tax', tone: 'cost' },
+      { key: 'D', kind: 'curve', points: [[10, 90], [90, 10]], label: 'D', tone: 'demand' },
+      { key: 'E1', kind: 'point', at: [50, 50], label: 'E₁' },
+      { key: 'g1', kind: 'guide', at: [50, 50], xTick: 'Q₁', yTick: 'P₁' },
+      { key: 'E2', kind: 'point', at: [40, 60], label: 'E₂' },
+      { key: 'g2', kind: 'guide', at: [40, 60], xTick: 'Q₂', yTick: 'Pc' },
+      { key: 'gp', kind: 'guide', at: [40, 40], yTick: 'Pp' },
+      { key: 'taxarrow', kind: 'arrow', from: [40, 40.5], to: [40, 59.5], label: 'tax per unit', tone: 'highlight' },
+      { key: 'cons', kind: 'area', points: [[0, 50], [40, 50], [40, 60], [0, 60]], label: 'Consumer burden', labelPos: [20, 55], tone: 'loss' },
+      { key: 'prod', kind: 'area', points: [[0, 40], [40, 40], [40, 50], [0, 50]], label: 'Producer burden', labelPos: [20, 45], tone: 'cost' },
+      { key: 'dwl', kind: 'area', points: [[40, 60], [50, 50], [40, 40]], label: 'DWL', labelPos: [44, 50], tone: 'muted' },
+    ],
+    steps: [
+      { title: 'Before the tax', text: 'The free-market equilibrium is at E₁ with price P₁ and quantity Q₁.', show: ['S', 'D', 'E1', 'g1'] },
+      { title: 'Tax shifts supply', text: 'A specific tax raises each firm’s costs by a fixed amount per unit, so supply shifts vertically upwards by the tax to S + tax (parallel shift).', show: ['S', 'St', 'D', 'E1', 'g1'], highlight: ['St'] },
+      { title: 'New equilibrium', text: 'Consumers now pay Pc and quantity falls to Q₂. Producers receive Pp = Pc − tax. The vertical gap between the supply curves at Q₂ is the tax per unit.', show: ['S', 'St', 'D', 'E2', 'g2', 'gp', 'taxarrow', 'g1'], highlight: ['E2'] },
+      { title: 'Who pays?', text: 'Government revenue = tax per unit × Q₂. The consumer share is (Pc − P₁) × Q₂ and the producer share is (P₁ − Pp) × Q₂. Here demand and supply have equal slopes so the burden is split equally; the more price inelastic side bears more of the tax.', show: ['S', 'St', 'D', 'E2', 'g2', 'gp', 'g1', 'cons', 'prod'], highlight: ['cons', 'prod'] },
+      { title: 'Deadweight loss', text: 'Units between Q₂ and Q₁ are no longer traded even though consumers valued them above their cost of production: a welfare (deadweight) loss. If the tax corrects a negative externality, this may instead move output towards the social optimum.', show: ['S', 'St', 'D', 'E2', 'g2', 'gp', 'g1', 'cons', 'prod', 'dwl'], highlight: ['dwl'] },
+    ],
+    explanations: [
+      { title: 'Ad valorem vs specific', text: 'A specific tax is a fixed amount per unit (parallel shift). An ad valorem tax is a percentage of price, so the gap widens as price rises (pivoting shift).' },
+      { title: 'Elasticity and incidence', text: 'If demand is price inelastic, firms can pass most of the tax on to consumers. If demand is price elastic, producers absorb more of it.' },
+    ],
+    quiz: [
+      { q: 'A specific tax shifts the supply curve…', options: ['Down by the tax', 'Vertically up by the tax per unit', 'Right by the tax', 'It does not shift supply'], answer: 1, explain: 'The tax adds a fixed cost per unit, so at every quantity firms need a higher price: a vertical upward shift equal to the tax.' },
+      { q: 'Which area is the government’s tax revenue?', options: ['Only the consumer burden', 'Tax per unit × Q₂ (both burden rectangles)', 'The deadweight loss triangle', 'P₁ × Q₁'], answer: 1, explain: 'Revenue is the tax per unit multiplied by the new quantity traded, which equals the consumer plus producer burden rectangles.' },
+      { q: 'If demand were perfectly price inelastic, the consumer burden would be…', options: ['Zero', 'Half the tax', 'The whole tax', 'Impossible to know'], answer: 2, explain: 'With vertical demand, quantity does not change and price rises by the full amount of the tax.' },
+    ],
+  },
+  {
+    id: 'ad-as',
+    title: 'Aggregate demand and aggregate supply',
+    topics: ['2.2.1', '2.3.1', '2.3.2', '2.4.3'],
+    summary: 'An increase in AD raises real output and the price level in the short run; the effect depends on spare capacity.',
+    xLabel: 'Real national output (Y)',
+    yLabel: 'Price level',
+    elements: [
+      { key: 'SRAS', kind: 'curve', points: [[10, 15], [90, 85]], label: 'SRAS', tone: 'supply' },
+      { key: 'AD1', kind: 'curve', points: [[10, 85], [90, 15]], label: 'AD₁', tone: 'demand' },
+      { key: 'E1', kind: 'point', at: [50, 50], label: 'E₁' },
+      { key: 'g1', kind: 'guide', at: [50, 50], xTick: 'Y₁', yTick: 'P₁' },
+      { key: 'AD2', kind: 'curve', points: [[25, 87.5], [95, 26.25]], label: 'AD₂', tone: 'demand' },
+      { key: 'shift', kind: 'arrow', from: [64, 38], to: [74, 46], tone: 'highlight' },
+      { key: 'E2', kind: 'point', at: [57.89, 56.9], label: 'E₂' },
+      { key: 'g2', kind: 'guide', at: [57.89, 56.9], xTick: 'Y₂', yTick: 'P₂' },
+    ],
+    steps: [
+      { title: 'Macroeconomic equilibrium', text: 'Equilibrium real output Y₁ and price level P₁ are where AD equals SRAS.', show: ['SRAS', 'AD1', 'E1', 'g1'] },
+      { title: 'AD shifts right', text: 'A rise in a component of AD = C + I + G + (X − M) — for example lower interest rates boosting consumption and investment — shifts AD right to AD₂.', show: ['SRAS', 'AD1', 'E1', 'g1', 'AD2', 'shift'], highlight: ['AD2'] },
+      { title: 'New equilibrium', text: 'Real output rises to Y₂ (economic growth, likely lower unemployment) and the price level rises to P₂ (demand-pull inflation). The split between output and prices depends on how much spare capacity exists.', show: ['SRAS', 'AD1', 'g1', 'AD2', 'E2', 'g2'], highlight: ['E2'] },
+    ],
+    explanations: [
+      { title: 'Why AD slopes down', text: 'A higher price level reduces real wealth (wealth effect), makes UK exports less competitive (trade effect) and, via higher interest rates, reduces spending (interest rate effect).' },
+      { title: 'Magnitude', text: 'The final rise in output is larger than the initial injection because of the multiplier, but smaller if the economy is near full capacity.' },
+    ],
+    quiz: [
+      { q: 'Which would shift AD to the right?', options: ['A rise in the price level', 'A fall in interest rates', 'A rise in oil prices', 'An increase in income tax'], answer: 1, explain: 'Lower interest rates reduce the cost of borrowing and the reward for saving, increasing C and I.' },
+      { q: 'A movement along AD is caused by…', options: ['A change in the price level', 'A change in government spending', 'A change in consumer confidence', 'A change in exports'], answer: 0, explain: 'Only a change in the price level moves the economy along AD; changes in components shift the curve.' },
+    ],
+  },
+];

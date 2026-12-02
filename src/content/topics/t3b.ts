@@ -1215,3 +1215,803 @@ Evaluation: the effect depends on the mobility of workers – if they can commut
       { id: '3.4.6-f8', front: 'What is countervailing power?', back: 'Power of one group (e.g. large buyer) that offsets the market power of another (e.g. large seller).' },
     ],
   },
+  // ───────────────────────────── 3.4.7 Contestability ─────────────────────────────
+  {
+    code: '3.4.7',
+    specOutcomes: [
+      { ref: 'a', text: "Know the features of a contestable market: low or no barriers to entry and exit, low sunk costs, access to the same technology as incumbents, and perfect information." },
+      { ref: 'b', text: "Explain how the threat of entry changes the behaviour of firms – keeping prices near average cost, cutting costs and earning only normal profit in the long run, even with few firms." },
+      { ref: 'c', text: "Identify and explain the different types of barriers to entry and exit (structural/natural, strategic, and legal)." },
+      { ref: 'd', text: "Explain what sunk costs are and why the higher they are, the less contestable a market becomes." },
+    ],
+    summary: "A contestable market is one in which entry and exit are free and costless, so incumbent firms – however few – must behave as if they face competition. The level of sunk costs and barriers to entry determines how contestable a market is and therefore how firms set prices.",
+    knowledge: {
+      notes: {
+        simple: `A market is **contestable** if new firms can enter and leave easily and cheaply. What matters is not how many firms there are now, but whether new ones could come in. If an existing firm charges high prices and makes big profits, a new firm could 'hit and run': enter, take the profits, and leave before the incumbent responds. To avoid this, incumbents keep prices low and costs down, even if there is only one of them. **Barriers to entry** – like high start-up costs, patents or brand loyalty – make markets less contestable. **Sunk costs** are costs you cannot get back if you leave, such as advertising; the higher they are, the riskier entry is.`,
+        standard: `**Contestable market theory** (Baumol, Panzar and Willig, 1982) shifts the focus from market structure to the threat of entry. A perfectly contestable market has: no barriers to entry or exit; zero sunk costs; entrants having access to the same technology and costs as incumbents; perfect information; and incumbents unable to respond instantly to entry (so hit-and-run entry is possible).
+
+**Implications for behaviour:** firms in a perfectly contestable market earn only normal profit in the long run, as any supernormal profit would attract hit-and-run entry. They are pushed to be productively efficient and avoid X-inefficiency because a lower-cost entrant could undercut them. Incumbents may use limit pricing (setting P close to AC) to deter entry. Even a monopoly could behave competitively. Firms may also invest to raise barriers, e.g. heavy advertising.
+
+**Types of barriers to entry:**
+• Structural (natural/innocent): economies of scale and high minimum efficient scale; high capital costs; natural monopoly; control of essential resources; network effects.
+• Strategic (artificial): limit and predatory pricing; heavy advertising and brand proliferation; exclusive contracts with suppliers or retailers; vertical integration; excess capacity as a threat.
+• Legal/statutory: patents, licences and franchises, regulation and standards.
+
+**Barriers to exit:** sunk costs, long-term contracts, redundancy costs, asset write-downs, and the cost of decommissioning.
+
+**Sunk costs:** costs that cannot be recovered on leaving the industry (e.g. advertising, R&D, specialised equipment with no resale value). High sunk costs raise the risk of entry and so reduce contestability. A market with large fixed costs can still be contestable if those costs are not sunk – e.g. aircraft can be leased and redeployed to other routes.`,
+        advanced: `Perfect contestability is a theoretical limit. In practice, incumbents usually can respond quickly with price cuts, undermining hit-and-run entry; and almost every market has some sunk costs. The theory nonetheless has major policy implications: it suggests that regulators should worry less about concentration and more about barriers to entry, and that deregulation and removal of legal barriers can discipline incumbents without breaking them up. The airline industry, once cited as the archetypal contestable market because aircraft are mobile assets, has turned out to be less contestable than predicted owing to scarce airport slots, network effects from hub airports, and loyalty schemes. Digital platforms illustrate the other extreme: low marginal costs and apparently easy entry coexist with powerful network effects and data advantages that make entry very difficult. Contestability is therefore best seen as a continuum, assessed by the size of sunk costs and the speed of incumbent response.`,
+      },
+      definitions: [
+        { term: 'Contestable market', definition: 'A market in which there are low barriers to entry and exit and low sunk costs, so the threat of entry constrains the behaviour of incumbent firms.' },
+        { term: 'Perfectly contestable market', definition: 'A market with no barriers to entry or exit and zero sunk costs, where entrants have the same costs as incumbents.' },
+        { term: 'Sunk costs', definition: 'Costs that cannot be recovered if a firm leaves the industry, such as advertising or specialised capital with no resale value.' },
+        { term: 'Barriers to entry', definition: 'Obstacles that make it difficult or costly for new firms to enter a market.' },
+        { term: 'Barriers to exit', definition: 'Costs or obstacles that make it difficult for a firm to leave a market, such as sunk costs and contractual obligations.' },
+        { term: 'Hit-and-run competition', definition: 'Entry into a market to exploit temporary supernormal profits, followed by exit before incumbents can respond.' },
+        { term: 'Minimum efficient scale (MES)', definition: 'The lowest output at which long-run average cost is minimised; a high MES relative to market size is a barrier to entry.' },
+      ],
+      theories: [
+        { name: 'Contestable markets theory (Baumol, Panzar and Willig)', explanation: 'The threat of potential entry, not the number of existing firms, determines whether firms behave competitively. In a perfectly contestable market even a monopolist earns only normal profit.' },
+        { name: 'Limit pricing', explanation: 'An incumbent sets price at the highest level that still deters entry, sacrificing short-run profit to protect long-run market position.' },
+      ],
+      equations: [
+        { name: 'Normal profit condition', formula: 'AR = AC', notes: 'Predicted long-run outcome in a perfectly contestable market.' },
+      ],
+      assumptions: [
+        'Potential entrants have access to the same technology and cost curves as incumbents.',
+        'Perfect information about profits and costs.',
+        'Zero (or low) sunk costs, so exit is costless.',
+        'Incumbents cannot respond immediately to entry.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `Think of a single bus company on a route. If it charges very high fares, another company could lease some buses and start running services. If things go badly, it could simply hand back the buses and leave, losing little. Knowing this, the existing company keeps fares reasonable. Now think of building a new railway line – it costs billions and the track cannot be moved or sold, so few will try. That market is not contestable, and the railway can charge more.`,
+        standard: `The mechanism is the threat of entry. If an incumbent sets P > AC, it earns supernormal profit. Potential entrants with the same costs and perfect information can enter, undercut slightly and still make a profit. With zero sunk costs, entry is riskless: if the incumbent responds, the entrant exits and recovers all its costs. Knowing this, a rational incumbent sets P = AC (normal profit) to remove the incentive to enter. It must also minimise costs, otherwise a more efficient entrant could undercut it. Thus in a contestable market, firms behave as if the market were competitive.
+
+The degree of contestability depends especially on sunk costs. Fixed costs are not a barrier if they are recoverable – capital that can be sold or redeployed. But if a large proportion is sunk – for example, a new soft drink brand must spend heavily on advertising that has no value if the firm leaves – the potential loss from a failed entry is large, entry is risky and incumbents can earn supernormal profit with less fear.
+
+Strategic barriers are designed by incumbents to reduce contestability: heavy advertising raises the sunk cost an entrant must match; exclusive dealing restricts access to distribution; and building excess capacity signals that the incumbent could flood the market if entry occurs.`,
+        advanced: `The theory assumes incumbents cannot change prices faster than entrants can enter – in many markets price changes are almost instantaneous, which makes hit-and-run entry unprofitable and undermines the theory's strongest predictions. Nonetheless, potential competition clearly matters empirically: incumbents' prices often fall when entry becomes likely (e.g. when a low-cost airline announces a new route). Policy designed around contestability – removing licensing restrictions, enforcing access to essential facilities (such as Openreach's network for broadband competitors), and lowering switching costs – can deliver competitive outcomes even where the number of firms is small. The degree of contestability is also endogenous: incumbents invest strategically in sunk costs to deter entry, which wastes resources.`,
+      },
+      steps: [
+        'Identify the barriers to entry and exit in the market.',
+        'Determine how large sunk costs are relative to total costs.',
+        'Explain how the threat of entry affects incumbents\' pricing (P close to AC).',
+        'Explain effects on costs/efficiency (pressure to avoid X-inefficiency).',
+        'Consider strategic behaviour by incumbents to raise barriers.',
+        'Evaluate realism: incumbents\' response speed, information, cost advantages.',
+      ],
+      examples: [
+        { title: 'Budget airlines', body: 'Aircraft can be leased and moved between routes, reducing sunk costs, which made the airline industry an early example of a contestable market after EU liberalisation in the 1990s. However, airport slots at congested airports remain a significant barrier.', kind: 'real-world' },
+        { title: 'Broadband access via Openreach', body: 'Regulation requires BT\'s Openreach to give rival broadband providers access to its network, lowering sunk costs for entrants and increasing contestability in retail broadband.', kind: 'real-world' },
+        { title: 'Hypothetical food truck market', body: 'A town has one food truck charging high prices. A rival can rent a truck by the month and leave easily if business is poor, so the incumbent keeps prices close to cost. (Illustrative scenario.)', kind: 'illustrative' },
+      ],
+      diagrams: ['monopoly', 'cost-curves'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Threat of entry disciplines a monopolist', steps: [
+          'A single firm supplies a market with low sunk costs and low barriers.',
+          'If it charges P > AC, potential entrants observe supernormal profit.',
+          'They could enter, undercut, earn profit, and exit at no cost if the incumbent responds.',
+          'To avoid this, the incumbent sets P close to AC and earns normal profit.',
+          'Consumers obtain near-competitive prices despite the market having one firm.',
+        ] },
+        { title: 'High sunk costs reduce contestability', steps: [
+          'Entering the market requires heavy spending on advertising and specialist equipment.',
+          'These costs cannot be recovered on exit.',
+          'Entry becomes risky: if it fails, the entrant loses its sunk investment.',
+          'Fewer firms attempt to enter, so incumbents face less threat.',
+          'Incumbents can sustain supernormal profit and may become X-inefficient.',
+        ] },
+        { title: 'Deregulation increases contestability', steps: [
+          'The government removes legal barriers such as licensing restrictions.',
+          'New firms are able to enter the market.',
+          'Incumbents face the threat or reality of competition.',
+          'They cut prices, reduce costs and improve service.',
+          'Consumer surplus and efficiency rise, provided entrants are not deterred by remaining structural barriers.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, an incumbent may earn supernormal profit even in a contestable market, because entry takes some time. In the long run, the threat (or reality) of entry pushes profits towards normal levels. However, over time incumbents may invest strategically in sunk costs – brand building, exclusive contracts – to make the market less contestable. Conversely, technological change (e.g. online sales channels) can reduce sunk costs and make previously protected markets more contestable.`,
+      microMacroLinks: [
+        'Links to 3.4.4 oligopoly: limit pricing and predatory pricing are strategic barriers to entry.',
+        'Links to 3.6.1 government intervention: deregulation, privatisation and competitive tendering are policies to increase contestability.',
+        'Links to 3.4.1 efficiency: contestability can secure productive efficiency and remove X-inefficiency without many firms.',
+        'Links to 3.3.2 economies of scale: a high minimum efficient scale is a structural barrier to entry.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Perfect contestability is rare', body: 'Almost all markets have some sunk costs; contestability is a matter of degree rather than an absolute.' },
+        { title: 'Speed of incumbent response', body: 'If incumbents can cut prices immediately, hit-and-run entry is not profitable, so the theory\'s predictions weaken.' },
+        { title: 'Incumbent cost advantages', body: 'Incumbents often have experience, brand loyalty and scale economies that entrants cannot match, contradicting the assumption of equal costs.' },
+        { title: 'Strategic barriers', body: 'Firms deliberately raise sunk costs (advertising, exclusive deals), so markets may become less contestable over time.' },
+        { title: 'Policy value', body: 'The theory justifies focusing competition policy on lowering barriers rather than breaking up firms, which may preserve economies of scale.' },
+      ],
+      stakeholders: [
+        { group: 'Consumers', impact: 'Lower prices and better service when markets are contestable, even with few firms.' },
+        { group: 'Incumbent firms', impact: 'Lower profits and pressure to cut costs; incentive to invest in strategic barriers.' },
+        { group: 'Potential entrants', impact: 'Opportunities where sunk costs are low; high risk where sunk costs are high.' },
+        { group: 'Government/regulators', impact: 'Can use deregulation and access rules to increase contestability.' },
+      ],
+      limitations: [
+        'Assumes entrants have the same costs and technology as incumbents.',
+        'Assumes incumbents cannot respond quickly to entry.',
+        'Assumes perfect information about incumbents\' profits.',
+      ],
+      advanced: `A top-band answer treats contestability as a spectrum determined primarily by sunk costs and the speed of incumbent response. It uses the theory to explain why a monopoly may behave competitively and why policy should target barriers to entry, while recognising that incumbents' cost advantages, strategic barriers and network effects mean that potential competition is often a weaker discipline than actual competition.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.4.7-q1', question: 'Explain why high sunk costs reduce the contestability of a market.', marks: 4, commandWord: 'Explain',
+          modelAnswer: `Sunk costs are costs that cannot be recovered when a firm leaves an industry, such as advertising or specialised equipment with no resale value. A contestable market is one where the threat of entry constrains incumbents. If sunk costs are high, a potential entrant risks losing a large amount if its entry fails or the incumbent responds with price cuts. This makes entry riskier and less attractive, so fewer firms are likely to enter. Incumbents therefore face less threat of competition and can keep prices above average cost and earn supernormal profits, meaning the market is less contestable.`,
+          markScheme: ['1 mark: definition of sunk costs.', '1 mark: definition/understanding of contestability.', '1 mark: higher risk/cost of failed entry deters entrants.', '1 mark: incumbents face less threat so can earn supernormal profit.'],
+          examinerTip: 'Distinguish sunk costs from fixed costs – fixed costs can be recoverable.',
+        },
+        {
+          id: '3.4.7-q2', question: 'Assess the extent to which the threat of entry affects the behaviour of firms with monopoly power.', marks: 10, commandWord: 'Assess',
+          modelAnswer: `Monopoly power is the ability of a firm to set prices above competitive levels. Contestable market theory argues that the threat of entry, rather than the number of existing firms, determines behaviour.
+
+If barriers to entry and sunk costs are low, a monopolist earning supernormal profit risks attracting hit-and-run entrants who could undercut it and then leave without loss. To deter this, the incumbent sets a price close to average cost, earning only normal profit. Diagrammatically, rather than producing where MC = MR with P well above AC, it produces a larger output where AR = AC. This improves allocative efficiency and raises consumer surplus.
+
+The threat of entry also pressures the firm to minimise costs: if it were X-inefficient, a lower-cost entrant could profitably undercut it. So contestability encourages productive efficiency and cost control.
+
+Evaluation: however, the effect depends on the degree of contestability. In markets with high sunk costs, such as rail infrastructure or pharmaceuticals, the threat is weak and the firm can behave as a traditional monopolist. Also, incumbents may respond to threatened entry with strategic barriers – limit pricing, heavy advertising or exclusive contracts – rather than by lowering prices permanently. If incumbents can cut prices immediately when entry occurs, hit-and-run entry is unprofitable, so the threat is less credible. Overall, the threat of entry can significantly restrain monopoly power where sunk costs are low, but in many real markets it is only a partial constraint.`,
+          markScheme: ['KAA L3 (5–6): explains hit-and-run entry, P close to AC, normal profit, cost minimisation/X-efficiency, with diagram or application.', 'KAA L2 (3–4): some explanation of threat of entry.', 'KAA L1 (1–2): basic knowledge.', 'Evaluation L2 (3–4): degree of contestability/sunk costs; strategic barriers; incumbent response speed; reasoned judgement.', 'Evaluation L1 (1–2): unsupported.'],
+          examinerTip: '"Extent" questions need a judgement – conclude with the conditions under which the threat is strong or weak.',
+        },
+        {
+          id: '3.4.7-q3', question: 'Evaluate the view that the government should focus on increasing contestability rather than on reducing market concentration.', marks: 25, commandWord: 'Evaluate',
+          modelAnswer: `Market concentration refers to the share of output accounted for by the largest firms, measured by concentration ratios. Contestability refers to how easily new firms can enter and exit, determined by barriers to entry and sunk costs. The view suggests that the threat of entry is more important than the number of existing firms.
+
+**The case for contestability.** Contestable market theory argues that if entry and exit are costless, incumbents must set prices close to average cost to deter hit-and-run entry. Even a monopoly would earn only normal profit and be under pressure to minimise costs, avoiding X-inefficiency. Thus government can achieve competitive outcomes without breaking up firms. Policies include removing legal barriers through deregulation (e.g. bus services outside London were deregulated in 1986), forcing access to essential infrastructure (Openreach), lowering switching costs for consumers, and competitive tendering for public contracts.
+
+**Preserving economies of scale.** Breaking up concentrated industries to reduce concentration may raise costs: if minimum efficient scale is large, smaller firms will operate at higher average cost, and prices may rise. In natural monopolies, more firms would duplicate infrastructure. Focusing on contestability preserves economies of scale while still disciplining firms, combining productive efficiency with competitive pricing.
+
+**Dynamic efficiency.** Large firms with supernormal profits may fund R&D. If they face contestable markets, they have both the funds and the incentive to innovate – to stay ahead of potential entrants. Reducing concentration could reduce the profits available for innovation.
+
+**Evaluation – limits of contestability.** However, perfect contestability rarely exists. Most industries involve significant sunk costs – advertising, specialised capital, R&D – which make entry risky. Incumbents can respond quickly with price cuts, so hit-and-run entry is often unprofitable; the threat of entry may then be weak. Incumbents may also have cost advantages through experience and brand loyalty, so entrants cannot match their costs. The airline industry shows that even markets once thought highly contestable can be protected by slot constraints and loyalty schemes.
+
+**Evaluation – strategic behaviour.** Firms in concentrated markets can raise barriers through limit pricing, exclusive contracts or predatory pricing. A high concentration also makes tacit collusion easier. Policies that reduce concentration – blocking mergers that would create a substantial lessening of competition, as the CMA does – may therefore be necessary alongside contestability measures.
+
+**Evaluation – digital markets.** In digital markets, network effects mean entry barriers are very high even though marginal costs are low. Here contestability is hard to create, and regulators increasingly use conduct rules for dominant firms, as in the UK's regime for firms with 'strategic market status'.
+
+**Conclusion.** Increasing contestability is a powerful and often preferable approach because it secures competitive behaviour without sacrificing economies of scale. It is most effective where sunk costs can be reduced through regulation or access rules. However, where sunk costs, network effects or strategic barriers are high, contestability alone will not discipline dominant firms, and controlling concentration through merger policy and direct regulation remains necessary. The best policy combines both: prevent further concentration through merger control, and reduce barriers to entry wherever possible.`,
+          markScheme: ['KAA L4 (13–16): clear definitions; detailed analysis of how contestability disciplines firms; economies of scale/natural monopoly; dynamic efficiency; policy examples (deregulation, Openreach, tendering).', 'KAA L3 (9–12): good analysis with application.', 'KAA L2 (5–8): limited development.', 'KAA L1 (1–4): basic knowledge.', 'Evaluation L3 (7–9): sunk costs and realism; incumbent response; strategic barriers; collusion risk in concentrated markets; digital markets; balanced conclusion.', 'Evaluation L2 (4–6): some evaluation.', 'Evaluation L1 (1–3): generic.'],
+          examinerTip: 'Explicitly contrast "structure" (concentration) with "behaviour" driven by potential entry, and reach a conditional conclusion.',
+        },
+      ],
+      examinerAdvice: [
+        'Emphasise that contestability depends on the THREAT of entry, not the number of firms.',
+        'Distinguish sunk costs from fixed costs – a classic discriminator.',
+        'Classify barriers as structural, strategic or legal and give an example of each.',
+        'Use contestability as evaluation in monopoly and oligopoly questions.',
+      ],
+      commonMistakes: [
+        'Saying a contestable market must have many firms.',
+        'Treating all fixed costs as sunk costs.',
+        'Assuming contestable markets always have low prices without explaining the threat of entry mechanism.',
+        'Listing barriers to entry without explaining how they reduce contestability.',
+        'Forgetting barriers to exit, which also reduce contestability.',
+      ],
+    },
+    flashcards: [
+      { id: '3.4.7-f1', front: 'What is a contestable market?', back: 'One with low barriers to entry/exit and low sunk costs, so the threat of entry constrains incumbents.' },
+      { id: '3.4.7-f2', front: 'What are sunk costs?', back: 'Costs that cannot be recovered when leaving the industry (e.g. advertising).' },
+      { id: '3.4.7-f3', front: 'Predicted outcome in a perfectly contestable market?', back: 'Normal profit (P = AC) and no X-inefficiency, even with one firm.' },
+      { id: '3.4.7-f4', front: 'What is hit-and-run competition?', back: 'Entering to capture supernormal profit then leaving before incumbents respond.' },
+      { id: '3.4.7-f5', front: 'Three types of barriers to entry?', back: 'Structural (economies of scale), strategic (limit pricing, advertising), legal (patents, licences).' },
+      { id: '3.4.7-f6', front: 'Give two barriers to exit.', back: 'Sunk costs; long-term contracts; redundancy costs; asset write-downs.' },
+      { id: '3.4.7-f7', front: 'Why might an airline market be less contestable than theory suggests?', back: 'Airport slot constraints, loyalty schemes and hub network effects.' },
+      { id: '3.4.7-f8', front: 'Evaluation: why may the threat of entry be weak?', back: 'Incumbents can cut prices instantly; they have cost advantages; sunk costs are rarely zero.' },
+    ],
+  },
+  // ───────────────────────────── 3.5.1 Demand for labour ─────────────────────────────
+  {
+    code: '3.5.1',
+    specOutcomes: [
+      { ref: 'a', text: "Explain the factors that affect how many workers firms want to hire, including the wage rate, labour productivity, the price of the product, the cost and availability of capital, and non-wage costs." },
+      { ref: 'b', text: "Understand that labour is demanded not for its own sake but because of the demand for the goods and services workers produce (derived demand)." },
+    ],
+    summary: "Firms demand labour because of the output it produces, so labour demand is a derived demand. In a competitive market the demand curve for labour is the marginal revenue product (MRP) curve, which shifts with productivity, product prices and demand, the price of capital and non-wage costs.",
+    knowledge: {
+      notes: {
+        simple: `Businesses do not want workers for their own sake – they want them because of what they produce and sell. That is why the demand for labour is called a **derived demand**: it comes from the demand for the product. If people buy more cars, car firms want more workers. The higher the wage, the fewer workers firms want, so the demand curve for labour slopes downward. Demand for labour increases if workers become more productive, if the product sells for a higher price, or if machines become more expensive compared with workers. Extra costs of employing people, like employer National Insurance, reduce demand for labour.`,
+        standard: `**Marginal revenue product (MRP) theory:** a profit-maximising firm hires workers up to the point where the wage (the marginal cost of labour in a competitive labour market) equals the marginal revenue product of labour. MRP = MPP × MR, where MPP is the marginal physical product (extra output from one more worker) and MR is the marginal revenue from selling that output. In a perfectly competitive product market MR = P, so MRP = MPP × P.
+
+Because of diminishing marginal returns in the short run (with capital fixed), MPP eventually falls as more workers are added, so MRP slopes downward. The MRP curve is the firm's demand curve for labour. A change in the wage causes a movement along it; other factors shift it.
+
+**Factors shifting the demand for labour:**
+• Productivity of labour (MPP) – improved skills, training or technology raise MPP and shift MRP right.
+• Demand for and price of the final product – higher demand raises price/MR and shifts MRP right (derived demand).
+• Price and availability of substitutes, especially capital – if machines become cheaper, firms may substitute capital for labour (demand falls), though if capital is complementary to labour, demand may rise.
+• Non-wage costs – employer National Insurance contributions, pension auto-enrolment, training and recruitment costs raise the total cost of employing workers and reduce demand.
+• Number of firms in the industry – market demand is the sum of firms' demand.
+• Government policy and expectations (e.g. business confidence).
+
+**Derived demand:** because labour demand depends on the product market, an economic downturn that reduces consumer spending reduces the demand for labour across many industries, causing cyclical unemployment.`,
+        advanced: `MRP theory is elegant but has limitations. In many jobs – public services, teaching, management, team production – the marginal product of an individual worker is hard or impossible to measure, so wages are set through bargaining, conventions and pay scales rather than MRP. Firms with product market power face MR < P, so their MRP lies below the 'value of marginal product' (MPP × P), meaning workers are paid less than the market value of their output. In monopsony, wages are set below MRP.
+
+The elasticity of demand for labour is governed by Marshall's rules of derived demand: demand for labour is more elastic when (i) demand for the final product is more elastic; (ii) labour is easily substitutable with capital; (iii) labour costs are a large share of total costs; and (iv) the supply of substitute factors is elastic. These are important for evaluating minimum wages and union bargaining. Technological change can be labour-saving (automation substitutes for routine tasks) or labour-augmenting (raising MPP); recent debates over AI and automation turn on which effect dominates in different occupations.`,
+      },
+      definitions: [
+        { term: 'Derived demand', definition: 'Demand for a factor of production that arises from the demand for the goods or services it produces.' },
+        { term: 'Marginal physical product (MPP)', definition: 'The additional output produced by employing one more worker, holding other factors constant.' },
+        { term: 'Marginal revenue product (MRP)', definition: 'The additional revenue generated by employing one more worker: MRP = MPP × MR.' },
+        { term: 'Law of diminishing marginal returns', definition: 'In the short run, as more of a variable factor is added to a fixed factor, the marginal product of the variable factor eventually falls.' },
+        { term: 'Non-wage costs', definition: 'Costs of employing workers other than wages, such as employer National Insurance contributions, pension contributions, training and recruitment.' },
+        { term: 'Labour productivity', definition: 'Output per worker (or per hour worked).' },
+        { term: 'Elasticity of demand for labour', definition: 'The responsiveness of the quantity of labour demanded to a change in the wage rate: %ΔQd of labour ÷ %ΔW.' },
+      ],
+      theories: [
+        { name: 'Marginal revenue product theory', explanation: 'Firms employ workers up to the point where the wage equals MRP; the MRP curve is the demand curve for labour.' },
+        { name: 'Marshall\'s rules of derived demand', explanation: 'Labour demand is more wage-elastic when product demand is elastic, substitution with capital is easy, labour is a large share of costs, and substitute factors are elastic in supply.' },
+      ],
+      equations: [
+        { name: 'Marginal revenue product', formula: 'MRP = MPP × MR', notes: 'In perfect product market competition MR = P, so MRP = MPP × P.' },
+        { name: 'Hiring rule (competitive labour market)', formula: 'W = MRP', notes: 'Hire up to the point where the wage equals MRP; W = MCL in a competitive labour market.' },
+        { name: 'Elasticity of demand for labour', formula: 'PEDL = %ΔQ of labour demanded ÷ %Δ wage', notes: 'Negative; quoted in absolute value. >1 elastic, <1 inelastic.' },
+        { name: 'Labour productivity', formula: 'Productivity = output ÷ number of workers (or hours)', notes: 'Higher productivity raises MPP and so MRP.' },
+      ],
+      assumptions: [
+        'Firms are profit maximisers.',
+        'The marginal product of each worker can be measured.',
+        'In the simple model, both product and labour markets are perfectly competitive.',
+        'Other factors (e.g. capital) are fixed in the short run.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `A café owner hires another barista only if the extra coffees that person makes bring in more money than their wage. Adding more staff behind the same counter eventually leads to people getting in each other's way, so each extra worker adds less. That is why firms hire fewer workers when wages are high. If coffee becomes more popular, or baristas get faster, each worker brings in more money and the café hires more.`,
+        standard: `**Deriving the demand curve:** suppose the product sells for £5. The 1st worker adds 20 units (MRP £100), the 2nd 18 (£90), the 3rd 14 (£70), the 4th 10 (£50). At a wage of £70, the firm hires 3 workers – the 4th would add £50 of revenue but cost £70. If the wage fell to £50, it would hire 4. So quantity demanded rises as the wage falls: the MRP curve is the demand curve. (Illustrative figures.)
+
+**Shifts:** if the product price rises to £6, each worker's MRP rises and the curve shifts right – more workers are demanded at every wage. If training raises MPP, the same effect occurs. If firms must pay higher employer National Insurance, the total cost of each worker rises, so at any given wage paid to workers firms hire fewer – demand shifts left.
+
+**Derived demand in practice:** a fall in consumer demand during a recession reduces MR for firms, shifting MRP left and reducing employment. Structural changes in demand – for example the shift from high-street to online retail – reduce demand for shop workers while increasing demand for warehouse and delivery workers.
+
+**Capital substitution:** if the cost of capital falls relative to wages (e.g. cheaper self-checkout technology), firms substitute capital for labour, reducing the demand for some workers – although demand for workers who maintain and complement the technology may rise.`,
+        advanced: `The MRP approach implies that wage differentials reflect productivity differences, but this is only one explanation. Discrimination, monopsony power, union bargaining, compensating differentials and institutional pay scales all affect wages. The model also treats labour as homogeneous within an occupation, whereas firms invest in firm-specific human capital and may 'hoard' labour in recessions to avoid rehiring and training costs, so employment responds more slowly to falls in demand than MRP theory predicts. Furthermore, the relationship can work in reverse: efficiency-wage theory suggests that paying higher wages can raise productivity (by improving motivation and reducing turnover), meaning MPP depends partly on the wage.`,
+      },
+      steps: [
+        'Explain that firms demand labour to produce output that they sell (derived demand).',
+        'Define MPP and MR, and calculate MRP = MPP × MR.',
+        'Use diminishing returns to explain why MRP falls as employment rises.',
+        'Show the firm hires where W = MRP; the MRP curve is the demand curve.',
+        'Distinguish movements (wage changes) from shifts (productivity, product price, capital costs, non-wage costs).',
+        'Evaluate the realism of MRP theory.',
+      ],
+      examples: [
+        { title: 'Self-service checkouts', body: 'The spread of self-service checkouts in UK supermarkets illustrates substitution of capital for labour, reducing demand for checkout staff.', kind: 'real-world' },
+        { title: 'Employer National Insurance', body: 'Employer National Insurance contributions are a non-wage cost of employment in the UK; increases in these contributions raise the cost of hiring and can reduce labour demand.', kind: 'real-world' },
+        { title: 'Pandemic and hospitality', body: 'During the 2020 lockdowns, demand for hospitality services collapsed, sharply reducing the demand for hospitality workers – a clear example of derived demand.', kind: 'real-world' },
+        { title: 'MRP calculation', body: 'If a worker produces 8 extra units per hour and each sells for £12 in a competitive market, MRP = 8 × £12 = £96 per hour. (Illustrative figures.)', kind: 'illustrative' },
+      ],
+      diagrams: ['labour-market'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Rise in product demand increases labour demand', steps: [
+          'Consumer demand for a product rises, e.g. due to higher incomes.',
+          'The product price (and MR) rises.',
+          'MRP = MPP × MR increases for each worker.',
+          'The MRP (demand for labour) curve shifts right.',
+          'At the existing wage, firms hire more workers; in the market, wages and employment rise.',
+        ] },
+        { title: 'Automation and labour demand', steps: [
+          'The cost of capital equipment (e.g. robots) falls relative to wages.',
+          'Firms substitute capital for labour in routine tasks.',
+          'Demand for low-skilled routine labour shifts left, reducing wages and employment in those jobs.',
+          'Demand for skilled workers who complement the technology rises (MPP increases).',
+          'Wage inequality between skill groups may widen.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, with capital fixed, demand for labour is relatively inelastic: firms cannot easily substitute capital for labour, and diminishing returns determine the slope of MRP. In the long run, firms can change their capital stock and production methods, so substitution is easier and demand for labour becomes more elastic. Long-run changes in technology and product demand can permanently shift the demand for particular types of labour, causing structural unemployment.`,
+      microMacroLinks: [
+        'Links to 2.2 aggregate demand and 2.5.3 employment/unemployment: falling AD reduces the derived demand for labour, causing cyclical unemployment.',
+        'Links to 3.3.2 costs: diminishing marginal returns underpin both the MPP curve and rising short-run MC.',
+        'Links to 3.5.3 wage determination: MRP is the demand curve in the labour market equilibrium diagram.',
+        'Links to 3.4.6 monopsony: monopsonists pay wages below MRP.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Measuring MPP', body: 'In service and public sector jobs, individual output is hard to measure, so MRP theory has limited explanatory power for pay.' },
+        { title: 'Labour hoarding', body: 'Firms may retain workers in a downturn to avoid redundancy, recruitment and training costs, so labour demand adjusts slowly.' },
+        { title: 'Efficiency wages', body: 'Higher wages may raise productivity, so causation can run from wages to MRP.' },
+        { title: 'Market structure', body: 'Product market power means MR < P and monopsony means wages < MRP; the simple competitive model overstates the link between pay and productivity.' },
+        { title: 'Complementarity of capital', body: 'Technology can increase demand for labour by raising productivity and creating new tasks, not only replace workers.' },
+      ],
+      stakeholders: [
+        { group: 'Workers', impact: 'Employment and pay depend on productivity and product demand; training raises MRP.' },
+        { group: 'Firms', impact: 'Hire up to W = MRP; non-wage costs and capital prices affect hiring decisions.' },
+        { group: 'Government', impact: 'Taxes such as employer National Insurance and policies on training influence labour demand.' },
+        { group: 'Consumers', impact: 'Their spending determines product demand, from which labour demand is derived.' },
+      ],
+      limitations: [
+        'Assumes workers are homogeneous and MPP is measurable.',
+        'Assumes profit maximisation and competitive markets.',
+        'Ignores institutional wage setting and bargaining.',
+      ],
+      advanced: `A top answer applies MRP theory carefully but recognises it as a model of the demand side only. It explains derived demand through the product market and uses Marshall's rules to judge how responsive employment will be to wage changes, while acknowledging that measurability problems, labour hoarding, efficiency wages and market power weaken the link between pay and productivity in practice.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.5.1-q1', question: 'A worker\'s marginal physical product is 15 units per day. The firm sells its output in a perfectly competitive market at £8 per unit. Calculate the worker\'s marginal revenue product and explain whether the firm should employ the worker at a daily wage of £100.', marks: 4, commandWord: 'Calculate',
+          modelAnswer: `MRP = MPP × MR. In perfect competition MR = P = £8, so MRP = 15 × £8 = £120 per day. A profit-maximising firm should employ the worker because the additional revenue the worker generates (£120) exceeds the additional cost (wage of £100), adding £20 per day to profit. The firm should continue hiring workers until MRP equals the wage.`,
+          markScheme: ['1 mark: correct formula MRP = MPP × MR.', '1 mark: correct answer £120 (with units).', '1 mark: decision to employ.', '1 mark: explanation – MRP > wage adds to profit; hire until W = MRP.'],
+          examinerTip: 'Show your working and include units – "£120 per day".',
+        },
+        {
+          id: '3.5.1-q2', question: 'Examine two factors which might cause the demand for labour in the UK construction industry to increase.', marks: 8, commandWord: 'Examine',
+          modelAnswer: `The demand for labour is a derived demand – it depends on the demand for the product that labour produces.
+
+First, an increase in demand for new housing would increase the demand for construction workers. For example, if the government announces a large house-building programme or mortgage rates fall, demand for new homes rises. This raises the price and marginal revenue that construction firms receive. Since MRP = MPP × MR, the MRP of construction workers rises and the demand for labour curve shifts right. At any given wage, more workers are demanded, so wages and employment in construction increase.
+
+Second, an increase in labour productivity, for example through better training or the use of new equipment such as prefabricated building methods, would raise MPP. Each worker produces more output, raising MRP and shifting labour demand to the right.
+
+Evaluation: the extent of the increase depends on the elasticity of labour supply. If there is a shortage of skilled workers such as bricklayers, the main effect of higher demand may be higher wages rather than higher employment. Also, productivity-raising technology such as off-site manufacturing may substitute for some on-site labour, so the net effect on demand for construction workers is uncertain.`,
+          markScheme: ['KAA (6 marks): two factors identified (e.g. higher product demand/price; productivity; cheaper complementary capital; lower non-wage costs; government infrastructure spending) each explained via MRP and shift of demand curve; derived demand.', 'Evaluation (2 marks): elasticity of labour supply; substitution with capital; time lags; magnitude.'],
+          examinerTip: 'Use the MRP = MPP × MR link to explain WHY demand shifts – just stating "demand increases" earns little.',
+        },
+        {
+          id: '3.5.1-q3', question: 'Discuss the usefulness of marginal revenue product theory in explaining differences in wages between occupations.', marks: 15, commandWord: 'Discuss',
+          modelAnswer: `Marginal revenue product (MRP) theory states that, in a competitive labour market, firms hire workers until the wage equals the MRP of the last worker, where MRP = MPP × MR. The MRP curve is the demand curve for labour.
+
+**Usefulness.** MRP theory explains why some occupations are highly paid. Workers whose output is very valuable – for example, highly productive software engineers or footballers whose performance generates large broadcasting revenues – have high MRP. Firms are willing to pay high wages because these workers generate a large amount of revenue. Conversely, occupations where output per worker is low or the product sells for a low price have low MRP and lower wages. The theory also explains changes over time: rising demand for digital services has increased the MRP and wages of IT specialists, while automation has reduced demand for routine clerical work. Productivity differences driven by education and skills (human capital) are a major explanation of wage differentials.
+
+**Limitations – measurement.** However, MRP is difficult to measure for many occupations. It is impossible to calculate the revenue generated by an individual nurse, teacher or civil servant, as their output is not sold in a market. Pay in these occupations is set through public-sector pay review bodies and national pay scales, not MRP.
+
+**Limitations – supply side.** MRP only explains labour demand. Wages also depend on supply: occupations requiring long training, such as doctors, have inelastic and limited supply, which raises wages. Occupations that are unpleasant or dangerous may pay compensating differentials. Jobs that many people are able and willing to do have elastic supply and low wages, regardless of MRP.
+
+**Limitations – market imperfections.** Monopsony employers pay workers less than their MRP. Trade unions may raise wages above the competitive level. Discrimination by gender or ethnicity causes pay gaps unrelated to productivity. Executive pay may reflect weak corporate governance rather than MRP.
+
+**Evaluation.** MRP theory is most useful in private-sector occupations where output is measurable and markets are competitive, and for explaining long-run trends in wages linked to productivity and technology. It is least useful for the public sector and for explaining gaps caused by market power and discrimination.
+
+**Conclusion.** MRP theory provides an important part of the explanation for wage differences – particularly the demand side – but it must be combined with supply factors and an understanding of market imperfections and institutions to explain real-world pay differentials fully.`,
+          markScheme: ['KAA L3 (7–10): explains MRP = MPP × MR, hiring rule, MRP as demand curve; applies to occupations; productivity/human capital; changes over time.', 'KAA L2 (4–6): some explanation, limited application.', 'KAA L1 (1–3): basic knowledge.', 'Evaluation L2 (3–5): measurement problems; supply-side factors; monopsony, unions, discrimination; public sector pay setting; justified conclusion.', 'Evaluation L1 (1–2): unsupported.'],
+          examinerTip: 'Make clear that MRP explains DEMAND; strong answers bring in the supply side and market imperfections as evaluation.',
+        },
+      ],
+      examinerAdvice: [
+        'Always state that demand for labour is derived demand and explain the link to the product market.',
+        'Use MRP = MPP × MR precisely; note MR = P only in perfect competition.',
+        'Distinguish a wage change (movement along) from other factors (shift).',
+        'Include non-wage costs such as employer National Insurance in UK contexts.',
+      ],
+      commonMistakes: [
+        'Saying a rise in wages shifts the demand curve for labour.',
+        'Confusing MRP with MPP (forgetting to multiply by MR/price).',
+        'Assuming technology always reduces labour demand – it can be complementary.',
+        'Forgetting diminishing returns when explaining why the MRP curve slopes downward.',
+        'Ignoring that derived demand links labour markets to the wider economy.',
+      ],
+    },
+    flashcards: [
+      { id: '3.5.1-f1', front: 'What is derived demand?', back: 'Demand for a factor that comes from demand for the product it produces.' },
+      { id: '3.5.1-f2', front: 'MRP formula?', back: 'MRP = MPP × MR (= MPP × P in perfect competition).' },
+      { id: '3.5.1-f3', front: 'Why does MRP slope downwards?', back: 'Diminishing marginal returns reduce MPP as more workers are hired (and MR may fall).' },
+      { id: '3.5.1-f4', front: 'Hiring rule in a competitive labour market?', back: 'Hire until wage = MRP.' },
+      { id: '3.5.1-f5', front: 'Four factors that shift labour demand?', back: 'Productivity; product demand/price; price of capital; non-wage costs.' },
+      { id: '3.5.1-f6', front: 'Effect of higher employer NICs on labour demand?', back: 'Raises cost of employment; demand for labour falls (shifts left).' },
+      { id: '3.5.1-f7', front: 'When is labour demand more elastic (Marshall)?', back: 'Elastic product demand; easy substitution with capital; labour a large share of costs; elastic supply of substitutes.' },
+      { id: '3.5.1-f8', front: 'Limitation of MRP theory?', back: 'MPP is hard to measure in many jobs, e.g. public services.' },
+    ],
+  },
+  // ───────────────────────────── 3.5.2 Supply of labour ─────────────────────────────
+  {
+    code: '3.5.2',
+    specOutcomes: [
+      { ref: 'a', text: "Explain what affects how many workers are willing and able to work in a particular occupation, including wages, working conditions, required qualifications, job satisfaction, the wages in other jobs, and migration and demographics." },
+      { ref: 'b', text: "Explain how the inability of workers to move between places (geographical immobility) or between jobs (occupational immobility) causes labour market failure, and why these immobilities arise." },
+    ],
+    summary: "The supply of labour to an occupation depends on the wage and on non-wage factors such as conditions, training requirements and alternative jobs. When labour cannot move easily between areas or occupations, markets fail to clear, leading to shortages in some places and unemployment in others.",
+    knowledge: {
+      notes: {
+        simple: `The **supply of labour** to a job is the number of people willing and able to do it at each wage. Higher wages attract more people, so the supply curve slopes upward. But money is not everything: people also care about working conditions, hours, job security, training needed, how satisfying the work is, and what they could earn elsewhere. Labour markets can fail when workers cannot move to where jobs are – this is **geographical immobility** (e.g. housing is too expensive in London) – or cannot switch to a different type of job – **occupational immobility** (e.g. a former miner may lack the skills to become a software developer). These problems leave some jobs unfilled while other people are unemployed.`,
+        standard: `**Supply of labour to an occupation:** the quantity of labour (workers or hours) offered at each wage rate. A rise in the wage causes an extension along the supply curve, as the job becomes more attractive relative to alternatives. Non-wage factors shift the curve:
+• **Wages in alternative occupations** – if wages rise elsewhere, supply to this occupation falls (opportunity cost).
+• **Non-monetary characteristics** – working conditions, hours, flexibility, risk, job security, status, job satisfaction, fringe benefits (pensions, company cars). Unpleasant jobs require compensating wage differentials.
+• **Qualifications, skills and training** – long training periods (e.g. doctors) restrict supply.
+• **Barriers to entry** – licensing, professional bodies, trade union closed shops.
+• **Demographics and migration** – population size, age structure, net migration, participation rates.
+• **Government policy** – tax and benefits (affecting incentives to work), childcare support, immigration rules, education policy.
+
+**Immobility of labour (market failure):**
+• **Geographical immobility** – difficulty moving to another area for work: housing cost differences and availability (regional house price gaps), family and social ties, children's schooling, costs of moving, lack of information about vacancies elsewhere.
+• **Occupational immobility** – difficulty changing occupation: lack of relevant skills or qualifications, cost and time of retraining, age, discrimination, lack of information.
+
+Immobility means labour does not move from where it is in surplus to where it is in shortage. Wages fail to equalise, vacancies coexist with unemployment (structural unemployment), and resources are misallocated – the economy operates inside its PPF. This is a form of market failure because the price mechanism fails to allocate labour efficiently.`,
+        advanced: `The individual's labour supply decision involves a trade-off between work and leisure. A wage rise has a substitution effect (leisure becomes more expensive, so work more) and an income effect (higher income allows more leisure to be 'bought'). At high wages the income effect may dominate, giving the backward-bending individual supply curve. However, the supply of labour to a particular occupation is almost always upward-sloping because higher wages draw workers from other occupations.
+
+Immobility is not only a market failure but also a source of monopsony power: when workers cannot move, local employers face less competition for labour and can pay lower wages. Policy debates in the UK around 'levelling up' and regional inequality reflect geographical immobility: high housing costs in London and the South East prevent workers in lower-productivity regions from moving to higher-wage jobs, while firms in high-cost areas face shortages. Remote working has partly decoupled job location from residence, reducing geographical immobility for some occupations but not for place-based jobs. Information failures also matter: workers may be unaware of the returns to retraining, leading to under-investment in human capital.`,
+      },
+      definitions: [
+        { term: 'Supply of labour', definition: 'The number of workers (or hours) willing and able to work in a particular occupation at each wage rate.' },
+        { term: 'Geographical immobility of labour', definition: 'The inability of workers to move from one area to another to find employment.' },
+        { term: 'Occupational immobility of labour', definition: 'The inability of workers to move from one occupation to another, e.g. because they lack the necessary skills.' },
+        { term: 'Compensating wage differential', definition: 'A higher wage paid to compensate workers for unpleasant, risky or undesirable features of a job.' },
+        { term: 'Participation rate', definition: 'The proportion of the working-age population that is economically active (employed or seeking work).' },
+        { term: 'Non-monetary benefits', definition: 'Non-wage features of a job that affect its attractiveness, e.g. job satisfaction, flexibility, status and security.' },
+        { term: 'Human capital', definition: 'The skills, knowledge and experience of workers that determine their productivity.' },
+      ],
+      theories: [
+        { name: 'Work–leisure trade-off', explanation: 'Individuals choose between work and leisure; a wage rise has a substitution effect (work more) and an income effect (work less if leisure is a normal good).' },
+        { name: 'Compensating differentials (Adam Smith)', explanation: 'Wages differ to compensate for differences in the non-monetary attractiveness of jobs.' },
+        { name: 'Labour immobility as market failure', explanation: 'When labour cannot reallocate in response to wage signals, surpluses and shortages persist and resources are misallocated.' },
+      ],
+      equations: [
+        { name: 'Elasticity of supply of labour', formula: 'PESL = %ΔQ of labour supplied ÷ %Δ wage', notes: 'Positive; >1 elastic, <1 inelastic. Supply is inelastic for highly skilled jobs requiring long training.' },
+        { name: 'Participation (activity) rate', formula: 'Economically active ÷ working-age population × 100', notes: 'Higher participation increases total labour supply.' },
+      ],
+      assumptions: [
+        'Workers are rational and seek to maximise utility (not just income).',
+        'Workers have information about wages and conditions in different occupations.',
+        'Other factors (non-wage) are held constant when drawing a supply curve.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `If a job pays more, more people will want to do it, and some will train for it. But people also weigh up how pleasant or risky the job is, how long it takes to qualify and what else they could do. Even if there are many vacancies for nurses in London, an unemployed person in another region may not move if housing is unaffordable or if they lack nursing qualifications. So jobs go unfilled while others look for work.`,
+        standard: `**Shifts in supply – applications:** suppose the training period for a profession lengthens: supply shifts left, raising wages and reducing employment. If working conditions in social care worsen relative to retail, supply to social care shifts left as workers move to retail. Increased net migration of workers with relevant skills shifts supply right, reducing wage pressure. Improved childcare support raises participation rates, especially among parents, shifting supply right across many occupations.
+
+**Elasticity of labour supply:** supply is inelastic where long training or rare skills are required (surgeons, airline pilots) – a rise in demand mainly raises wages in the short run. It is elastic for low-skill jobs with many potential workers – demand increases mostly raise employment.
+
+**Immobility in action:** a decline in manufacturing in one region creates unemployment there, while demand for workers in technology and services rises in other regions. If workers lacked neither skills nor ability to move, they would relocate and retrain. In reality, high housing costs, family ties and skills gaps prevent this. Unemployment persists in one region and vacancies in another, wages diverge, and the economy produces below potential. Structural unemployment is the macro outcome.`,
+        advanced: `Immobility interacts with other failures. Workers may under-invest in retraining because of imperfect information, credit constraints (cannot borrow against future earnings), and uncertainty. Employers under-invest in general training because trained workers can be poached – a positive externality problem. These justify state provision of retraining and apprenticeships. Geographical immobility may be worsened by housing policy: planning restrictions limit house building in high-demand areas, raising prices and rents; social housing tenancies can 'lock' tenants to a location. Remedies therefore extend beyond the labour market into housing, transport and education policy, raising questions of coordination and long time lags.`,
+      },
+      steps: [
+        'Explain that a wage change causes a movement along the supply curve.',
+        'Identify non-wage factors that shift supply to an occupation.',
+        'Consider the elasticity of supply in the occupation (training, skills).',
+        'Explain geographical immobility and its causes.',
+        'Explain occupational immobility and its causes.',
+        'Link immobility to market failure: persistent shortages, unemployment and misallocation.',
+      ],
+      examples: [
+        { title: 'Regional house prices', body: 'House prices and rents in London are much higher than in many other UK regions, discouraging workers from moving to London for jobs – a key cause of geographical immobility.', kind: 'real-world' },
+        { title: 'Decline of coal mining', body: 'The closure of most UK coal mines in the 1980s and 1990s left many former miners with industry-specific skills, illustrating occupational immobility and contributing to long-term unemployment in mining areas.', kind: 'real-world' },
+        { title: 'Doctors\' training', body: 'Becoming a fully qualified hospital consultant in the UK takes many years after medical school, making the short-run supply of consultants highly inelastic.', kind: 'real-world' },
+        { title: 'Hypothetical HGV driver shortage', body: 'If the cost of an HGV licence and training rises, fewer people qualify; supply shifts left, wages for drivers rise and haulage firms report vacancies. (Illustrative scenario.)', kind: 'illustrative' },
+      ],
+      diagrams: ['labour-market', 'ppf'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Geographical immobility causes structural unemployment', steps: [
+          'Demand for labour falls in a declining region and rises in a growing region.',
+          'Wages rise in the growing region, sending a signal to workers.',
+          'High housing costs and family ties prevent unemployed workers from moving.',
+          'Unemployment persists in one region while vacancies remain unfilled in another.',
+          'Output is below potential – the economy operates inside its PPF.',
+        ] },
+        { title: 'Long training restricts supply and raises wages', steps: [
+          'An occupation requires many years of costly training.',
+          'Few people are able or willing to enter, so supply is limited and inelastic.',
+          'An increase in demand for the occupation leads to a large wage rise but a small rise in employment.',
+          'Shortages can persist for years until newly trained workers qualify.',
+          'Employers may recruit from abroad to fill the gap.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, labour supply to an occupation is relatively inelastic because training takes time and workers need time to relocate. In the long run, higher wages attract new entrants, training places expand and migration responds, so supply becomes more elastic. Immobility problems are most acute in the short run, but can persist for decades if underlying causes (housing shortages, skills gaps) are not addressed.`,
+      microMacroLinks: [
+        'Links to 2.1.3 and 2.5.3 unemployment: occupational and geographical immobility are causes of structural unemployment.',
+        'Links to 2.6.3 supply-side policies: education, training and housing policies aim to reduce immobility and raise LRAS.',
+        'Links to 1.3.1 market failure: labour immobility is a source of misallocation of resources.',
+        'Links to 3.4.6 monopsony: immobility gives local employers wage-setting power.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Non-wage factors matter', body: 'Higher wages alone may not attract workers if conditions are poor or training barriers are high; e.g. social care vacancies persist partly due to working conditions.' },
+        { title: 'Time lags', body: 'Supply responds slowly where training is long, so shortages can last years despite rising wages.' },
+        { title: 'Migration effects depend on skills', body: 'Migration can ease shortages in specific occupations, but its impact on wages depends on whether migrants complement or substitute for existing workers.' },
+        { title: 'Remote working', body: 'Remote working has reduced geographical immobility for some office-based jobs but not for place-based jobs such as care and construction.' },
+        { title: 'Immobility is partly rational', body: 'Staying in a community with family support may maximise utility even if income is lower, so not all immobility is a failure.' },
+      ],
+      stakeholders: [
+        { group: 'Workers', impact: 'Immobility reduces their earnings potential and increases unemployment risk.' },
+        { group: 'Employers', impact: 'Face skill shortages, higher wage costs and unfilled vacancies.' },
+        { group: 'Government', impact: 'Loses tax revenue and pays more in benefits; uses training and housing policy to reduce immobility.' },
+        { group: 'Regions/communities', impact: 'Persistent regional inequality and decline in areas with structural unemployment.' },
+      ],
+      limitations: [
+        'Assumes workers are well informed about wages and opportunities.',
+        'Supply curves treat labour as homogeneous within an occupation.',
+        'Difficult to measure non-monetary attractions of jobs.',
+      ],
+      advanced: `A top-band answer recognises that labour supply is shaped by both wage and non-wage factors, and that labour market failure from immobility is linked to failures in other markets – especially housing and training. Strong evaluation discusses the time it takes for supply to respond, the extent to which immobility reflects rational choices, and whether policy should move workers to jobs or jobs to workers.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.5.2-q1', question: 'Explain the difference between geographical and occupational immobility of labour.', marks: 4, commandWord: 'Explain',
+          modelAnswer: `Geographical immobility is the inability of workers to move between areas to take up jobs, for example because of high housing costs in the area where jobs are available, family ties or the costs of moving. Occupational immobility is the inability of workers to move between different jobs or occupations, usually because they lack the necessary skills, qualifications or experience – for example a former factory worker who cannot become a nurse without years of training. The first is about place; the second is about type of work. Both cause labour market failure because labour does not move to where it is most needed.`,
+          markScheme: ['1 mark: definition of geographical immobility.', '1 mark: cause/example of geographical immobility.', '1 mark: definition of occupational immobility.', '1 mark: cause/example of occupational immobility.'],
+          examinerTip: 'Give one cause or example for each type to secure all four marks.',
+        },
+        {
+          id: '3.5.2-q2', question: 'Examine two factors that may explain a shortage of workers in the UK adult social care sector.', marks: 8, commandWord: 'Examine',
+          modelAnswer: `A shortage occurs when the quantity of labour demanded exceeds the quantity supplied at the prevailing wage.
+
+First, relatively low wages compared with alternative occupations. Many care workers are paid close to the National Living Wage, and similar wages are available in less demanding jobs such as retail or warehousing. Since the opportunity cost of working in care is high relative to its pay, workers choose other occupations, so supply to care shifts left. If wages are constrained by local authority funding, wages cannot rise to clear the market, leaving vacancies.
+
+Second, non-monetary factors such as difficult working conditions: unsocial hours, physically and emotionally demanding work, and limited career progression. These reduce the attractiveness of the job and shift supply to the left. Compensating wage differentials would be needed to attract workers, but these are often not paid.
+
+At the same time, demand for care workers is rising because of an ageing population (derived demand for care services), so the gap between demand and supply widens.
+
+Evaluation: the impact of immigration rules is also important – changes in visa eligibility for care workers can significantly affect supply. Moreover, raising wages may not solve shortages quickly if poor conditions remain the main deterrent. The relative importance of each factor may vary by region, as geographical immobility means shortages are worse in some areas.`,
+          markScheme: ['KAA (6 marks): two factors (low relative wages/alternative jobs; poor conditions; qualifications; immigration rules; demographics raising demand) explained with supply/demand analysis, possibly with diagram showing shortage at fixed wage.', 'Evaluation (2 marks): relative importance; time lags; migration; funding constraints; regional variation.'],
+          examinerTip: 'Use the language of supply shifts and opportunity cost, and apply it specifically to care rather than giving generic factors.',
+        },
+        {
+          id: '3.5.2-q3', question: 'Evaluate policies that the UK government could use to reduce the geographical and occupational immobility of labour.', marks: 25, commandWord: 'Evaluate',
+          modelAnswer: `Geographical immobility is the inability of workers to move to areas where jobs are available; occupational immobility is the inability to move between occupations due to lacking skills. Both cause labour market failure, leaving vacancies unfilled alongside unemployment, and contribute to structural unemployment and lower productivity.
+
+**Education and training (occupational immobility).** The government can fund retraining schemes, apprenticeships and adult education, such as skills bootcamps and lifelong learning entitlements. By giving workers transferable skills, these raise their MRP and allow them to move into growing sectors. Supply of labour to shortage occupations increases, filling vacancies and reducing structural unemployment. This also shifts LRAS to the right as the productive capacity of the economy increases.
+
+**Housing policy (geographical immobility).** Building more homes in high-demand areas, reforming planning laws and supporting affordable rented housing reduce the cost of relocating to areas with jobs. Lower housing costs mean workers from lower-wage regions can move to fill vacancies, reducing regional unemployment.
+
+**Relocation assistance and information.** Subsidies for moving costs and better job-matching services (Jobcentre Plus, online platforms) reduce the costs and information gaps that limit mobility.
+
+**Moving jobs to workers.** Alternatively, regional policy – investment zones, infrastructure spending, relocating public sector jobs – can create jobs where unemployed workers live, avoiding the need for migration. Improved transport links widen commuting areas.
+
+**Evaluation – time lags and cost.** Training programmes take years to affect supply, and housebuilding faces planning and construction lags. Both involve significant opportunity cost to the government budget, which may require higher taxes or reduced spending elsewhere.
+
+**Evaluation – effectiveness and government failure.** Retraining is only effective if courses match the skills employers need; poorly designed schemes may suffer from low completion rates. Older workers may not wish to retrain or relocate. Information failures mean government may not know which skills will be in demand. Regional policies may create jobs that are not productive in the long run, or merely displace jobs from other regions.
+
+**Evaluation – non-economic factors.** Family ties, children's schooling and community attachment mean workers may rationally choose not to move. In this case, bringing jobs to workers or improving transport may be more effective than encouraging migration. Remote working has already reduced geographical immobility for many office workers, but not for place-based occupations.
+
+**Evaluation – magnitude.** The impact depends on the scale of funding and on the state of the wider economy: during a recession, there may be few jobs to move into, so mobility policies have little effect. They work best when vacancies exist alongside unemployment.
+
+**Conclusion.** Training and education are likely to be the most effective long-run policies for occupational immobility, as they raise productivity and tackle the root cause. For geographical immobility, increasing housing supply in high-demand areas addresses the main barrier, but given its long time lag, improving transport and spreading investment to lower-productivity regions may deliver results sooner. A combination of policies, targeted at specific skills gaps and regions, is most likely to succeed.`,
+          markScheme: ['KAA L4 (13–16): clear definitions; at least three policies analysed with chains linking to supply of labour, vacancies, structural unemployment, LRAS; UK application.', 'KAA L3 (9–12): good analysis of two or more policies.', 'KAA L2 (5–8): descriptive policies.', 'KAA L1 (1–4): limited knowledge.', 'Evaluation L3 (7–9): time lags; cost/opportunity cost; government failure; mismatch; non-economic factors; magnitude/state of economy; prioritised judgement.', 'Evaluation L2 (4–6): some evaluation.', 'Evaluation L1 (1–3): generic.'],
+          examinerTip: 'Match each policy to the type of immobility it addresses, and evaluate each policy individually before giving an overall judgement.',
+        },
+      ],
+      examinerAdvice: [
+        'Separate wage changes (movement along supply) from non-wage factors (shifts).',
+        'Always explain WHY immobility is a market failure – misallocation of resources.',
+        'Use UK examples such as regional house price differences and sector shortages.',
+        'Link immobility to structural unemployment for synoptic marks.',
+      ],
+      commonMistakes: [
+        'Confusing the supply of labour to an occupation with total labour supply in the economy.',
+        'Treating geographical and occupational immobility as the same thing.',
+        'Saying higher wages shift the labour supply curve.',
+        'Listing factors without explaining the direction of the effect on supply.',
+        'Assuming all immobility can be fixed quickly by policy.',
+      ],
+    },
+    flashcards: [
+      { id: '3.5.2-f1', front: 'Five factors affecting the supply of labour to an occupation?', back: 'Wages elsewhere; working conditions; qualifications/training; job satisfaction/status; migration/demographics.' },
+      { id: '3.5.2-f2', front: 'Geographical immobility – definition and cause?', back: 'Inability to move to another area for work; e.g. high housing costs, family ties.' },
+      { id: '3.5.2-f3', front: 'Occupational immobility – definition and cause?', back: 'Inability to change occupation; e.g. lack of skills or qualifications.' },
+      { id: '3.5.2-f4', front: 'Why is labour immobility a market failure?', back: 'Labour is not reallocated to where it is needed – vacancies and unemployment coexist; resources misallocated.' },
+      { id: '3.5.2-f5', front: 'What is a compensating wage differential?', back: 'Higher pay to compensate for unpleasant or risky job characteristics.' },
+      { id: '3.5.2-f6', front: 'When is the supply of labour to an occupation inelastic?', back: 'When long training/rare skills are needed (e.g. surgeons) – especially in the short run.' },
+      { id: '3.5.2-f7', front: 'Two policies to reduce occupational immobility?', back: 'Retraining schemes/apprenticeships; improved careers information.' },
+      { id: '3.5.2-f8', front: 'Two policies to reduce geographical immobility?', back: 'More affordable housing in high-demand areas; relocation subsidies/better transport.' },
+    ],
+  },
+  // ───────────────────────────── 3.5.3 Wage determination ─────────────────────────────
+  {
+    code: '3.5.3',
+    specOutcomes: [
+      { ref: 'a', text: "Use labour demand and supply diagrams to show how wages and employment are set in competitive labour markets, and how this differs in non-competitive markets (monopsony, trade unions)." },
+      { ref: 'b', text: "Apply labour market theory to current issues such as skills shortages, the gig economy, zero-hours contracts, migration, pay gaps, automation and real wage trends." },
+      { ref: 'c', text: "Analyse government intervention in labour markets: maximum and minimum wages (including the National Living Wage), how public sector pay is set, and policies to reduce labour immobility." },
+      { ref: 'd', text: "Explain why the wage elasticities of labour demand and labour supply determine how wages and employment respond to changes and to government intervention." },
+    ],
+    summary: "In competitive labour markets the wage is set where labour demand (MRP) meets labour supply. Monopsony employers, trade unions and government intervention such as the National Living Wage alter this outcome, and the elasticities of labour demand and supply determine how much wages and employment change.",
+    knowledge: {
+      notes: {
+        simple: `Wages are the price of labour. In a **competitive** labour market, the wage is set where the demand for workers meets the supply of workers. If demand rises – say more people want to buy electric cars – the demand for car workers rises and wages go up. **Non-competitive** markets are different: a single big employer (monopsony) can pay lower wages, while a strong **trade union** can push wages up. The government also intervenes: the **National Minimum Wage/National Living Wage** sets a legal wage floor, it sets pay for public sector workers such as nurses and teachers, and it funds training and housing to help workers move to jobs. How much wages and jobs change depends on how **elastic** demand and supply of labour are.`,
+        standard: `**Competitive labour market equilibrium:** the market demand curve (sum of firms' MRP curves) and the market supply curve intersect at the equilibrium wage We and employment Le. Each firm is a wage taker facing a perfectly elastic supply of labour at We. Changes in demand (product demand, productivity) or supply (migration, training, conditions) shift the curves and change We and Le.
+
+**Non-competitive markets:**
+• **Monopsony:** MCL lies above supply; the firm hires where MCL = MRP and pays the wage from the supply curve – lower wage and employment than the competitive outcome.
+• **Trade unions:** collective bargaining can raise wages above the competitive level. In a competitive market this reduces employment (excess supply/unemployment); in a monopsony, a union-set wage between the monopsony and competitive levels can increase both wages and employment. Bilateral monopoly (union vs monopsony) yields an indeterminate wage depending on bargaining power.
+
+**Government intervention:**
+• **Minimum wages:** the UK National Minimum Wage (introduced 1999) and National Living Wage (from 2016 for older workers), with rates recommended by the Low Pay Commission. Set above equilibrium in a competitive market, they raise pay but may reduce employment, with the size of the effect depending on the elasticity of labour demand. In a monopsony, a minimum wage can raise employment.
+• **Maximum wages:** caps on pay, e.g. public sector pay caps or limits on executive/banker bonuses. Set below equilibrium, they create shortages of labour and may cause skilled workers to move to other sectors or countries.
+• **Public sector wage setting:** pay for many public sector workers is recommended by independent Pay Review Bodies (e.g. for the NHS and teachers) and set by government; national pay scales may be below market rates in high-cost areas, causing shortages, and above in low-cost areas. Pay restraint is used to control government spending.
+• **Policies to tackle immobility:** training and apprenticeships, housing supply, relocation support, better information and transport.
+
+**Elasticities:** if labour demand is inelastic, a minimum wage raises pay with little loss of jobs; if elastic, job losses are larger. If labour supply is inelastic, changes in demand mainly affect wages; if elastic, mainly employment.
+
+**Current issues:** the gig economy and zero-hours contracts (flexibility vs insecurity), skills shortages, the impact of migration, gender and regional pay gaps, automation and AI, real wage stagnation after 2008 and the cost-of-living squeeze.`,
+        advanced: `Empirical research on the UK National Minimum Wage, much of it commissioned by the Low Pay Commission, has generally found small or no significant negative effects on employment from its introduction and subsequent increases, which is consistent with monopsony power, efficiency wages (higher pay reducing turnover and raising productivity) and firms adjusting through prices, profits or hours rather than headcount. However, as the National Living Wage has risen towards a target of two-thirds of median earnings, the 'bite' is higher and the risk of employment effects increases, particularly for young and low-skilled workers in labour-intensive sectors like hospitality and retail. Firms may also respond in less visible ways: reducing hours, cutting non-wage benefits, accelerating automation or compressing pay differentials.
+
+Public sector wage setting faces a trade-off between fiscal control and recruitment/retention; national pay scales ignore regional labour market conditions, and prolonged pay restraint relative to the private sector can lead to shortages, industrial action and reliance on agency staff, which may cost more. The labour market is also affected by institutional features – collective bargaining coverage, employment protection and in-work benefits (Universal Credit) – which change effective labour supply incentives.`,
+      },
+      definitions: [
+        { term: 'Equilibrium wage', definition: 'The wage at which the quantity of labour demanded equals the quantity of labour supplied.' },
+        { term: 'National Living Wage', definition: 'The UK statutory minimum hourly wage for older workers (the top age band of the National Minimum Wage), introduced in 2016 and set on the recommendation of the Low Pay Commission.' },
+        { term: 'Maximum wage', definition: 'A legal or policy limit on the pay of a group of workers, e.g. a public sector pay cap or bonus cap.' },
+        { term: 'Collective bargaining', definition: 'Negotiation of pay and conditions between a trade union representing workers and employers.' },
+        { term: 'Bilateral monopoly', definition: 'A labour market with a single buyer (monopsony employer) and a single seller (trade union), where the wage depends on relative bargaining power.' },
+        { term: 'Pay Review Body', definition: 'An independent body that recommends pay levels for groups of public sector workers to the UK government.' },
+        { term: 'Zero-hours contract', definition: 'An employment contract under which the employer is not obliged to provide any minimum number of working hours.' },
+        { term: 'Elasticity of demand for labour', definition: 'The responsiveness of quantity of labour demanded to a change in the wage rate.' },
+      ],
+      theories: [
+        { name: 'Competitive labour market model', explanation: 'Wage and employment are determined by the intersection of labour demand (MRP) and labour supply; firms are wage takers.' },
+        { name: 'Monopsony and minimum wages', explanation: 'A minimum wage set between the monopsony wage and the competitive wage makes the firm\'s MCL horizontal over a range, raising both wages and employment.' },
+        { name: 'Efficiency wage theory', explanation: 'Paying above the market wage can raise productivity by increasing motivation, reducing turnover and attracting better workers.' },
+        { name: 'Insider–outsider theory', explanation: 'Employed insiders (often unionised) push wages up, which can reduce employment opportunities for outsiders.' },
+      ],
+      equations: [
+        { name: 'Elasticity of demand for labour', formula: 'PEDL = %ΔQd of labour ÷ %ΔW', notes: 'Determines job losses from a minimum wage.' },
+        { name: 'Elasticity of supply of labour', formula: 'PESL = %ΔQs of labour ÷ %ΔW', notes: 'Determines whether demand changes mainly affect wages (inelastic) or employment (elastic).' },
+        { name: 'Real wage', formula: 'Real wage index = (nominal wage index ÷ price index) × 100', notes: 'Real wages fall when inflation exceeds nominal wage growth.' },
+        { name: 'Monopsony hiring rule', formula: 'MCL = MRP', notes: 'Wage then read from the supply curve.' },
+      ],
+      assumptions: [
+        'Firms are profit maximisers and workers maximise utility.',
+        'In the competitive model, workers are homogeneous and fully informed.',
+        'Other factors are held constant when analysing a single intervention.',
+        'Minimum wages are effectively enforced.',
+      ],
+    },
+    understanding: {
+      explanation: {
+        simple: `Think of wages like any other price. If many firms want a particular skill and few people have it, the wage is high (e.g. AI engineers). If many people can do a job and demand is limited, the wage is low. A minimum wage is like a price floor: if it is set above the market wage, workers who keep their jobs earn more, but some firms may hire fewer people. However, if a big employer had been holding wages down, a minimum wage can actually lead to more people being hired.`,
+        standard: `**Minimum wage in a competitive market (diagram):** draw D (MRP) and S of labour, with equilibrium We, Le. A minimum wage Wmin above We: quantity demanded falls to Ld, quantity supplied rises to Ls. The gap Ls − Ld is excess supply of labour (unemployment). Workers who remain employed earn more. The more elastic labour demand, the greater the fall in employment.
+
+**Minimum wage in a monopsony (diagram):** without intervention, employment is Lm where MCL = MRP and wage is Wm. With a minimum wage Wmin between Wm and the competitive wage, the firm's supply of labour becomes horizontal at Wmin up to the original supply curve, so MCL = Wmin over that range. The firm hires where Wmin = MRP – both wages and employment increase.
+
+**Trade unions in a competitive market:** a union-negotiated wage above equilibrium has the same effect as a minimum wage – higher wages for members but lower employment. Unions may instead seek to shift demand (by raising productivity through training or by 'productivity deals') or restrict supply (closed shops, entry requirements).
+
+**Public sector pay:** if national pay scales are set below the market-clearing wage in high-cost areas, there will be shortages and vacancies (e.g. difficulty recruiting teachers in London); 'London weighting' attempts to adjust. Pay restraint relative to private sector wages leads to lower retention.
+
+**Maximum wages:** a cap set below equilibrium leads to excess demand – firms cannot recruit enough of the capped workers, quality may fall, and workers move to uncapped sectors or abroad. Firms may circumvent caps with higher basic pay or other benefits.`,
+        advanced: `The policy impact of any intervention depends on the structure of the specific labour market. Hospitality and retail may be closer to competitive, with elastic demand for labour (labour is a large share of costs and product demand is price elastic), so large minimum wage rises carry greater employment risk. Care work, funded largely by local authorities, has its demand constrained by public budgets, so higher minimum wages can lead to provider exit unless funding increases. Meanwhile, labour markets with search frictions exhibit monopsony features across many sectors. Evaluating current issues therefore requires careful attention to elasticities, the share of labour costs, product market competition and the time period – firms may absorb costs in the short run but automate or relocate in the long run.`,
+      },
+      steps: [
+        'Draw labour demand (MRP) and supply with wage on the vertical axis and quantity of labour on the horizontal axis.',
+        'Identify the market structure: competitive, monopsony or unionised.',
+        'Show the intervention (minimum wage, maximum wage, public pay scale) on the diagram.',
+        'Identify the new wage, employment, and any excess supply or demand.',
+        'Use elasticities of labour demand and supply to judge the size of effects.',
+        'Evaluate using real-world context, time period and unintended consequences.',
+      ],
+      examples: [
+        { title: 'National Minimum Wage and National Living Wage', body: 'The UK introduced the National Minimum Wage in 1999 and the National Living Wage for older workers in 2016. The Low Pay Commission recommends the rates each year.', kind: 'real-world' },
+        { title: 'Public sector pay restraint', body: 'After 2010, UK public sector pay was frozen and then subject to a 1% cap on annual increases for several years, contributing to recruitment and retention concerns in some public services.', kind: 'real-world' },
+        { title: 'Bankers\' bonus cap', body: 'The EU cap on bankers\' bonuses (relative to salary) applied in the UK until it was removed in 2023; critics argued it had mainly led banks to raise fixed salaries rather than reduce total pay.', kind: 'real-world' },
+        { title: 'Minimum wage diagram figures', body: 'Suppose the equilibrium wage in a local labour market is £10 per hour with 1,000 workers employed. A minimum wage of £12 reduces demand to 900 and raises supply to 1,150, creating excess supply of 250. (Illustrative figures.)', kind: 'illustrative' },
+      ],
+      diagrams: ['labour-market', 'minimum-wage', 'monopsony', 'maximum-price'],
+    },
+    analysis: {
+      chains: [
+        { title: 'Minimum wage in a competitive labour market', steps: [
+          'The government sets a minimum wage above the equilibrium wage.',
+          'Labour becomes more expensive, so firms move up their MRP curve and demand fewer workers.',
+          'More people are willing to work at the higher wage, so quantity supplied rises.',
+          'Excess supply of labour (unemployment) results, especially among low-skilled workers.',
+          'The size of job losses depends on the elasticity of labour demand.',
+        ] },
+        { title: 'Minimum wage in a monopsony', steps: [
+          'A monopsonist employs where MCL = MRP and pays a wage below MRP.',
+          'A minimum wage above the monopsony wage makes the labour supply curve facing the firm horizontal at that wage.',
+          'The MCL now equals the minimum wage over that range, so hiring extra workers no longer raises the wage of existing workers.',
+          'The firm hires up to where the minimum wage equals MRP.',
+          'Both wages and employment rise, up to the competitive level.',
+        ] },
+        { title: 'National public sector pay scales and shortages', steps: [
+          'Public sector pay is set nationally through Pay Review Body recommendations.',
+          'Private sector wages and living costs are higher in some regions (e.g. London).',
+          'The public sector wage is below the market-clearing wage in these regions.',
+          'Fewer workers are willing to supply labour to the public sector there, causing vacancies.',
+          'Services suffer and reliance on expensive agency staff increases.',
+        ] },
+      ],
+      shortVsLongRun: `In the short run, labour demand is relatively inelastic because firms cannot quickly substitute capital for labour, so a minimum wage rise may mainly raise wage costs and reduce profits or increase prices. In the long run, demand becomes more elastic as firms automate, reorganise or relocate, so employment effects may grow. Similarly, labour supply is more elastic in the long run as workers retrain or migrate, so wage gaps caused by shortages tend to narrow over time.`,
+      microMacroLinks: [
+        'Links to 3.4.6 monopsony: the monopsony diagram underpins the analysis of minimum wages and unions.',
+        'Links to 2.5.3 and 2.1.3 unemployment: minimum wages above equilibrium can cause classical/real-wage unemployment.',
+        'Links to 4.1.6 and 4.4.3 inequality: minimum wages and wage-setting affect income distribution.',
+        'Links to 2.6.3 supply-side policies: labour market reforms, training and immigration policy affect LRAS.',
+      ],
+    },
+    evaluation: {
+      points: [
+        { title: 'Elasticity of labour demand', body: 'Job losses from minimum wages are small if demand for labour is inelastic (labour a small share of costs, few substitutes), larger if elastic.' },
+        { title: 'Market structure', body: 'In monopsony, minimum wages can increase employment; in competitive markets they reduce it – evidence suggests some monopsony power is common.' },
+        { title: 'Level of the minimum wage (bite)', body: 'Effects depend on how high the minimum is relative to median wages; modest levels have had small effects, higher bites carry greater risk.' },
+        { title: 'Other adjustment margins', body: 'Firms may cut hours, training, non-wage benefits or raise prices rather than cut jobs.' },
+        { title: 'Regional differences', body: 'A national minimum wage bites harder in low-wage regions; national public sector pay scales cause shortages in high-cost regions.' },
+        { title: 'Time period', body: 'Long-run responses such as automation can increase job losses even if short-run effects are small.' },
+      ],
+      stakeholders: [
+        { group: 'Low-paid workers', impact: 'Higher pay and reduced poverty for those in work; risk of fewer hours or jobs.' },
+        { group: 'Employers', impact: 'Higher labour costs, lower profits; may raise prices, automate or improve productivity.' },
+        { group: 'Consumers', impact: 'May face higher prices in labour-intensive sectors.' },
+        { group: 'Government', impact: 'Higher tax receipts and lower in-work benefit spending if employment holds; higher public sector pay bill.' },
+        { group: 'Public sector workers', impact: 'Pay set by government affects real incomes, morale and retention.' },
+      ],
+      limitations: [
+        'Diagrams assume homogeneous labour and a single market wage.',
+        'Hard to know the equilibrium wage or whether a market is monopsonistic.',
+        'Ignores non-wage aspects such as job security and working conditions.',
+      ],
+      advanced: `A top-band answer uses both competitive and monopsony diagrams and argues that the impact of labour market intervention depends on the structure of the specific market, the elasticities of labour demand and supply, the size of the intervention relative to the market wage, and the time period. It weighs equity gains against possible efficiency losses and refers to UK institutions such as the Low Pay Commission and Pay Review Bodies.`,
+    },
+    exam: {
+      questions: [
+        {
+          id: '3.5.3-q1', question: 'Explain why the elasticity of demand for labour is significant when the government raises the National Living Wage.', marks: 5, commandWord: 'Explain',
+          modelAnswer: `The elasticity of demand for labour measures how responsive the quantity of labour demanded is to a change in the wage rate. If the National Living Wage is above the equilibrium wage, a rise increases the cost of employing low-paid workers. If labour demand is inelastic – for example, because labour is a small share of total costs or it is hard to substitute capital for labour – firms will only reduce employment slightly, so most workers benefit from higher pay and total earnings of low-paid workers rise. If labour demand is elastic – as in labour-intensive sectors like hospitality, where product demand is price elastic – employment will fall significantly, causing unemployment among low-skilled workers. Therefore the elasticity determines the trade-off between higher wages and job losses.`,
+          markScheme: ['1 mark: definition of elasticity of demand for labour.', '1 mark: higher NLW raises labour costs/moves up demand curve.', '1 mark: inelastic demand – small fall in employment.', '1 mark: elastic demand – larger fall in employment.', '1 mark: factor determining elasticity / significance for policy trade-off.'],
+          examinerTip: 'Link elasticity to outcomes for both wages AND employment.',
+        },
+        {
+          id: '3.5.3-q2', question: 'Assess the likely impact of a trade union negotiating higher wages for its members.', marks: 10, commandWord: 'Assess',
+          modelAnswer: `A trade union is an organisation that represents workers in collective bargaining with employers over pay and conditions.
+
+In a competitive labour market, if a union negotiates a wage above the equilibrium wage, the effect is similar to a minimum wage. Firms move up their MRP curve and demand fewer workers, while more workers are willing to supply labour. Employment falls and there is excess supply of labour. Union members who keep their jobs gain higher pay, but some workers lose jobs or cannot obtain them – insiders gain at the expense of outsiders. Firms' costs rise, which may raise prices or reduce profits and investment.
+
+However, in a monopsony labour market, the employer was paying below the competitive wage. A union negotiating a wage between the monopsony wage and the competitive wage makes the firm's MCL horizontal at the union wage, so the firm hires more workers up to where the wage equals MRP. Both wages and employment rise, correcting the monopsony's exploitation.
+
+Evaluation: the impact depends on the elasticity of demand for labour – if labour costs are a small share of total costs, job losses will be small. Unions may also raise productivity through better training, improved morale and lower turnover (efficiency wage effects), shifting MRP to the right and reducing any job losses. In the long run, however, higher wage costs may accelerate automation or relocation. Overall, the impact depends on market structure: unions are more likely to raise employment in monopsonistic markets and reduce it in competitive ones.`,
+          markScheme: ['KAA L3 (5–6): competitive market diagram/analysis showing higher wage and lower employment; monopsony analysis showing higher wage and employment; insiders/outsiders.', 'KAA L2 (3–4): partial analysis.', 'KAA L1 (1–2): basic knowledge.', 'Evaluation L2 (3–4): market structure; elasticity; productivity effects; long-run automation; judgement.', 'Evaluation L1 (1–2): unsupported.'],
+          examinerTip: 'The contrast between competitive and monopsony outcomes is the key analytical point for this question.',
+        },
+        {
+          id: '3.5.3-q3', question: 'Evaluate the view that the National Living Wage should be raised significantly faster than average earnings.', marks: 25, commandWord: 'Evaluate',
+          modelAnswer: `The National Living Wage (NLW) is the UK's statutory minimum hourly wage for older workers, set on the recommendation of the Low Pay Commission. Raising it faster than average earnings increases its 'bite' – its level relative to median wages.
+
+**Arguments for – reducing poverty and inequality.** A higher NLW raises the incomes of the lowest-paid workers, reducing in-work poverty and narrowing the gap between low and median earners. It can increase real incomes during periods of high inflation, protecting living standards. Because low-income households have a high marginal propensity to consume, higher wages may also boost consumption and aggregate demand.
+
+**Arguments for – monopsony and efficiency wages.** Many low-wage labour markets have monopsony features, due to search frictions and limited mobility. In a monopsony diagram, a minimum wage set between the monopsony wage and the competitive wage raises both wages and employment, as the firm's MCL becomes horizontal at the minimum wage. Furthermore, higher wages can reduce staff turnover and recruitment costs and raise motivation, increasing productivity (efficiency wage theory), shifting MRP right.
+
+**Arguments for – reduced welfare spending.** Higher wages reduce reliance on in-work benefits such as Universal Credit and raise income tax and National Insurance receipts, improving public finances.
+
+**Arguments against – unemployment.** In a competitive labour market, a minimum wage above equilibrium creates excess supply of labour. Firms move up their MRP curve and hire fewer workers. The more the NLW rises relative to average earnings, the further it is above the market-clearing wage for low-productivity workers, and the larger the risk of job losses – particularly for young or low-skilled workers, and in labour-intensive sectors such as hospitality and retail where labour demand is elastic.
+
+**Arguments against – other adjustments.** Firms may respond by cutting hours, reducing training or non-wage benefits, raising prices (which may be regressive) or accelerating automation such as self-service technology. Pay differentials may compress, reducing incentives for workers to gain skills or take on responsibility. Small firms and those in low-productivity regions face particular pressure; social care providers dependent on local authority funding may exit the market.
+
+**Evaluation – evidence and magnitude.** Evidence on past increases suggests small employment effects, consistent with some monopsony power and firms absorbing costs. But past evidence may not apply to much higher bites, where the risk of job losses grows. The impact also depends on the state of the economy: in a strong labour market with many vacancies, firms are better able to absorb increases; in a recession, job losses are more likely.
+
+**Evaluation – regional variation.** Because the NLW is national, a significant rise would bite much more in lower-wage regions, where it may exceed the market wage by more, than in high-wage areas.
+
+**Evaluation – alternatives.** If the aim is reducing poverty, targeted measures such as in-work benefits or tax changes may be more efficient, though they cost the government money and may subsidise low-paying employers.
+
+**Conclusion.** Raising the NLW faster than average earnings can reduce low pay and inequality, and where monopsony power exists it may even raise employment. But the larger the increase relative to median earnings, the greater the risk of job losses, reduced hours and automation, especially in low-productivity sectors and regions. A gradual increase, guided by evidence from the Low Pay Commission and the state of the labour market, is preferable to a significant, rapid rise. The case is strongest in a tight labour market and weakest during a downturn.`,
+          markScheme: ['KAA L4 (13–16): competitive and monopsony diagrams correctly used; chains on poverty, AD, efficiency wages, fiscal effects, unemployment and other adjustments; UK context (LPC, Universal Credit, sectors).', 'KAA L3 (9–12): good analysis, one diagram.', 'KAA L2 (5–8): mostly descriptive.', 'KAA L1 (1–4): isolated points.', 'Evaluation L3 (7–9): elasticity; market structure; bite and magnitude; state of economy; regional effects; alternatives; balanced conclusion.', 'Evaluation L2 (4–6): some balance.', 'Evaluation L1 (1–3): generic.'],
+          examinerTip: 'Use two diagrams – competitive and monopsony – and let the conclusion depend on which better describes the low-wage labour market.',
+        },
+      ],
+      examinerAdvice: [
+        'Label labour market diagrams correctly: wage (W) on vertical axis, quantity of labour (L) on horizontal.',
+        'When analysing minimum wages, always consider both competitive and monopsony models.',
+        'Refer to UK institutions: Low Pay Commission, National Living Wage, Pay Review Bodies.',
+        'Use elasticities explicitly to judge the magnitude of effects.',
+        'Current issues questions reward up-to-date, accurate but qualitative examples – avoid invented statistics.',
+      ],
+      commonMistakes: [
+        'Drawing a minimum wage below the equilibrium wage and claiming it has an effect.',
+        'Labelling the vertical axis "price" rather than "wage rate".',
+        'Assuming minimum wages always cause unemployment.',
+        'Confusing a maximum wage with a minimum wage diagrammatically.',
+        'Ignoring the elasticity of labour demand when assessing job losses.',
+        'Treating public sector pay as set by market forces.',
+      ],
+    },
+    flashcards: [
+      { id: '3.5.3-f1', front: 'How is the wage set in a competitive labour market?', back: 'Where labour demand (MRP) equals labour supply.' },
+      { id: '3.5.3-f2', front: 'Effect of a minimum wage above equilibrium in a competitive market?', back: 'Higher wage, lower employment, excess supply of labour.' },
+      { id: '3.5.3-f3', front: 'Effect of a minimum wage in a monopsony?', back: 'Can raise both wage and employment (up to competitive level).' },
+      { id: '3.5.3-f4', front: 'Who recommends the UK National Living Wage?', back: 'The Low Pay Commission.' },
+      { id: '3.5.3-f5', front: 'How is public sector pay set in the UK?', back: 'Government decides, often on recommendations of independent Pay Review Bodies; national pay scales.' },
+      { id: '3.5.3-f6', front: 'Effect of a maximum wage below equilibrium?', back: 'Excess demand for labour – shortages; workers move to other sectors/countries.' },
+      { id: '3.5.3-f7', front: 'If labour supply is inelastic, what happens when demand rises?', back: 'Mainly wages rise; employment rises little.' },
+      { id: '3.5.3-f8', front: 'Name three current labour market issues.', back: 'Gig economy/zero-hours contracts; skills shortages; automation; migration; pay gaps; real wage squeeze.' },
+    ],
+  },

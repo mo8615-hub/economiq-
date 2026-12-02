@@ -976,3 +976,340 @@ const t332: TopicContent = {
     { id: '3.3.2-f8', front: 'Evaluate: are real cost curves U-shaped?', back: 'Often not: MC may be flat until capacity; LRAC often L-shaped; digital goods have near-zero MC.' },
   ],
 };
+
+const t333: TopicContent = {
+  code: '3.3.3',
+  specOutcomes: [
+    { ref: 'a', text: `Identify and explain the main types of economies of scale (e.g. technical, purchasing, managerial, financial, marketing, risk-bearing) and diseconomies of scale (e.g. communication, coordination, motivation/control problems).` },
+    { ref: 'b', text: `Explain the minimum efficient scale: the lowest output at which long-run average cost reaches its minimum, and why it matters for market structure.` },
+    { ref: 'c', text: `Distinguish between internal economies of scale (from a firm's own growth, a movement along its LRAC) and external economies of scale (from the growth of the industry or area, shifting the LRAC down).` },
+  ],
+  summary: `Economies of scale are falls in long-run average cost as a firm increases its scale of output; diseconomies are rises. The minimum efficient scale is the lowest output at which LRAC is minimised. Internal economies move a firm along its LRAC; external economies, from industry growth, shift the LRAC downwards.`,
+  knowledge: {
+    notes: {
+      simple: `**Economies of scale** happen when a firm gets bigger and its cost per unit falls. Examples:\n- **Technical**: bigger, more efficient machines (a huge container ship costs less per container to run).\n- **Purchasing (bulk-buying)**: big firms get discounts from suppliers.\n- **Managerial**: big firms can hire specialist managers.\n- **Financial**: big firms borrow more cheaply.\n- **Marketing**: advertising costs spread over more sales.\n- **Risk-bearing**: big firms can spread risk across many products.\n\n**Diseconomies of scale** happen when a firm gets so big that costs per unit rise, because of poor communication, coordination problems and unmotivated workers.\n\nThe **minimum efficient scale (MES)** is the smallest output at which a firm gets the lowest cost per unit.\n\n**Internal** economies come from the firm's own growth. **External** economies come from the whole industry growing in an area, e.g. a pool of skilled workers or specialist suppliers nearby.`,
+      standard: `**Internal economies of scale** (movement down the LRAC as the firm's output rises):\n- **Technical**: indivisibilities (some capital only comes in large units), specialisation of capital and labour, the principle of increased dimensions (doubling a container's dimensions more than doubles its capacity), and linked processes.\n- **Purchasing**: bulk buying gives bargaining power and discounts; large firms may have monopsony power.\n- **Managerial**: specialist managers in finance, marketing, HR improve efficiency.\n- **Financial**: lower interest rates and easier access to capital markets because large firms are lower risk and have more collateral.\n- **Marketing**: fixed advertising costs spread over larger output; national campaigns.\n- **Risk-bearing**: diversification across products and markets reduces the impact of a downturn in one.\n- **Research and development**: large firms can fund R&D whose fixed costs are spread over large output.\n\n**Internal diseconomies of scale** (LRAC rises): communication problems (long chains of command, information distortion), coordination and control problems (harder to monitor many divisions; X-inefficiency), and motivation/alienation (workers feel remote from decisions, raising absenteeism and staff turnover). Principal–agent problems also grow with size.\n\n**Minimum efficient scale.** The lowest output at which LRAC is minimised. If MES is large relative to market demand, only a few firms can operate efficiently (natural oligopoly/monopoly). If MES is small, many firms can coexist. A firm producing below MES faces a cost disadvantage.\n\n**External economies of scale** arise from the growth of the industry, typically in a particular location, and lower costs for all firms in it: a pool of skilled labour, specialist suppliers and services, shared infrastructure, knowledge spillovers, and specialist training/education. They shift the LRAC curve downwards. **External diseconomies** arise when industry growth raises costs for all firms: congestion, higher land rents, competition for skilled labour pushing up wages.`,
+      advanced: `Economies of scale are a central reason for concentration and a key trade-off in competition policy: large firms may have lower costs but greater market power. The relationship between MES and market size helps explain market structure: industries with high fixed costs and large MES (aircraft, energy networks) are concentrated; industries with small MES (hairdressing) are fragmented. Globalisation, by enlarging markets, allows firms to exploit economies of scale more fully, but also exposes firms to international competitors.\n\nEmpirically, many industries show an L-shaped LRAC: economies of scale are exhausted at MES and costs remain roughly constant thereafter, with diseconomies hard to detect. This may be because firms reorganise (decentralised divisions, profit centres) to avoid diseconomies, or because firms that suffer them shrink, demerge or are taken over (survivor bias).\n\nNot all cost savings from size are social gains. Purchasing economies achieved through monopsony power may simply redistribute surplus from suppliers to the large firm (a pecuniary rather than real economy). Economies of scope — cost savings from producing a range of related products — are related but distinct. External economies of scale explain clustering (Marshall's "industrial districts") and justify regional policy that seeks to create clusters, though such policies may fail if the underlying advantages are absent.`,
+    },
+    definitions: [
+      { term: 'Economies of scale', definition: `The cost advantages a firm gains from increasing its scale of production, leading to a fall in long-run average cost.` },
+      { term: 'Diseconomies of scale', definition: `Increases in long-run average cost that occur when a firm grows beyond a certain size.` },
+      { term: 'Minimum efficient scale (MES)', definition: `The lowest level of output at which long-run average cost is minimised.` },
+      { term: 'Internal economies of scale', definition: `Reductions in long-run average cost arising from the growth of the firm itself; shown as a movement along the LRAC.` },
+      { term: 'External economies of scale', definition: `Reductions in a firm's average costs arising from the growth of the industry or its concentration in a particular area; shown as a downward shift of the LRAC.` },
+      { term: 'Technical economies of scale', definition: `Cost savings from the use of larger, more efficient capital and production methods, such as indivisibilities and the principle of increased dimensions.` },
+      { term: 'Economies of scope', definition: `Cost savings from producing a range of related products using shared inputs.` },
+    ],
+    theories: [
+      { name: 'Returns to scale', explanation: `If all inputs increase by x% and output increases by more than x%, there are increasing returns to scale (falling LRAC); equal → constant returns; less → decreasing returns (rising LRAC).` },
+      { name: 'MES and market structure', explanation: `The number of firms a market can support efficiently is roughly market demand ÷ MES output; a large MES relative to the market implies concentration.` },
+      { name: 'Marshallian external economies', explanation: `Clusters of firms in one location benefit from labour pooling, specialist suppliers and knowledge spillovers, lowering costs for all.` },
+    ],
+    equations: [
+      { name: 'Long-run average cost', formula: `LRAC = TC ÷ Q (all factors variable)`, notes: `Falling LRAC = economies of scale; rising LRAC = diseconomies of scale.` },
+      { name: 'Returns to scale test', formula: `%ΔOutput vs %ΔAll inputs`, notes: `> increasing returns; = constant; < decreasing.` },
+      { name: 'Approximate number of efficient firms', formula: `Number of firms ≈ market demand ÷ MES output`, notes: `A rough guide to how many firms can operate at minimum cost.` },
+    ],
+    assumptions: [
+      `All factors of production are variable (long run).`,
+      `Factor prices are constant unless the economy of scale affects them (e.g. bulk discounts).`,
+      `Technology is given at any point along the LRAC.`,
+      `Firms choose the least-cost method of production for each output.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Why are big firms often cheaper per unit? A supermarket buying a million bananas gets a better deal than a corner shop buying a hundred. A large car factory can afford robots that would sit idle in a small workshop. A big company's bank sees it as safe, so it charges lower interest.\n\nBut being big can cause problems. Messages get lost between head office and branches. Managers cannot keep track of everything. Workers feel like a small cog in a big machine and work less hard. Then costs per unit rise.\n\nFirms located near similar firms also benefit: in a tech cluster, firms can hire experienced staff easily and share ideas.`,
+      standard: `Internal economies arise because many costs are indivisible or have a large fixed element. As output rises, these fixed elements (machinery, R&D, advertising, specialist managers) are spread over more units, and larger scale enables specialisation and better bargaining power. This moves the firm down its LRAC until the MES is reached.\n\nDiseconomies arise mainly from the limits of management: as the hierarchy grows, information travels through more layers and is delayed or distorted; coordination requires more managers and bureaucracy (raising overheads); and workers' motivation falls when they feel disconnected, reducing productivity. Beyond some size, these effects outweigh further economies, so LRAC rises.\n\nExternal economies affect every firm in the industry regardless of its own size, so they are shown by a downward shift of the LRAC, not a movement along it. For instance, the growth of an industry in a region encourages local colleges to provide specialist courses, and suppliers to set up nearby, reducing training and transport costs for all firms. External diseconomies, such as congestion and rising rents, shift the LRAC upwards.`,
+      advanced: `Analysing economies of scale requires attention to which costs fall and who benefits. Real (technical) economies reduce the resources used per unit and are a genuine efficiency gain; pecuniary economies (such as lower input prices from bargaining power) may only transfer income from suppliers. From a welfare viewpoint, scale economies justify allowing some large firms or regulated natural monopolies, but only if cost savings are passed on rather than captured as supernormal profit. Diseconomies are harder to observe because firms adapt their structures and because the costs (low morale, slow decisions) are not easily measured; this links to X-inefficiency. The position of MES relative to demand is dynamic: technological change (e.g. digital production, 3D printing, cloud computing) can reduce MES, allowing smaller firms to compete, or increase it, as with network effects in platforms.`,
+    },
+    steps: [
+      `Recognise that economies of scale are a long-run concept: all factors are variable.`,
+      `Explain how a specific internal economy lowers average cost (e.g. bulk buying lowers input prices).`,
+      `Show this as a movement down the LRAC towards the MES.`,
+      `Explain how diseconomies (communication, coordination, motivation) raise average cost beyond some output.`,
+      `Identify MES and relate it to market size to predict the number of firms.`,
+      `Distinguish external economies (industry growth) as a downward shift of the LRAC.`,
+      `Evaluate whether cost savings benefit consumers or are retained as profit.`,
+    ],
+    examples: [
+      { title: 'Technical economies: container shipping', body: `Very large container ships carry many thousands of containers. Because a ship's carrying capacity rises faster than the materials and crew needed to build and operate it (the principle of increased dimensions), the cost per container falls as ships get bigger.`, kind: 'real-world' },
+      { title: 'Purchasing economies: supermarkets', body: `Large UK supermarket chains use their buying power to negotiate lower prices from suppliers, an issue that led to the Groceries Supply Code of Practice and the appointment of a Groceries Code Adjudicator to oversee supplier relationships.`, kind: 'real-world' },
+      { title: 'External economies: the Cambridge technology cluster', body: `The concentration of technology and life-sciences firms around Cambridge ("Silicon Fen") gives firms access to university research, specialist staff, venture capital and suppliers, lowering costs for firms in the cluster.`, kind: 'real-world' },
+      { title: 'MES and market size', body: `Illustrative: if the MES in an industry is 2 million units a year and UK demand is 10 million units, at most about 5 firms can produce at minimum average cost, suggesting an oligopolistic structure.`, kind: 'illustrative' },
+    ],
+    diagrams: ['cost-curves'],
+  },
+  analysis: {
+    chains: [
+      { title: 'Economies of scale and lower prices', steps: [
+        `A firm expands output by building a larger plant.`,
+        `It uses more specialised capital and buys inputs in bulk.`,
+        `LRAC falls (movement down the LRAC).`,
+        `With lower costs, the profit-maximising price can fall (MC falls) and the firm becomes more competitive.`,
+        `Consumers benefit if competition forces the firm to pass on cost savings; otherwise the firm earns higher supernormal profit.`,
+      ] },
+      { title: 'Diseconomies of scale and X-inefficiency', steps: [
+        `A firm grows through many acquisitions.`,
+        `The hierarchy lengthens and communication slows.`,
+        `Coordination failures and low motivation reduce productivity.`,
+        `LRAC rises beyond its minimum point.`,
+        `Profits fall and the firm may restructure or demerge.`,
+      ] },
+      { title: 'MES and market structure', steps: [
+        `An industry has very high fixed costs, so MES is large.`,
+        `MES is a large share of total market demand.`,
+        `Only a few firms can produce at minimum cost; smaller entrants face a cost disadvantage.`,
+        `This acts as a barrier to entry.`,
+        `The market tends to become an oligopoly or natural monopoly, raising concerns about market power.`,
+      ] },
+    ],
+    shortVsLongRun: `Economies and diseconomies of scale are long-run concepts because they require all factors, including capital, to change. In the short run, a firm's costs are governed by diminishing returns to the fixed factor. Over the long run, firms can choose the optimal scale; but beyond MES, the long-run risks of diseconomies become apparent as organisational complexity grows. External economies typically take a long time to develop, as clusters, specialist suppliers and skilled labour pools build up over years.`,
+    microMacroLinks: [
+      `Links to 3.3.2 costs: the LRAC is the envelope of SRAC curves, shaped by economies and diseconomies of scale.`,
+      `Links to 3.1.2 business growth: firms integrate to exploit economies of scale.`,
+      `Links to 3.4.5 monopoly: natural monopoly arises where economies of scale are so large that one firm can supply the whole market at lowest cost.`,
+      `Links to 4.1.2 specialisation and trade: larger international markets allow firms to exploit economies of scale.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Are savings passed on?', body: `Lower costs benefit consumers only if competition or regulation forces firms to pass them on; otherwise they increase supernormal profit.` },
+      { title: 'Real vs pecuniary economies', body: `Bulk-buying discounts may simply transfer surplus from suppliers rather than saving real resources.` },
+      { title: 'Diseconomies are hard to measure', body: `Many large firms appear to avoid diseconomies through decentralisation, suggesting LRAC may be L-shaped rather than U-shaped.` },
+      { title: 'MES varies by industry and over time', body: `Technology can lower or raise MES, changing the number of efficient firms.` },
+      { title: 'Trade-off with market power', body: `Economies of scale can justify large firms but also create barriers to entry and market dominance.` },
+    ],
+    stakeholders: [
+      { group: 'Consumers', impact: `Potentially lower prices and better products from R&D; risk of higher prices if economies lead to dominance.` },
+      { group: 'Suppliers', impact: `Lose out if large buyers use purchasing power to cut prices.` },
+      { group: 'Workers', impact: `May benefit from training and career paths in large firms, but suffer alienation in very large organisations.` },
+      { group: 'Small firms', impact: `Face a cost disadvantage if operating below MES; benefit from external economies in clusters.` },
+      { group: 'Local communities', impact: `Gain jobs and investment from clusters but face congestion and higher housing costs (external diseconomies).` },
+    ],
+    limitations: [
+      `The LRAC is a theoretical construct; firms rarely know its true shape.`,
+      `Economies of scale analysis focuses on costs, ignoring demand-side factors such as quality and variety.`,
+      `The distinction between internal and external economies can blur (e.g. cluster benefits depend partly on firm size).`,
+    ],
+    advanced: `A top-band answer uses the LRAC diagram correctly — movement along for internal economies, shift for external — and evaluates by asking who captures the gains. It recognises the trade-off between productive efficiency (lower costs) and allocative efficiency (market power), and questions the existence and size of diseconomies given evidence of L-shaped LRACs. It applies MES to market structure and notes that technological change can alter MES, reshaping industries.`,
+  },
+  exam: {
+    questions: [
+      { id: '3.3.3-q1', question: `Explain the difference between internal and external economies of scale.`, marks: 4, commandWord: 'Explain', modelAnswer: `Internal economies of scale are falls in long-run average cost that result from the growth of the firm itself, such as bulk-buying discounts or using more specialised machinery (1). They are shown as a movement down the firm's LRAC curve (1). External economies of scale are falls in average cost that result from the growth of the industry as a whole, often in a particular location, such as access to a pool of skilled labour or specialist suppliers (1). They are shown as a downward shift of the LRAC curve, benefiting all firms in the industry regardless of their own size (1).`, markScheme: [
+        `1 mark: definition of internal (from firm's own growth) with example.`,
+        `1 mark: movement along LRAC.`,
+        `1 mark: definition of external (from industry growth) with example.`,
+        `1 mark: shift of LRAC.`,
+      ], examinerTip: `The diagrammatic distinction (movement along vs shift) is often what secures full marks.` },
+      { id: '3.3.3-q2', question: `Assess the significance of the minimum efficient scale for the structure of an industry.`, marks: 10, commandWord: 'Assess', modelAnswer: `The minimum efficient scale (MES) is the lowest level of output at which long-run average cost is minimised. Its significance lies in its size relative to total market demand.\n\nWhere MES is large relative to market demand — for example in industries with high fixed costs such as aircraft manufacturing or energy networks — only a small number of firms can produce at the lowest average cost. A firm producing below MES faces higher unit costs and cannot compete on price. This creates a barrier to entry: new entrants would need to capture a large share of the market immediately to be cost-competitive. The industry is therefore likely to be an oligopoly or even a natural monopoly, where one firm can supply the market more cheaply than several.\n\nWhere MES is small relative to market demand, as in hairdressing or plumbing, many firms can operate efficiently, so the market tends towards a competitive structure with low concentration.\n\nHowever, MES is not the only determinant of market structure. Other barriers to entry — brand loyalty, legal barriers, sunk costs and network effects — also matter, as do mergers motivated by market power rather than cost. Moreover, if the LRAC is relatively flat beyond or just before MES, firms operating at smaller scale face only a small cost penalty, so they may survive by differentiating their products. Market size also changes: globalisation enlarges markets, allowing more firms to reach MES, and technological change can alter MES itself. Overall, MES is a significant influence on industry structure, particularly in capital-intensive industries, but its effect depends on the steepness of the LRAC below MES and on other entry barriers.`, markScheme: [
+        `KAA L1 (1–2): defines MES.`,
+        `KAA L2 (3–4): explains link between MES and number of firms.`,
+        `KAA L3 (5–6): developed analysis with diagram/examples, barrier to entry, natural monopoly.`,
+        `Evaluation L1 (1–2): generic comment.`,
+        `Evaluation L2 (3–4): e.g. other barriers to entry, shape of LRAC, market size/globalisation, technology.`,
+      ], examinerTip: `Always relate MES to the size of the market; MES in isolation tells you little.` },
+      { id: '3.3.3-q3', question: `Evaluate whether the benefits of economies of scale for large firms are likely to be passed on to consumers.`, marks: 25, commandWord: 'Evaluate', modelAnswer: `Economies of scale are reductions in long-run average cost that occur as a firm increases its scale of production. Large firms can benefit from several types. Technical economies arise from indivisibilities and specialised capital: a large manufacturer can use automated production lines that would be unaffordable for a small firm. Purchasing economies allow bulk buying at lower prices. Financial economies mean large firms borrow at lower interest rates. Marketing and managerial economies spread fixed costs over a larger output. Together, these move the firm down its LRAC curve towards the minimum efficient scale.\n\n**How benefits might be passed on.** If the market is competitive, lower costs are likely to be passed to consumers. A fall in costs lowers MC; at the profit-maximising point MC = MR, output rises and price falls. If rivals also achieve lower costs, competition drives prices down towards average cost. In contestable markets, even a dominant firm may keep prices low to deter entry. Economies of scale in R&D can also lead to better products and new innovations, raising consumer welfare through dynamic efficiency. In the UK grocery market, large supermarket chains' scale has supported relatively low food prices and wide product ranges, partly because they compete intensely with discount retailers.\n\n**Why benefits may not be passed on.** Economies of scale often coincide with market power. The firms that are large enough to exploit them may dominate their markets, with high barriers to entry because entrants cannot match their costs. A profit-maximising firm with market power sets price where MC = MR and above AC, so it may retain cost savings as supernormal profit rather than lowering prices. Some economies are pecuniary: purchasing economies obtained by squeezing suppliers transfer surplus from suppliers to the large firm without any real resource saving, and may harm suppliers' ability to invest. Furthermore, managers may use savings for perks or empire building (principal–agent problem), or firms may suffer X-inefficiency because of weak competitive pressure.\n\n**Diseconomies.** As firms grow, diseconomies of scale — poor communication, coordination failures and low motivation — may raise average costs, reducing or reversing the benefits. Consumers may then face higher prices or lower quality service from large, bureaucratic organisations.\n\n**Evaluation.** First, the key determinant is the degree of competition: in contestable or competitive markets, savings are more likely to be passed on; in monopoly or tight oligopoly, they are more likely retained. Second, regulation matters: in regulated natural monopolies, price caps such as RPI − X or CPI − X explicitly require efficiency savings to be shared with consumers. Third, the type of economy matters: technical economies represent real efficiency gains and are more likely to lower prices; pecuniary economies may simply redistribute. Fourth, the time period: in the short run, a firm may retain the savings as profit, but in the long run new entrants or rivals may force prices down. Fifth, the elasticity of demand: firms facing elastic demand have a greater incentive to cut price as costs fall. Finally, retained profits are not necessarily bad for consumers if they are reinvested in innovation that leads to better products in the future.\n\n**Conclusion.** Economies of scale create the potential for lower prices, but whether consumers benefit depends primarily on the competitive environment and regulation. In competitive or contestable markets, and in regulated utilities, a substantial share is likely to be passed on. Where economies of scale are a source of dominance with high entry barriers, consumers are less likely to benefit, and competition authorities have a role in ensuring that scale does not translate into abuse of market power. On balance, benefits are passed on only partially, and only where firms face genuine competitive pressure.`, markScheme: [
+        `KAA L1 (1–4): lists economies of scale.`,
+        `KAA L2 (5–8): explains how economies of scale lower costs and may lower prices.`,
+        `KAA L3 (9–12): developed analysis on both sides: pass-through in competitive markets vs retention under market power; diagram (LRAC/MC shift).`,
+        `KAA L4 (13–16): precise analysis integrating diseconomies, pecuniary vs real economies, applied to real markets.`,
+        `Evaluation L1 (1–3): generic.`,
+        `Evaluation L2 (4–6): competition, regulation, type of economy, time period, elasticity.`,
+        `Evaluation L3 (7–9): well-supported, weighted judgement and conclusion.`,
+      ], examinerTip: `The question is about consumers: keep linking back to price, choice, quality and innovation, and make competition the pivot of your evaluation.` },
+    ],
+    examinerAdvice: [
+      `Name the specific type of economy of scale and explain the mechanism by which it lowers unit cost.`,
+      `Draw the LRAC correctly and label the MES at the lowest point (or start of the flat section).`,
+      `Distinguish internal (movement along) from external (shift) economies diagrammatically.`,
+      `Remember economies of scale are long run; do not mix them up with falling AFC in the short run.`,
+    ],
+    commonMistakes: [
+      `Confusing economies of scale with diminishing returns or with simply "producing more".`,
+      `Saying economies of scale reduce total cost (they reduce average cost; total cost usually rises).`,
+      `Drawing external economies as a movement along the LRAC.`,
+      `Listing types without explaining how each reduces average cost.`,
+      `Assuming lower costs automatically mean lower prices.`,
+    ],
+  },
+  flashcards: [
+    { id: '3.3.3-f1', front: 'Define economies of scale.', back: 'Falls in long-run average cost as the scale of output increases.' },
+    { id: '3.3.3-f2', front: 'Name five internal economies of scale.', back: 'Technical, purchasing, managerial, financial, marketing, risk-bearing (and R&D).' },
+    { id: '3.3.3-f3', front: 'Name three diseconomies of scale.', back: 'Communication problems, coordination/control problems, poor motivation/alienation.' },
+    { id: '3.3.3-f4', front: 'Define MES.', back: 'The lowest output at which LRAC is minimised.' },
+    { id: '3.3.3-f5', front: 'External economies on a diagram?', back: 'Downward shift of the LRAC curve.' },
+    { id: '3.3.3-f6', front: 'Give two examples of external economies.', back: 'Pool of skilled labour; specialist suppliers; shared infrastructure; knowledge spillovers.' },
+    { id: '3.3.3-f7', front: 'What does a large MES relative to market demand imply?', back: 'Few firms can operate efficiently → oligopoly or natural monopoly; barrier to entry.' },
+    { id: '3.3.3-f8', front: 'Evaluate: do consumers always gain from economies of scale?', back: 'No: depends on competition and regulation; savings may be retained as profit or offset by diseconomies.' },
+  ],
+};
+
+const t334: TopicContent = {
+  code: '3.3.4',
+  specOutcomes: [
+    { ref: 'a', text: `State and explain the condition for maximising profit: produce where marginal cost equals marginal revenue (with MC rising through MR).` },
+    { ref: 'b', text: `Distinguish between normal profit (just enough to keep the firm in the industry, TR = TC), supernormal profit (TR > TC) and losses (TR < TC).` },
+    { ref: 'c', text: `Use diagrams to show when a firm should shut down: in the short run if price falls below average variable cost, and in the long run if price falls below average total cost.` },
+  ],
+  summary: `Profit is maximised where MC = MR. Normal profit is earned when TR = TC (AR = AC), supernormal profit when AR > AC and losses when AR < AC. A firm continues in the short run while price covers AVC, but leaves the industry in the long run if price is below ATC.`,
+  knowledge: {
+    notes: {
+      simple: `A firm makes the most profit by producing up to the point where the cost of making one more unit (MC) equals the revenue from selling it (MR).\n\n**Normal profit** is the minimum profit needed to keep the owner in this business rather than doing something else. Economists count it as a cost, so when total revenue equals total cost (including normal profit), the firm is making normal profit.\n**Supernormal profit** is anything above that (TR > TC).\n**A loss** is when TR < TC.\n\nShould a loss-making firm close? In the short run, it must pay fixed costs (like rent) whether it produces or not. So it should keep going as long as the price covers its variable costs (AVC); any extra helps pay the fixed costs. If price falls below AVC, it should shut down immediately. In the long run, all costs must be covered, so the firm leaves the industry if price is below average total cost.`,
+      standard: `**Profit maximisation condition.** Profit = TR − TC is maximised where MC = MR, with MC cutting MR from below (rising MC). If MR > MC, producing another unit adds to profit; if MC > MR, it reduces profit. The second condition ensures this is a maximum, not a minimum.\n\n**Normal profit** is the minimum level of profit required to keep a firm's resources in their current use in the long run; it equals the opportunity cost of the entrepreneur's capital and effort. It is included in economists' measure of costs, so normal profit occurs where TR = TC, or AR = ATC.\n\n**Supernormal (abnormal) profit** is profit above normal profit: TR > TC, or AR > ATC. Total supernormal profit = (AR − ATC) × Q, shown as a rectangle on the diagram. Supernormal profit acts as a signal attracting new entrants when barriers to entry are low.\n\n**Losses (subnormal profit)**: TR < TC, AR < ATC. Loss = (ATC − AR) × Q.\n\n**Short-run shut-down point.** In the short run, fixed costs must be paid regardless of output. If the firm shuts down, its loss equals TFC. If it produces, it loses less than TFC as long as TR > TVC (P > AVC), because revenue covers variable costs and makes a contribution to fixed costs. Hence it continues to produce in the short run if P ≥ AVC, and shuts down if P < AVC. The short-run shut-down point is at the minimum of AVC (where MC = AVC).\n\n**Long-run shut-down (exit) point.** In the long run all costs are variable, so the firm must cover ATC. If P < ATC in the long run, it exits the industry. The long-run point is the minimum of ATC (where MC = ATC). For a perfectly competitive firm, the section of the MC curve above AVC is its short-run supply curve.`,
+      advanced: `The shut-down analysis shows that sunk fixed costs should not influence short-run decisions: what matters is whether producing adds more to revenue than to avoidable cost. This links to behavioural economics, where the sunk cost fallacy leads decision-makers to continue loss-making projects to justify past spending.\n\nIn practice, firms consider more than the AVC rule. Some fixed costs are avoidable if the firm shuts (e.g. leases can be cancelled, staff on fixed contracts made redundant), so the relevant comparison is with avoidable costs. Firms may continue to operate below AVC temporarily to retain customers, staff and reputation, expecting demand to recover; shutting and restarting has costs (redundancy, re-hiring, recommissioning). Conversely, firms may exit even when covering ATC if a better opportunity exists elsewhere, since normal profit is defined relative to opportunity cost.\n\nSupernormal profit is a key long-run signal: in competitive markets it is competed away by entry, while persistent supernormal profit indicates barriers to entry and market power. However, accounting profit differs from economic profit, so observed high profits may partly represent normal returns on large capital investments or risk premiums. Profit-maximisation itself may be only approximately achieved due to imperfect information about MC and MR.`,
+    },
+    definitions: [
+      { term: 'Profit maximisation condition', definition: `Profit is maximised at the output where marginal cost equals marginal revenue (MC = MR), with MC rising.` },
+      { term: 'Normal profit', definition: `The minimum level of profit necessary to keep a firm in its current industry in the long run; occurs where total revenue equals total cost (AR = ATC), with opportunity cost included in costs.` },
+      { term: 'Supernormal profit', definition: `Profit in excess of normal profit, where total revenue exceeds total cost (AR > ATC).` },
+      { term: 'Loss (subnormal profit)', definition: `Where total revenue is less than total cost (AR < ATC).` },
+      { term: 'Short-run shut-down point', definition: `The price/output at which a firm only just covers its average variable cost (P = minimum AVC); below this it should cease production in the short run.` },
+      { term: 'Long-run shut-down (exit) point', definition: `The price at which a firm only just covers its average total cost (P = minimum ATC); below this it will leave the industry in the long run.` },
+      { term: 'Contribution', definition: `The amount by which revenue exceeds variable cost, which goes towards paying fixed costs: TR − TVC.` },
+    ],
+    theories: [
+      { name: 'Marginal analysis', explanation: `A rational firm expands output while each extra unit adds more to revenue than to cost (MR > MC), stopping where MR = MC.` },
+      { name: 'Short-run shut-down rule', explanation: `Because fixed costs are unavoidable in the short run, a firm minimises losses by producing as long as P ≥ AVC.` },
+      { name: 'Long-run entry and exit', explanation: `Supernormal profit attracts entry and losses cause exit (where barriers allow), moving firms towards normal profit in the long run in competitive markets.` },
+    ],
+    equations: [
+      { name: 'Profit', formula: `Profit = TR − TC`, notes: `TC includes normal profit (opportunity cost).` },
+      { name: 'Profit maximisation', formula: `MC = MR (MC rising)`, notes: `Read price from the AR curve at that output.` },
+      { name: 'Supernormal profit', formula: `Supernormal profit = (AR − ATC) × Q`, notes: `Rectangle between price and ATC at the profit-maximising output.` },
+      { name: 'Loss', formula: `Loss = (ATC − AR) × Q`, notes: `Rectangle between ATC and price.` },
+      { name: 'Short-run shut-down', formula: `Shut down if P < AVC (TR < TVC)`, notes: `Continue if P ≥ AVC; the loss is then no greater than TFC.` },
+      { name: 'Long-run exit', formula: `Exit if P < ATC (TR < TC)`, notes: `In the long run, all costs must be covered.` },
+    ],
+    assumptions: [
+      `The firm's objective is to maximise profit (or minimise losses).`,
+      `Fixed costs are unavoidable (sunk) in the short run.`,
+      `Costs include normal profit as an opportunity cost.`,
+      `The firm knows its MC, MR, AVC and ATC curves.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Imagine an ice-cream van in winter. The van has a fixed cost (the loan, insurance) that must be paid whether it goes out or not. On a cold day, it sells a few ice creams. If the money it takes covers the ice cream and fuel (variable costs) and a bit more, it is worth going out, because that extra helps pay the fixed costs. If sales do not even cover the ice cream and fuel, it should stay at home. Over the long run, though, if it can never cover all its costs, including a fair reward for the owner's time, the owner will sell the van and do something else.`,
+      standard: `On a cost and revenue diagram, find the profit-maximising output where MC = MR, then read the price off AR and the average cost off ATC. Compare:\n- AR > ATC → supernormal profit, area (AR − ATC) × Q.\n- AR = ATC → normal profit.\n- AR < ATC → loss, area (ATC − AR) × Q.\n\nIf making a loss, compare AR with AVC. If AR ≥ AVC, the firm covers its variable costs and contributes to fixed costs, so producing loses less than shutting down (which would lose all TFC). If AR < AVC, each unit adds more to cost than to revenue on average, so shutting down minimises the loss at TFC.\n\nFor a perfectly competitive firm (P = AR = MR), as price falls the firm moves down its MC curve. At P = min ATC it makes normal profit (break-even point); between min ATC and min AVC it makes a loss but continues in the short run; below min AVC it shuts down. This is why the MC curve above AVC is the firm's short-run supply curve, and above ATC its long-run supply curve.`,
+      advanced: `Shut-down analysis is a powerful demonstration of thinking at the margin and ignoring sunk costs. It explains phenomena such as hotels offering heavily discounted off-season rates or airlines filling seats cheaply: as long as the price covers the variable cost of serving the extra customer, it contributes to fixed costs. However, applying the rule requires judgement about which costs are truly fixed or avoidable, and about the duration of low prices. If low prices are expected to be temporary, firms may "mothball" capacity rather than exit; if permanent, exit is rational. Hysteresis may occur: once a firm exits and loses skilled staff and customers, re-entry is costly, so temporary shocks can have permanent effects on industry capacity. Government support schemes, such as the Coronavirus Job Retention Scheme (furlough) in 2020–21, can be seen as reducing firms' short-run variable costs to prevent viable firms shutting down during a temporary shock.`,
+    },
+    steps: [
+      `Identify the profit-maximising output where MC = MR.`,
+      `Read the price from the AR curve at that output.`,
+      `Read ATC at that output and compare with AR to determine supernormal profit, normal profit or loss.`,
+      `Calculate profit or loss as (AR − ATC) × Q.`,
+      `If loss-making, compare AR with AVC: continue in the short run if AR ≥ AVC; shut down if AR < AVC.`,
+      `In the long run, exit if AR < ATC because all costs must be covered.`,
+    ],
+    examples: [
+      { title: 'Shut-down calculation', body: `Illustrative: a firm produces 1,000 units at a price of £8. ATC = £10, AVC = £7, so TFC = (10 − 7) × 1,000 = £3,000. Producing: loss = (10 − 8) × 1,000 = £2,000. Shutting down: loss = TFC = £3,000. The firm should continue in the short run because P > AVC. If price fell to £6 (below AVC), it should shut down.`, kind: 'illustrative' },
+      { title: 'Off-season discounting', body: `Hotels commonly offer much lower room rates in quiet seasons. Since much of their cost (buildings, core staff) is fixed in the short run, any price above the variable cost of cleaning and servicing a room contributes to fixed costs.`, kind: 'real-world' },
+      { title: 'Furlough and temporary shut-downs', body: `During the COVID-19 pandemic the UK government's Coronavirus Job Retention Scheme paid a large share of furloughed employees' wages, helping firms that had temporarily stopped trading avoid permanent closure and redundancy.`, kind: 'real-world' },
+    ],
+    diagrams: ['cost-curves', 'perfect-competition', 'monopoly'],
+  },
+  analysis: {
+    chains: [
+      { title: 'Why MC = MR maximises profit', steps: [
+        `At low output, MR exceeds MC.`,
+        `Each extra unit adds more to revenue than to cost, so profit rises.`,
+        `As output rises, MR falls (or stays constant) and MC eventually rises.`,
+        `At MC = MR the last unit adds nothing to profit.`,
+        `Beyond this point MC > MR, so further units reduce profit; hence profit is maximised at MC = MR.`,
+      ] },
+      { title: 'Short-run decision to keep producing at a loss', steps: [
+        `Demand falls and price drops below ATC but stays above AVC.`,
+        `The firm makes a loss but its revenue covers variable costs.`,
+        `Each unit contributes (P − AVC) towards fixed costs.`,
+        `The loss from producing is smaller than TFC (the loss from shutting down).`,
+        `The firm continues in the short run, but if price stays below ATC it will exit in the long run.`,
+      ] },
+      { title: 'Supernormal profit as a market signal', steps: [
+        `Firms in a market earn supernormal profit (AR > ATC).`,
+        `If barriers to entry are low, new firms are attracted.`,
+        `Market supply rises, price falls and each firm's demand falls.`,
+        `Supernormal profit is competed away until normal profit is earned.`,
+        `If barriers are high, supernormal profit persists, indicating market power.`,
+      ] },
+    ],
+    shortVsLongRun: `In the short run, fixed costs are unavoidable, so a firm continues to produce as long as price covers AVC, even if it makes a loss; the short-run shut-down point is minimum AVC. In the long run, all costs are variable and avoidable, so the firm must cover ATC (including normal profit) to stay in the industry; the long-run shut-down point is minimum ATC. In competitive markets, entry and exit in the long run eliminate supernormal profits and losses, leaving normal profit.`,
+    microMacroLinks: [
+      `Links to 3.3.2 costs: AVC and ATC curves determine the shut-down points.`,
+      `Links to 3.4.2 perfect competition: the firm's supply curve is MC above AVC; long-run equilibrium at normal profit.`,
+      `Links to 3.4.5 monopoly and 3.4.6 contestability: supernormal profit persists where barriers to entry are high.`,
+      `Links to 2.5.3 the trade (business) cycle and 2.6.2 macroeconomic policy: recessions push prices below AVC for some firms, causing closures and unemployment; government support schemes may prevent unnecessary exits.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Which costs are fixed?', body: `In reality some "fixed" costs are avoidable on shutting down, so the relevant threshold may be higher than AVC.` },
+      { title: 'Expectations matter', body: `If low prices are expected to be temporary, firms may produce below AVC to retain customers and staff; if permanent, they exit sooner.` },
+      { title: 'Information problems', body: `Firms may not know MC and MR precisely; rules of thumb such as cost-plus pricing are common.` },
+      { title: 'Accounting vs economic profit', body: `Normal profit is an opportunity cost not shown in accounts, so accounting profit overstates economic profit.` },
+      { title: 'Non-profit objectives', body: `Firms pursuing other objectives (e.g. revenue or market share) may not produce at MC = MR.` },
+    ],
+    stakeholders: [
+      { group: 'Owners/shareholders', impact: `Gain supernormal profit or bear losses; decide whether to continue or exit.` },
+      { group: 'Workers', impact: `Shut-down leads to redundancies; continued production at a loss preserves jobs in the short run.` },
+      { group: 'Consumers', impact: `Lose supply and choice if firms exit; benefit when supernormal profit attracts entrants and prices fall.` },
+      { group: 'Government', impact: `Firm closures reduce tax revenue and raise welfare spending; may provide temporary support during shocks.` },
+    ],
+    limitations: [
+      `The model assumes clear, known cost curves and a single profit-maximising objective.`,
+      `It ignores the costs of shutting down and restarting.`,
+      `Static analysis ignores dynamic factors such as innovation funded by supernormal profit.`,
+    ],
+    advanced: `A top-band answer accurately applies the MC = MR rule, correctly measures the profit or loss rectangle using AR and ATC at the chosen output, and distinguishes the short-run AVC threshold from the long-run ATC threshold with a clear diagram. Evaluation then recognises that real decisions depend on which costs are truly avoidable, expectations about future prices, shut-down/restart costs and the firm's objectives, and that supernormal profit can play a valuable role in funding investment and innovation as well as indicating market power.`,
+  },
+  exam: {
+    questions: [
+      { id: '3.3.4-q1', question: `A firm produces 500 units, which it sells at £20 each. Its average total cost is £24 and its average variable cost is £18. Calculate the firm's loss and explain whether it should continue production in the short run.`, marks: 4, commandWord: 'Calculate', modelAnswer: `Loss = (ATC − AR) × Q = (£24 − £20) × 500 = £2,000 (1)(1). The firm should continue production in the short run (1) because the price (£20) exceeds AVC (£18), so it covers its variable costs and contributes £2 per unit (£1,000 in total) towards fixed costs; shutting down would mean losing all fixed costs of (£24 − £18) × 500 = £3,000 (1).`, markScheme: [
+        `1 mark: correct method (ATC − AR) × Q.`,
+        `1 mark: loss = £2,000.`,
+        `1 mark: continue in short run.`,
+        `1 mark: justification: P > AVC / loss from shut-down = TFC = £3,000 > £2,000.`,
+      ], examinerTip: `Always compare the loss from producing with the loss from shutting down (TFC).` },
+      { id: '3.3.4-q2', question: `With the help of a diagram, examine the difference between the short-run and long-run shut-down points for a firm in a perfectly competitive market.`, marks: 8, commandWord: 'Examine', modelAnswer: `Diagram: MC, AVC and ATC curves for a firm, with MC cutting AVC and ATC at their minimum points. Horizontal price lines (P = AR = MR) at different levels: P1 at the minimum of ATC (long-run shut-down point) and P2 at the minimum of AVC (short-run shut-down point).\n\nA perfectly competitive firm is a price taker, so P = AR = MR. It produces where P = MC. In the long run all costs are variable, so the firm must cover average total cost, including normal profit. If price falls below the minimum of ATC (P1), it makes a loss and, because there are no barriers to exit, it will leave the industry. Thus the long-run shut-down point is P = min ATC.\n\nIn the short run, fixed costs must be paid whether or not the firm produces. If price lies between P1 and P2, the firm makes a loss but covers its variable costs and makes a contribution towards fixed costs, so its loss is smaller than if it shut down (which would equal TFC). It therefore continues to produce. If price falls below P2, the minimum of AVC, revenue does not even cover variable costs, so the firm should shut down immediately to limit its loss to TFC. The short-run shut-down point is therefore P = min AVC, which is below the long-run point.\n\nThis means the firm's short-run supply curve is the MC curve above AVC, while its long-run supply curve is MC above ATC. However, in practice firms may continue below AVC if they expect prices to recover quickly or if shutting down and restarting is costly, and some fixed costs may be avoidable, so the actual short-run threshold may differ from the textbook point.`, markScheme: [
+        `Diagram (within KAA): MC through min AVC and min ATC; price lines identifying both points.`,
+        `KAA L1 (1–2): identifies AVC and ATC thresholds.`,
+        `KAA L2 (3–4): explains why fixed costs make the short-run threshold AVC.`,
+        `KAA L3 (5–6): full explanation with contribution and loss comparison, supply curve link.`,
+        `Evaluation (up to 2): avoidable fixed costs, expectations, restart costs.`,
+      ], examinerTip: `Label both points explicitly on the diagram and explain the role of fixed costs in the short run.` },
+      { id: '3.3.4-q3', question: `Evaluate whether persistent supernormal profits in an industry are against the interests of consumers.`, marks: 15, commandWord: 'Evaluate', modelAnswer: `Supernormal profit is profit above normal profit, where total revenue exceeds total cost (AR > ATC). It is calculated as (AR − ATC) × Q at the profit-maximising output where MC = MR. In competitive markets with free entry, supernormal profit acts as a signal that attracts new firms, increasing supply and driving price down until only normal profit remains. Persistent supernormal profit therefore suggests barriers to entry and market power.\n\n**Why it may harm consumers.** If firms have market power, they set price above marginal cost (P > MC), restricting output below the allocatively efficient level. Consumer surplus is transferred to producers and there is a deadweight loss. Without competitive pressure, firms may also become X-inefficient, letting costs rise above the minimum, and offer less choice and lower quality. Persistent profits may come from barriers such as brand proliferation or control of essential infrastructure rather than superior efficiency.\n\n**Why it may not harm consumers.** Supernormal profit can finance research and development, leading to new products and lower costs over time (dynamic efficiency). Industries such as pharmaceuticals require high profits to justify risky, expensive research. Profits can also reflect superior efficiency: a firm with lower costs than rivals, because of economies of scale or innovation, earns supernormal profit while still charging prices lower than less efficient rivals could. Finally, if the market is contestable, the threat of entry limits how far firms can raise prices even if they currently earn supernormal profit.\n\n**Evaluation.** The key issue is the source of the profit. Profits from innovation or efficiency are likely to benefit consumers in the long run; profits from barriers to entry and abuse of market power are likely to harm them. The use of profits also matters: reinvested profits may lead to better products, whereas profits distributed to shareholders or absorbed by managerial slack do not benefit consumers. Measurement is also an issue: accounting profits may include returns on large capital investments and compensation for risk, so apparent supernormal profit may overstate economic profit. Finally, regulation such as price caps or competition policy can limit harm.\n\n**Conclusion.** Persistent supernormal profit is a warning sign of possible market power and is often against consumers' interests in the short run through higher prices and reduced output. However, it is not necessarily harmful if it arises from efficiency or funds innovation that benefits consumers in the long run. A judgement must therefore consider the source and use of the profit and the contestability of the market.`, markScheme: [
+        `KAA L1 (1–2): defines supernormal profit.`,
+        `KAA L2 (3–6): explains why persistence indicates barriers and links to higher prices/allocative inefficiency.`,
+        `KAA L3 (7–9): balanced analysis incl. dynamic efficiency and efficiency-based profits, with diagram.`,
+        `Evaluation L1 (1–2): generic.`,
+        `Evaluation L2 (3–4): source of profit, use of profit, contestability, measurement issues, regulation.`,
+        `Evaluation L3 (5–6): well-supported judgement.`,
+      ], examinerTip: `Explain why profits persist (barriers to entry) before judging their impact; then distinguish efficiency-based from power-based profits.` },
+    ],
+    examinerAdvice: [
+      `Read price from AR and average cost from ATC at the MC = MR output; do not use the MC = MR intersection height as the price.`,
+      `Shade profit/loss rectangles accurately and label them.`,
+      `State clearly: short run P < AVC → shut down; long run P < ATC → exit.`,
+      `Remember normal profit is included in costs; at AR = ATC the firm is not "making zero profit" in the everyday sense.`,
+    ],
+    commonMistakes: [
+      `Measuring profit at the point where MC = MR rather than reading AR and ATC at that output.`,
+      `Confusing the short-run shut-down point (AVC) with the long-run point (ATC).`,
+      `Saying a firm should close immediately whenever it makes a loss.`,
+      `Treating normal profit as zero accounting profit.`,
+      `Drawing MC cutting ATC/AVC away from their minimum points.`,
+    ],
+  },
+  flashcards: [
+    { id: '3.3.4-f1', front: 'Profit maximisation condition?', back: 'MC = MR, with MC cutting MR from below.' },
+    { id: '3.3.4-f2', front: 'Define normal profit.', back: 'The minimum profit to keep a firm in the industry long run; TR = TC (AR = ATC), includes opportunity cost.' },
+    { id: '3.3.4-f3', front: 'Supernormal profit formula?', back: '(AR − ATC) × Q.' },
+    { id: '3.3.4-f4', front: 'Short-run shut-down condition?', back: 'Shut down if P < AVC.' },
+    { id: '3.3.4-f5', front: 'Long-run exit condition?', back: 'Exit if P < ATC.' },
+    { id: '3.3.4-f6', front: 'Why continue producing at a loss in the short run?', back: 'If P ≥ AVC, revenue covers variable costs and contributes to fixed costs, so the loss is smaller than TFC.' },
+    { id: '3.3.4-f7', front: 'Short-run supply curve of a perfectly competitive firm?', back: 'The MC curve above minimum AVC.' },
+    { id: '3.3.4-f8', front: 'Evaluate: is supernormal profit always bad for consumers?', back: 'No: it may reflect efficiency or fund innovation; harm depends on its source, use and contestability.' },
+  ],
+};
+
+export const topics: TopicContent[] = [t311, t312, t313, t321, t331, t332, t333, t334];

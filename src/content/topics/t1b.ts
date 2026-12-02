@@ -1236,3 +1236,260 @@ Consumer burden per unit = new price − old price = £5 − £4 = £1. Total co
     { id: '1.4.1-f8', front: 'Evaluation: taxes vs permits in one line?', back: 'Taxes give price certainty but uncertain quantity; permits give quantity certainty but uncertain price.' },
   ],
 };
+
+const t142: TopicContent = {
+  code: '1.4.2',
+  specOutcomes: [
+    { ref: 'a', text: 'Understand government failure as government intervention that makes society worse off overall – a net welfare loss compared with not intervening, or with a different intervention.' },
+    { ref: 'b', text: 'Explain the causes of government failure: distorting price signals, unintended consequences, excessive administrative costs, and governments having incomplete or inaccurate information.' },
+    { ref: 'c', text: 'Apply the idea of government failure to a range of real markets, such as housing, agriculture, energy, transport and the environment.' },
+  ],
+  summary:
+    'Government failure occurs when intervention in a market leads to a net welfare loss – a worse allocation of resources than before. It is caused by distorted price signals, unintended consequences, excessive administrative costs and information gaps, and it means that market failure does not automatically justify intervention.',
+  knowledge: {
+    notes: {
+      simple: `Governments step in to fix market failures, but sometimes their actions make things worse. This is called **government failure**: when intervention leads to a **net welfare loss** – society ends up worse off than if the government had done nothing (or had chosen a better policy).
+
+Main causes:
+- **Distortion of price signals** – taxes, subsidies or price controls stop prices showing what people really want, so resources go to the wrong places.
+- **Unintended consequences** – policies have side effects nobody planned for, e.g. high cigarette taxes encouraging smuggling.
+- **Excessive administrative costs** – running, monitoring and enforcing a policy costs more than the benefit it brings.
+- **Information gaps** – the government does not know enough (e.g. how big an external cost is), so it sets the policy at the wrong level.
+
+So, before intervening, governments should ask: will this actually make things better?`,
+      standard: `**Government failure** occurs when government intervention in a market results in a **net welfare loss**: the costs of intervention exceed the benefits, or the allocation of resources becomes less efficient than the free market outcome. It can occur even when the original market failure is real.
+
+**Causes of government failure:**
+1. **Distortion of price signals.** Intervention changes prices so they no longer reflect relative scarcity and consumer preferences. Subsidies can lead to over-production (e.g. agricultural surpluses); maximum prices cause shortages; taxes set too high push output below the social optimum.
+2. **Unintended consequences.** Agents respond in unexpected ways: high taxes encourage smuggling and black markets; rent controls reduce the supply and quality of rental housing; bans may push activity underground; a policy targeting one problem may worsen another (e.g. incentives for diesel cars reduced CO₂ but increased local air pollution).
+3. **Excessive administrative costs.** Designing, monitoring and enforcing policies uses scarce resources. If these costs exceed the welfare gain from correcting the market failure, there is a net loss. Complex schemes, such as permits or means-tested subsidies, can be costly.
+4. **Information gaps.** Governments often lack accurate information about MEC, MEB, consumer preferences or elasticities. A tax set above MEC over-corrects; a permit scheme with too many permits fails to reduce pollution.
+
+Other causes discussed in wider reading include **political self-interest** (short-termism around elections, lobbying and regulatory capture), **conflicting objectives** and **policy myopia**, though the spec focuses on the four above.
+
+Government failure can be shown on a diagram: if a tax pushes output below Q* (the social optimum), a new welfare loss triangle appears – this time from under-production.`,
+      advanced: `Government failure reframes the policy debate from “markets fail, so government should act” to a comparison of imperfect alternatives: an imperfect market versus imperfect intervention. Public choice theory explains why: politicians and bureaucrats may pursue votes, budgets or careers rather than social welfare, and concentrated interest groups lobby more effectively than dispersed consumers, leading to regulatory capture.
+
+Identifying government failure is difficult. It requires a counterfactual – what would have happened without the policy – and a valuation of welfare effects, both of which are contested. A policy can be a partial success (it reduces the market failure) but still fail on cost-effectiveness. Some apparent failures reflect deliberate trade-offs, for example accepting some inefficiency to achieve equity, which is a value judgement rather than a failure.
+
+Government failure is also dynamic. Policies can become outdated (e.g. price floors not uprated), and agents adapt to exploit loopholes over time. Good policy design responds with sunset clauses, evaluation, pilots and independent bodies (e.g. the OBR for fiscal forecasts, Ofgem and the CMA for regulation) to reduce information gaps and political bias. The most robust conclusion is usually that the risk of government failure argues for careful, well-targeted and reviewable intervention rather than for no intervention at all.`,
+    },
+    definitions: [
+      { term: 'Government failure', definition: 'When government intervention in a market results in a net welfare loss, leading to a less efficient allocation of resources than would otherwise occur.' },
+      { term: 'Net welfare loss', definition: 'A situation where the total costs of an action (including administrative and unintended costs) exceed its total benefits to society.' },
+      { term: 'Distortion of price signals', definition: 'When intervention causes prices to stop reflecting true scarcity and preferences, so that resources are misallocated.' },
+      { term: 'Unintended consequences', definition: 'Unplanned and unforeseen effects of a policy that arise as economic agents change their behaviour in response to it.' },
+      { term: 'Administrative costs', definition: 'The costs of designing, implementing, monitoring and enforcing a policy.' },
+      { term: 'Regulatory capture', definition: 'When a regulator comes to act in the interests of the firms it regulates rather than the public interest.' },
+    ],
+    theories: [
+      { name: 'Public choice theory', explanation: 'Politicians, civil servants and voters act in their own self-interest, which can lead to policies that serve particular groups or electoral cycles rather than social welfare.' },
+      { name: 'Law of unintended consequences', explanation: 'Because agents adapt to policies, interventions often produce effects that were not anticipated, some of which offset the intended benefits.' },
+      { name: 'Comparing imperfect alternatives', explanation: 'Policy should be judged by comparing the imperfect market outcome with the realistic (imperfect) outcome of intervention, not an ideal.' },
+    ],
+    equations: [
+      { name: 'Net welfare effect of intervention', formula: 'Net welfare change = welfare gain from correcting market failure − (new welfare losses + administrative costs + costs of unintended consequences)', notes: 'Government failure exists when this is negative.' },
+    ],
+    assumptions: [
+      'There is a measurable social optimum against which outcomes can be compared.',
+      'The counterfactual (what would happen without intervention) can be estimated.',
+      'Economic agents respond to incentives created by policy, sometimes in unexpected ways.',
+      'Governments may have imperfect information and may face political pressures.',
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Imagine the government wants to cut pollution and puts a very high tax on a product. If the tax is too high, firms make far less than society actually wants, and some might move abroad, costing jobs while the pollution simply happens somewhere else. Or imagine the government caps rents to help tenants: landlords sell up, so there are fewer homes to rent and people wait longer. In both cases the government tried to help but people reacted in ways that made the overall result worse. That is government failure.`,
+      standard: `Government failure usually arises through one of four channels. **Information gaps** mean the policy is mis-calibrated – a tax or subsidy set at the wrong level moves the market past the social optimum, creating a new welfare loss. **Distorted price signals** mean producers and consumers respond to artificial prices: subsidies encourage over-production and dependence; maximum prices discourage supply. **Unintended consequences** arise because agents adapt: they evade taxes, switch to substitutes that may be more harmful, or exploit loopholes. **Administrative costs** absorb resources: enforcement agencies, compliance costs for firms and monitoring systems. If these combined costs exceed the gain from correcting the original market failure, the intervention causes a net welfare loss.
+
+On a diagram, government failure can be illustrated by showing a tax that shifts supply beyond MSC so that output falls below Q*, or a subsidy that pushes output beyond Q*. The resulting triangle shows the new welfare loss caused by over-correction.`,
+      advanced: `Government failure is not simply the opposite of market failure; the two can coexist. A policy might reduce a market failure while creating a smaller government failure, producing a net gain overall. The analytical task is to weigh the magnitudes. Evaluation should also consider whether the failure is inherent in the type of policy (e.g. price controls always create shortages or surpluses) or due to poor design that could be fixed (e.g. over-allocation of permits, failure to uprate a minimum price). This distinction determines whether the remedy is to abandon intervention or to improve it.`,
+    },
+    steps: [
+      'Identify the original market failure and the government’s intended outcome.',
+      'Describe the intervention and how it was supposed to move the market towards the social optimum.',
+      'Identify which cause(s) of government failure apply: price distortion, unintended consequences, administrative costs or information gaps.',
+      'Explain how agents responded and what new inefficiency or cost arose.',
+      'Compare the welfare gain from correcting the market failure with the new costs.',
+      'Judge whether there is a net welfare loss, and whether better policy design could avoid it.',
+    ],
+    examples: [
+      { title: 'Common Agricultural Policy surpluses', body: 'In the 1970s and 1980s, guaranteed minimum prices for farmers under the EU’s Common Agricultural Policy led to large surpluses, popularly known as “butter mountains” and “wine lakes”, which had to be stored or disposed of at public expense.', kind: 'real-world' },
+      { title: 'Over-allocation of permits in the EU ETS', body: 'In the first phase of the EU Emissions Trading System (2005–2007), too many permits were allocated, and the permit price fell to near zero, so the scheme gave little incentive to reduce emissions – a government failure caused by information gaps.', kind: 'real-world' },
+      { title: 'Diesel car incentives', body: 'UK vehicle taxation based on CO₂ emissions, introduced in the early 2000s, encouraged a shift to diesel cars, which emit less CO₂ but more nitrogen oxides and particulates, worsening urban air quality – an unintended consequence.', kind: 'real-world' },
+      { title: 'Illustrative over-taxation', body: 'Suppose the true marginal external cost of a good is £3 per unit, but the government sets a tax of £6. Output falls well below the social optimum, and the lost units whose social benefit exceeded social cost create a new welfare loss. (Hypothetical figures.)', kind: 'illustrative' },
+    ],
+    diagrams: ['negative-externality', 'indirect-tax', 'maximum-price', 'minimum-price', 'subsidy'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Information gap → over-correction',
+        steps: [
+          'Government wants to reduce pollution from a product and estimates MEC.',
+          'It over-estimates MEC and sets a tax well above the true marginal external cost.',
+          'Supply shifts up beyond MSC, so the price rises above P* and output falls below Q*.',
+          'Units whose social benefit exceeds their social cost are no longer produced.',
+          'A new welfare loss from under-production replaces the original loss, possibly larger than before.',
+        ],
+      },
+      {
+        title: 'Unintended consequences of high tobacco taxes',
+        steps: [
+          'Government raises tobacco duty to reduce smoking.',
+          'The price of legal cigarettes rises substantially.',
+          'Some smokers switch to smuggled or counterfeit tobacco, which is cheaper and untaxed.',
+          'Tax revenue is lost, criminal activity increases and counterfeit products may be more harmful.',
+          'Consumption falls less than intended, and enforcement costs rise – reducing the net welfare gain.',
+        ],
+      },
+      {
+        title: 'Distorted price signals from subsidies',
+        steps: [
+          'Government guarantees farmers a minimum price above equilibrium.',
+          'Farmers respond to the artificial price signal by increasing output.',
+          'Quantity supplied exceeds quantity demanded, creating a surplus.',
+          'Government must buy, store or dump the surplus at taxpayers’ expense.',
+          'Resources are over-allocated to agriculture, and dumping surpluses abroad can harm farmers in developing countries.',
+        ],
+      },
+    ],
+    shortVsLongRun: 'Some government failures appear quickly – shortages after a maximum price, or administrative costs when a scheme is launched. Others emerge only in the long run as agents adapt: landlords gradually leave a rent-controlled market, firms learn to exploit loopholes, interest groups lobby to keep subsidies that are no longer needed, and policies such as fixed price floors become outdated as inflation erodes them. On the other hand, governments can learn over time: the EU ETS was reformed after its early over-allocation, and policies can be redesigned once evidence becomes available, so some short-run failures can be corrected in the long run.',
+    microMacroLinks: [
+      'Links to 1.4.1: each method of intervention (taxes, subsidies, price controls, permits, regulation) can cause government failure.',
+      'Links to 1.3.4 information gaps: governments, like consumers, suffer from imperfect information.',
+      'Links to 3.6.2 the impact of government intervention: regulatory capture and the limits of competition policy.',
+      'Links to 2.6.3 supply-side policies and 2.6.4 conflicts: macroeconomic interventions can also suffer from time lags, unintended consequences and conflicts between objectives.',
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Net effect, not just presence', body: 'A policy may cause some government failure but still produce a net welfare gain if the reduction in market failure is larger. Government failure requires a net loss.' },
+      { title: 'Design vs inherent failure', body: 'Many failures stem from poor design (e.g. too many permits, a tax set at the wrong level) and can be fixed by reform, rather than proving intervention should be abandoned.' },
+      { title: 'Measurement and counterfactuals', body: 'It is hard to know what would have happened without the policy, and to value welfare effects, so claims of government failure are often disputed.' },
+      { title: 'Equity trade-offs', body: 'Some interventions sacrifice efficiency to achieve fairness (e.g. affordable housing). Labelling this as failure involves a value judgement.' },
+      { title: 'Time period', body: 'Failures may emerge only in the long run, but governments can also learn and adjust policies over time.' },
+      { title: 'Size of the original market failure', body: 'Where the market failure is very large (e.g. climate change), the risk of some government failure may be worth accepting.' },
+    ],
+    stakeholders: [
+      { group: 'Taxpayers', impact: 'Bear the cost of administration, subsidies and dealing with surpluses or unintended effects.' },
+      { group: 'Consumers', impact: 'May face shortages, higher prices or reduced choice as a result of poorly designed intervention.' },
+      { group: 'Producers', impact: 'May gain from subsidies or capture regulators, or lose from excessive taxes and compliance costs.' },
+      { group: 'Government and politicians', impact: 'Face reputational costs and the need to reform or reverse failed policies.' },
+      { group: 'Third parties', impact: 'May continue to suffer external costs if policy is ineffective, or face new harms from unintended consequences.' },
+    ],
+    limitations: [
+      'Defining a net welfare loss requires measuring welfare, which is subjective and imprecise.',
+      'Hindsight bias: some failures were only predictable after the event.',
+      'The concept can be used politically to argue against any intervention, ignoring the costs of market failure.',
+    ],
+    advanced: 'A top-band answer treats government failure as a matter of degree and compares realistic alternatives. It identifies the specific cause of failure in the context, explains the mechanism through agents’ responses, and weighs the new costs against the welfare gain from correcting the original market failure. It distinguishes failures inherent in a policy type from failures of design that could be fixed, and recognises that some apparent inefficiency is the price of meeting equity goals. The best conclusions avoid the simplistic “the government should not intervene” and instead argue that the risk of government failure calls for well-targeted, evidence-based and reviewable policies, possibly piloted first, with the judgement depending on the size of the original market failure and the quality of the government’s information.',
+  },
+  exam: {
+    questions: [
+      {
+        id: '1.4.2-q1',
+        question: 'Explain one cause of government failure, using an example.',
+        marks: 4,
+        commandWord: 'Explain',
+        modelAnswer: `Government failure occurs when intervention results in a net welfare loss (1 mark). One cause is unintended consequences – effects of a policy that were not planned because agents change their behaviour (1 mark). For example, if the government imposes very high taxes on cigarettes to reduce smoking, some smokers may switch to buying smuggled or counterfeit tobacco (1 mark). This reduces tax revenue, increases crime and means consumption falls by less than intended, so the policy may cause a net welfare loss (1 mark).`,
+        markScheme: [
+          '1 mark: definition of government failure (net welfare loss).',
+          '1 mark: identification and explanation of a cause (e.g. unintended consequences, information gaps, price distortion, administrative costs).',
+          '1 mark: relevant example.',
+          '1 mark: explanation of how the example leads to a net welfare loss/misallocation.',
+        ],
+        examinerTip: 'Do not stop at “the policy did not work”; explain why it led to a net welfare loss.',
+      },
+      {
+        id: '1.4.2-q2',
+        question: 'With the help of a diagram, examine how a maximum price on rents could lead to government failure.',
+        marks: 8,
+        commandWord: 'Examine',
+        modelAnswer: `[Diagram: rental housing market with price (rent) on vertical axis and quantity of rental properties on horizontal axis. Equilibrium at Pe, Qe. Maximum rent Pmax set below Pe. At Pmax, quantity supplied falls to Qs and quantity demanded rises to Qd; shortage = Qd − Qs.]
+
+A government may impose a maximum rent to make housing more affordable, particularly where rents are high relative to incomes. The maximum price is set below the equilibrium rent.
+
+**Distortion of price signals.** At the lower rent, quantity demanded rises from Qe to Qd as more people want to rent, while quantity supplied falls from Qe to Qs as some landlords find renting less profitable and sell or convert properties. A shortage of Qd − Qs emerges. The price no longer rations housing, so it must be allocated by waiting lists, connections or chance, which may not reflect need.
+
+**Unintended consequences.** Landlords facing lower returns may cut spending on maintenance, so housing quality falls. Informal side payments or “key money” may appear, effectively a black market. Tenants in controlled properties may be reluctant to move, reducing labour mobility. In the long run, supply of rental housing becomes more elastic as landlords exit and new investment falls, so the shortage grows.
+
+If the losses from reduced supply, lower quality and misallocation exceed the gains to tenants who secure cheaper housing, the policy causes a net welfare loss – government failure.
+
+**Evaluation.** The extent of failure depends on PES: if supply is very inelastic in the short run, the reduction in rental housing is small. It also depends on how far below equilibrium the cap is set; a modest cap combined with policies to increase housing supply may avoid significant failure. Some consider the redistribution to tenants worth a small efficiency loss, which is a value judgement.`,
+        markScheme: [
+          'Diagram (within KAA): maximum price below equilibrium, Qs and Qd correctly shown, shortage labelled.',
+          'KAA (6 marks): explanation of maximum price; shortage via distorted price signals; unintended consequences (quality, black market, immobility, long-run supply fall); link to net welfare loss.',
+          'Evaluation (2 marks): e.g. PES/time period, size of cap, combination with supply-side housing policies, equity value judgement.',
+        ],
+        examinerTip: 'Explicitly link each consequence to the causes of government failure listed in the specification.',
+      },
+      {
+        id: '1.4.2-q3',
+        question: 'Discuss the view that the risk of government failure means governments should not intervene to correct market failure.',
+        marks: 25,
+        commandWord: 'Discuss',
+        modelAnswer: `Market failure occurs when the free market leads to a misallocation of resources, for example because of externalities, public goods or information gaps. Government failure occurs when intervention to correct this leads to a net welfare loss. The view in the question suggests that, because intervention can make things worse, governments should leave markets alone.
+
+**Why the risk of government failure is significant.**
+*Information gaps.* To correct an externality using a tax, government must know the marginal external cost at the social optimum. These costs are very difficult to measure – for example, valuing health damage or the long-term effects of climate change. If the tax is set too high, output falls below Q* and a new welfare loss from under-production arises. [Diagram: negative externality with tax shifting supply beyond MSC; output below Q*; new welfare loss triangle shown.] The over-allocation of permits in the first phase of the EU Emissions Trading System, which caused the permit price to collapse, shows how information gaps can undermine policy.
+
+*Distortion of price signals.* Interventions such as guaranteed minimum prices for farmers under the EU’s Common Agricultural Policy led to large surpluses, as producers responded to artificially high prices. Resources were over-allocated to agriculture and taxpayers paid to store surpluses.
+
+*Unintended consequences.* UK vehicle taxation that favoured lower-CO₂ cars encouraged a shift towards diesel, which increased nitrogen oxide and particulate pollution in cities. High tobacco taxes encourage smuggling. Rent controls can reduce the supply and quality of rental housing.
+
+*Administrative costs.* Regulation, enforcement and monitoring require resources. Where the market failure is small, these costs may exceed the gains.
+
+Public choice theory adds that politicians may pursue short-term electoral gains and that regulators may be captured by the industries they oversee, increasing the likelihood of failure.
+
+**Why governments should still intervene.**
+First, the costs of not intervening can be very large. Without state provision, public goods such as national defence and flood defences would not be supplied at all, as the free rider problem creates a missing market. The government is the only realistic provider, so the risk of some inefficiency is clearly outweighed by the benefit.
+
+Second, for large externalities such as carbon emissions, the welfare loss from inaction is potentially enormous and long-lasting. Even an imperfect carbon price or emissions cap is likely to improve on a free market that ignores these costs entirely.
+
+Third, many government failures result from poor design rather than from intervention itself. The EU ETS was reformed by reducing the number of permits and introducing a reserve to stabilise prices. Policies can be piloted, evaluated and adjusted. Independent bodies, such as the CMA and sector regulators, and better data can reduce information gaps.
+
+Fourth, some interventions carry little risk of serious failure – for instance, information provision and labelling are low cost and preserve consumer choice, while the Soft Drinks Industry Levy encouraged reformulation with limited evidence of major unintended effects.
+
+**Evaluation.** The key question is the relative size of market and government failure in each case. Where market failure is large and the government has reasonably good information (e.g. public goods, major externalities), intervention is justified. Where market failure is small, information is poor and agents can easily evade the policy (e.g. very high taxes on easily smuggled goods), the risk of government failure may outweigh the benefits. The choice of tool also matters: market-based instruments that work with price signals, such as permits, may be less distorting than blunt price controls. Finally, judgements about intervention often involve equity as well as efficiency, so a policy that causes some inefficiency may still be worthwhile if it achieves a fairer outcome – a normative judgement.
+
+**Conclusion.** The risk of government failure does not mean that governments should never intervene; it means they should intervene carefully. Since both markets and governments are imperfect, the right comparison is between realistic alternatives. Intervention is most justified where the market failure is large, the government has good information and the policy can be monitored and revised. Rather than abandoning intervention, the risk of government failure is an argument for well-designed, targeted and evidence-based policy.`,
+        markScheme: [
+          'KAA L4 (13–16): Precise definitions of market and government failure; developed chains on several causes of government failure with accurate diagram; balanced analysis of why intervention is still needed (public goods, large externalities); strong application to real examples.',
+          'KAA L3 (9–12): Good analysis with some application; one side may be less developed.',
+          'KAA L2 (5–8): Some relevant knowledge with limited chains or application.',
+          'KAA L1 (1–4): Descriptive or generic.',
+          'Evaluation L3 (7–9): Weighs relative size of market vs government failure; design vs inherent failure; choice of tool; equity/value judgements; time period; clear, supported conclusion.',
+          'Evaluation L2 (4–6): Some evaluation with partial support.',
+          'Evaluation L1 (1–3): Limited, asserted evaluation.',
+        ],
+        examinerTip: 'The strongest answers frame the issue as a comparison of imperfect alternatives and make the conclusion conditional on the context.',
+      },
+    ],
+    examinerAdvice: [
+      'Define government failure precisely as a net welfare loss – not simply a policy that “does not work”.',
+      'Name the specific cause (price distortion, unintended consequences, administrative costs, information gaps) and explain the mechanism.',
+      'Use a diagram to show over-correction (output below Q* after a tax) or price-control shortages/surpluses.',
+      'Evaluate by comparing the size of the government failure with the original market failure.',
+    ],
+    commonMistakes: [
+      'Defining government failure as any policy that does not fully solve the problem – partial success is not government failure.',
+      'Listing causes without explaining how they lead to a net welfare loss.',
+      'Assuming government failure means governments should never intervene.',
+      'Confusing government failure with a policy being unpopular or politically controversial.',
+      'Ignoring administrative and compliance costs when judging the net effect.',
+    ],
+  },
+  flashcards: [
+    { id: '1.4.2-f1', front: 'Define government failure.', back: 'When government intervention results in a net welfare loss and a less efficient allocation of resources.' },
+    { id: '1.4.2-f2', front: 'Four causes of government failure in the spec?', back: 'Distortion of price signals, unintended consequences, excessive administrative costs, information gaps.' },
+    { id: '1.4.2-f3', front: 'Example of an unintended consequence?', back: 'High tobacco taxes encouraging smuggling; diesel incentives worsening air pollution; rent controls reducing rental supply.' },
+    { id: '1.4.2-f4', front: 'Diagram reasoning: tax set above MEC – what happens?', back: 'Output falls below Q*, creating a new welfare loss from under-production.' },
+    { id: '1.4.2-f5', front: 'What is regulatory capture?', back: 'When regulators act in the interests of the firms they regulate rather than the public.' },
+    { id: '1.4.2-f6', front: 'Why did the EU ETS initially fail?', back: 'Too many permits were allocated (information gap), so the permit price collapsed and incentives to cut emissions were weak.' },
+    { id: '1.4.2-f7', front: 'Net welfare test for government failure?', back: 'Gain from correcting market failure − (new welfare losses + admin costs + unintended costs) < 0.' },
+    { id: '1.4.2-f8', front: 'Evaluation: does the risk of government failure mean no intervention?', back: 'No – compare imperfect alternatives; intervene when market failure is large, information good and policy reviewable.' },
+  ],
+};
+
+export const topics: TopicContent[] = [t131, t132, t133, t134, t141, t142];

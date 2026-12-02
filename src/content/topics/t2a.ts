@@ -107,10 +107,10 @@ const t211: TopicContent = {
     ],
     shortVsLongRun: `In the short run, growth is measured by changes in actual real GDP and is driven largely by changes in aggregate demand around the trade cycle; a single year's figure can be distorted by one-off events. In the long run, growth reflects increases in productive potential (an outward shift of the PPF and LRAS), so comparisons should use trend growth over a whole cycle. Over long periods, changes in product quality, new goods and the shift between market and non-market activity make GDP comparisons increasingly unreliable as a measure of welfare.`,
     microMacroLinks: [
-      `Links to 2.5.1 economic growth: actual vs potential growth, output gaps and the trade cycle use real GDP data.`,
+      `Links to 2.5.2 output gaps and 2.5.3 the trade cycle: actual vs potential growth and cyclical fluctuations are measured using real GDP data.`,
       `Links to 2.4.1 national income: the circular flow explains why output, income and expenditure measures of GDP are equal.`,
-      `Links to 4.2.1 measures of development: the HDI and other indicators address the limitations of GDP per capita.`,
-      `Links to 1.3.1 market failure: negative externalities such as pollution are not deducted from GDP, so GDP can overstate welfare.`,
+      `Links to 4.3.1 measures of development: the HDI and other indicators address the limitations of GDP per capita.`,
+      `Links to 1.3.2 externalities: negative externalities such as pollution are not deducted from GDP, so GDP can overstate welfare.`,
     ],
   },
   evaluation: {
@@ -318,7 +318,7 @@ const t212: TopicContent = {
     microMacroLinks: [
       `Links to 2.6.2 monetary policy: the MPC sets Bank Rate to meet the 2% CPI target.`,
       `Links to 2.3.2 short-run AS: cost-push inflation reflects leftward shifts of SRAS.`,
-      `Links to 4.4.3 macroeconomic policies: the Phillips curve and the trade-off between inflation and unemployment.`,
+      `Links to 2.6.4 conflicts and trade-offs: the short-run Phillips curve and the trade-off between inflation and unemployment.`,
       `Links to 1.2.6 price determination: a general rise in prices differs from a relative price change in one market.`,
     ],
   },
@@ -521,9 +521,9 @@ const t213: TopicContent = {
     shortVsLongRun: `In the short run, unemployment is dominated by cyclical movements in AD and by seasonal and frictional factors; it can be reduced relatively quickly through demand-side policy. In the long run, unemployment tends towards its natural rate, determined by structural features of the labour market – skills, mobility, benefit incentives, wage flexibility. However, hysteresis means short-run cyclical unemployment can raise long-run structural unemployment, so the short run influences the long run.`,
     microMacroLinks: [
       `Links to 3.5.1–3.5.3 labour markets: demand for labour is derived; minimum wages and real wage inflexibility.`,
-      `Links to 4.4.3 macroeconomic policies: the Phillips curve and NAIRU link unemployment and inflation.`,
+      `Links to 2.6.4 conflicts and trade-offs: the Phillips curve and NAIRU link unemployment and inflation.`,
       `Links to 2.6.3 supply-side policies: education, training and mobility reduce structural unemployment.`,
-      `Links to 2.5.1 output gaps: a negative output gap coincides with demand-deficient unemployment.`,
+      `Links to 2.5.2 output gaps: a negative output gap coincides with demand-deficient unemployment.`,
     ],
   },
   evaluation: {
@@ -724,7 +724,7 @@ const t214: TopicContent = {
     microMacroLinks: [
       `Links to 2.2.5 net trade: determinants of exports and imports.`,
       `Links to 4.1.8 exchange rates: depreciation, Marshall-Lerner condition and J-curve.`,
-      `Links to 4.4.3 conflicts between macroeconomic objectives, e.g. growth vs current account.`,
+      `Links to 2.6.4 conflicts and trade-offs between objectives, e.g. growth vs current account.`,
       `Links to 4.1.9 international competitiveness: unit labour costs and non-price factors.`,
     ],
   },
@@ -905,7 +905,7 @@ const t221: TopicContent = {
     shortVsLongRun: `In the short run, shifts in AD have strong effects on real output and employment, as prices and wages are sticky and firms respond to demand by changing output. In the long run, according to the classical view, AD affects only the price level because output returns to the level determined by LRAS. Keynesians argue AD can influence long-run output if there is persistent spare capacity or via hysteresis and investment effects on capacity.`,
     microMacroLinks: [
       `Links to 2.2.2–2.2.5: determinants of each component of AD.`,
-      `Links to 2.4.2 the multiplier: initial changes in components shift AD by a multiplied amount.`,
+      `Links to 2.4.4 the multiplier: initial changes in components shift AD by a multiplied amount.`,
       `Links to 2.4.3 macroeconomic equilibrium: AD interacting with SRAS and LRAS.`,
       `Links to 2.6.2 demand-side policies: fiscal and monetary policy shift AD.`,
     ],
@@ -1101,10 +1101,10 @@ const t222: TopicContent = {
     ],
     shortVsLongRun: `In the short run, consumption responds to current disposable income, confidence and interest rates, especially for credit-constrained households. In the long run, consumption follows permanent or lifetime income, so temporary shocks are smoothed out; demographic changes (an ageing population dissaving) and long-run wealth trends dominate. Wealth effects from asset bubbles may reverse in the long run, causing consumption to fall when prices correct.`,
     microMacroLinks: [
-      `Links to 2.4.2 the multiplier: the MPC determines the size of the multiplier.`,
+      `Links to 2.4.4 the multiplier: the MPC determines the size of the multiplier.`,
       `Links to 2.6.2 monetary policy: interest rates influence consumption.`,
       `Links to 2.6.2 fiscal policy: tax and benefit changes affect disposable income.`,
-      `Links to 1.4.1 government intervention / behavioural economics (1.2.11? see 1.2.11 alternative views of consumer behaviour): biases affect saving decisions.`,
+      `Links to 1.2.10 alternative views of consumer behaviour: present bias and habits mean households often under-save, challenging rational life-cycle models.`,
     ],
   },
   evaluation: {
@@ -1195,5 +1195,751 @@ const t222: TopicContent = {
     { id: '2.2.2-f6', front: `Permanent income hypothesis in one line?`, back: `Consumption depends on expected long-term income, so temporary income changes have small effects.` },
     { id: '2.2.2-f7', front: `Paradox of thrift?`, back: `If everyone saves more, AD and incomes fall, so total saving may not rise.` },
     { id: '2.2.2-f8', front: `Evaluate: will a tax cut raise C?`, back: `Depends on MPC, whether temporary, confidence, targeting, and import leakages.` },
+  ],
+};
+
+const t223: TopicContent = {
+  code: '2.2.3',
+  specOutcomes: [
+    { ref: 'a', text: `Distinguish gross investment (all spending on new capital goods) from net investment (gross investment minus depreciation, i.e. the actual increase in the capital stock).` },
+    { ref: 'b', text: `Explain the influences on investment: the rate of economic growth (accelerator), business expectations and confidence, Keynes' "animal spirits", demand for exports, interest rates, access to credit, and government policy and regulation.` },
+  ],
+  summary: `Investment is firms' spending on capital goods. It is volatile because it depends on expected future profits, which are shaped by growth, confidence, interest rates, credit and government policy.`,
+  knowledge: {
+    notes: {
+      simple: `Investment in economics means firms buying capital goods – machines, factories, computers and vehicles – that are used to produce other goods. It does not mean buying shares. Gross investment is all the money spent on new capital. But some machines wear out every year (depreciation), so net investment is gross investment minus depreciation – it tells us whether the stock of capital is actually growing. Firms invest when they expect to make a profit. They are more likely to invest if the economy is growing, if they feel confident, if interest rates are low, if banks will lend to them, if demand for exports is strong, and if government policies (like tax allowances) support it.`,
+      standard: `**Investment (I)** is spending on capital goods (fixed capital formation) plus changes in inventories. **Gross investment** is total spending on capital goods; **net investment** = gross investment − **depreciation** (capital consumption). Positive net investment means the capital stock is growing, increasing productive capacity; if gross investment is less than depreciation, the capital stock shrinks.\n\nInfluences on investment:\n- **Rate of economic growth – the accelerator:** investment depends on the rate of change of output. When demand grows quickly, firms need more capacity; when growth slows, investment can fall even if output is still rising.\n- **Business expectations and confidence:** investment is based on expected future returns, which are uncertain.\n- **Keynes and "animal spirits":** Keynes argued investment decisions are driven by spontaneous optimism or pessimism rather than precise calculation, making investment volatile.\n- **Demand for exports:** strong overseas demand encourages firms to expand capacity.\n- **Interest rates:** higher rates raise the cost of borrowing and the opportunity cost of using retained profits, so fewer projects are profitable; the marginal efficiency of capital (MEC) curve slopes downward.\n- **Access to credit:** even if rates are low, firms (especially SMEs) cannot invest if banks will not lend – as in the credit crunch after 2008.\n- **Government and regulations:** corporation tax, capital allowances, subsidies, planning rules and policy stability affect expected returns; uncertain or burdensome regulation deters investment.\n\nInvestment is important because it affects both **AD** (short run) and **LRAS** (long run).`,
+      advanced: `Investment is the most volatile component of AD because it depends on expectations about an uncertain future and is "lumpy" – it can be postponed. The **accelerator** explains volatility: if firms aim for a fixed capital–output ratio, a small change in the growth of demand causes a proportionally larger change in investment. Combined with the multiplier, the multiplier–accelerator interaction can generate trade cycles. However, the simple accelerator assumes firms are at full capacity, have no spare capital, and expect demand changes to persist – often unrealistic.\n\nThe interest elasticity of investment is debated. The MEC approach implies investment is responsive to interest rates, but surveys suggest firms often use high hurdle rates and payback periods, making them less sensitive; expectations and uncertainty frequently dominate. This explains why very low interest rates after 2009 did not trigger an investment boom in the UK, and why "uncertainty" (e.g. following the 2016 EU referendum) is cited as a deterrent: when investment is irreversible, uncertainty creates an option value of waiting.\n\nIntangible investment (R&D, software, brands, training) is increasingly important but harder to measure. Public investment (infrastructure) can "crowd in" private investment by raising returns, although large government borrowing may crowd out via higher interest rates.`,
+    },
+    definitions: [
+      { term: 'Investment', definition: `Spending by firms on capital goods, such as machinery, buildings and equipment, plus changes in inventories.` },
+      { term: 'Gross investment', definition: `Total spending on new capital goods over a period, including replacement of worn-out capital.` },
+      { term: 'Net investment', definition: `Gross investment minus depreciation; the actual addition to the capital stock.` },
+      { term: 'Depreciation (capital consumption)', definition: `The fall in value of the capital stock due to wear and tear or obsolescence.` },
+      { term: 'Accelerator', definition: `The theory that the level of investment depends on the rate of change of output (national income).` },
+      { term: 'Animal spirits', definition: `Keynes' term for the spontaneous optimism or pessimism that drives investment decisions under uncertainty.` },
+      { term: 'Marginal efficiency of capital (MEC)', definition: `The expected rate of return on an additional unit of capital; investment occurs where the MEC exceeds the interest rate.` },
+    ],
+    theories: [
+      { name: 'Accelerator theory', explanation: `Net investment depends on the change in output: I = v × ΔY, where v is the capital–output ratio. A slowdown in growth can cause investment to fall.` },
+      { name: "Keynes' animal spirits", explanation: `Investment is driven by confidence and expectations rather than precise calculation, explaining its volatility and the potential for self-fulfilling booms and slumps.` },
+      { name: 'Marginal efficiency of capital', explanation: `Firms rank projects by expected return; a lower interest rate makes more projects worthwhile, so investment is inversely related to interest rates.` },
+    ],
+    equations: [
+      { name: 'Net investment', formula: `Net investment = Gross investment − Depreciation`, notes: `Negative net investment means the capital stock is falling.` },
+      { name: 'Accelerator', formula: `I(net) = v × ΔY`, notes: `v = capital–output ratio (capital needed per unit of output).` },
+      { name: 'Capital stock', formula: `K(t) = K(t−1) + Net investment`, notes: `` },
+    ],
+    assumptions: [
+      `Firms are profit-maximisers and invest where expected returns exceed the cost of finance.`,
+      `In the accelerator model, firms operate at full capacity and maintain a fixed capital–output ratio.`,
+      `Expectations of future demand are based on current changes in demand.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Imagine a bakery that is already using all its ovens. If demand for bread keeps growing, it needs more ovens – so it invests. If demand stops growing, it does not need more ovens, so investment stops, even though it is still selling a lot of bread. This is the accelerator. If interest rates rise, borrowing to buy an oven is more expensive, so the bakery may wait. If the owner is worried about the economy, she may delay buying ovens. If the bank refuses a loan, she cannot invest at all.`,
+      standard: `Firms compare the expected return on a project with its cost. **Interest rates** affect the cost: a rise in rates increases borrowing costs and the opportunity cost of retained profits, so marginal projects are dropped and investment falls (movement along the MEC curve). **Expectations** affect the return: higher expected demand, from strong economic growth, rising exports or confidence, shifts the MEC curve right.\n\nThe **accelerator** links investment to growth: suppose a firm needs £2 of capital for every £1 of output (v = 2). If output demand rises by £10m, it needs £20m of new capital. If demand then rises by only £5m, investment halves to £10m. So investment fluctuates far more than output.\n\n**Credit availability** acts as a constraint independent of the price of credit: after the 2008 crisis, banks rationed lending, especially to SMEs. **Government** affects investment through corporation tax (lower tax raises post-tax returns), capital allowances (e.g. full expensing allowing firms to deduct investment costs from taxable profits), grants, infrastructure spending, regulation and policy certainty.\n\nBecause investment is a component of AD, changes in it have multiplier effects on national income; because it adds to the capital stock, it also determines LRAS growth.`,
+      advanced: `The relative importance of influences varies with economic conditions. In a deep recession, firms have spare capacity, so even very low interest rates or strong recovery in demand may not trigger new investment until spare capacity is used up – the accelerator works asymmetrically. During periods of high uncertainty, the option value of waiting can make investment insensitive to interest rates, as firms delay irreversible decisions. Animal spirits imply that confidence can be self-fulfilling, giving a role for government to stabilise expectations.\n\nAccess to credit matters more for small firms, which rely on bank lending, than for large firms, which can use retained profits or issue bonds and shares. Regulation has ambiguous effects: stringent planning rules raise costs and delay projects, but clear, stable regulation (e.g. long-term carbon pricing) can encourage investment by reducing uncertainty. Finally, foreign direct investment depends on similar factors plus exchange rates, access to markets and labour skills.`,
+    },
+    steps: [
+      `Firms estimate the expected future revenue from a capital project.`,
+      `They compare the expected rate of return (MEC) with the cost of finance (interest rate).`,
+      `Expectations depend on growth (accelerator), export demand, confidence and animal spirits.`,
+      `Credit availability determines whether finance can actually be obtained.`,
+      `Government policy (tax, allowances, regulation) shifts expected post-tax returns.`,
+      `Investment changes AD (via the multiplier) and, if net investment is positive, LRAS.`,
+    ],
+    examples: [
+      { title: 'Full expensing', body: `The UK government introduced "full expensing" in 2023, allowing companies to deduct the full cost of qualifying plant and machinery from taxable profits in the year of investment, with the aim of encouraging business investment.`, kind: 'real-world' },
+      { title: 'Uncertainty after the EU referendum', body: `Following the 2016 EU referendum, UK business investment was notably weak for several years; many economists and the Bank of England attributed this partly to uncertainty about future trading arrangements.`, kind: 'real-world' },
+      { title: 'Credit crunch', body: `During the 2008 financial crisis, banks sharply restricted lending, making it difficult for many firms – especially SMEs – to finance investment even as interest rates were cut to record lows.`, kind: 'real-world' },
+      { title: 'Accelerator in action (hypothetical)', body: `A firm with a capital–output ratio of 3 sees demand rise by £4m in year 1 and £2m in year 2. Net investment = £12m then £6m – a 50% fall in investment while output still grows.`, kind: 'illustrative' },
+    ],
+    diagrams: ['ad-as', 'economic-growth'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Interest rate cut and investment',
+        steps: [
+          `The Bank of England cuts Bank Rate.`,
+          `Commercial borrowing costs fall and the opportunity cost of retained profits falls.`,
+          `More projects have an expected return above the cost of finance.`,
+          `Investment rises, shifting AD right with a multiplied effect on national income.`,
+          `Over time, positive net investment raises the capital stock, productivity and LRAS.`,
+        ],
+      },
+      {
+        title: 'Accelerator and the downturn',
+        steps: [
+          `Consumer spending growth slows from 3% to 1%.`,
+          `Firms no longer need to expand capacity as fast.`,
+          `Net investment falls sharply, even though output is still rising.`,
+          `Capital goods industries cut output and jobs.`,
+          `Lower incomes reduce consumption further via the multiplier, potentially causing a recession.`,
+        ],
+      },
+      {
+        title: 'Business confidence and animal spirits',
+        steps: [
+          `Political uncertainty makes future trading conditions unclear.`,
+          `Firms become pessimistic about future returns.`,
+          `They delay irreversible investment decisions.`,
+          `Investment falls despite low interest rates.`,
+          `AD and long-term productivity growth are both reduced.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, investment is a volatile component of AD; changes in investment shift AD and, through the multiplier, affect output and employment. In the long run, net investment builds the capital stock, embodies new technology and raises productivity, shifting LRAS right and determining trend growth. Persistent under-investment therefore affects both current demand and future living standards.`,
+    microMacroLinks: [
+      `Links to 2.4.4 the multiplier: a change in investment has a multiplied effect on national income.`,
+      `Links to 2.5.1 causes of growth: investment is a key source of long-run growth.`,
+      `Links to 2.6.3 supply-side policies: tax incentives for investment and infrastructure.`,
+      `Links to 4.4.1 role of financial markets: financial markets channel saving into investment; credit availability depends on them.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Interest elasticity of investment', body: `Investment may be relatively insensitive to interest rates when confidence is low or when firms use high hurdle rates.` },
+      { title: 'Spare capacity', body: `If firms have spare capacity, rising demand may not trigger investment, weakening the accelerator.` },
+      { title: 'Uncertainty', body: `Uncertainty may outweigh all other influences, as firms delay irreversible decisions.` },
+      { title: 'Firm size', body: `Credit access affects SMEs more than large firms with retained profits.` },
+      { title: 'Quality of investment', body: `The impact on LRAS depends on productivity of the investment, not just its quantity.` },
+      { title: 'Measurement', body: `Intangible investment is hard to measure, so official data may understate investment.` },
+    ],
+    stakeholders: [
+      { group: 'Firms', impact: `Investment determines future capacity, competitiveness and profits.` },
+      { group: 'Workers', impact: `Investment creates jobs in capital goods industries and raises productivity and wages over time.` },
+      { group: 'Government', impact: `Can incentivise investment but incurs fiscal costs of tax allowances.` },
+      { group: 'Banks', impact: `Lending to firms generates income but carries risk; their willingness to lend constrains investment.` },
+    ],
+    limitations: [
+      `The accelerator model assumes a fixed capital–output ratio and full capacity, which rarely hold.`,
+      `Animal spirits are difficult to measure or predict.`,
+      `Investment theories focus on physical capital, whereas intangible investment is increasingly important.`,
+    ],
+    advanced: `A top-band answer recognises that no single influence determines investment: the interest rate is the "price" but expectations determine the "return", and in practice expectations and uncertainty tend to dominate. It evaluates the accelerator's assumptions (spare capacity, expectations), distinguishes between large firms and SMEs, and recognises the dual role of investment on AD and LRAS. It also considers whether government should invest directly when private animal spirits are weak.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.2.3-q1',
+        question: `Explain the difference between gross investment and net investment. (3 marks)`,
+        marks: 3,
+        commandWord: 'Explain',
+        modelAnswer: `Gross investment is the total spending on new capital goods in a period, including spending to replace worn-out machinery. Net investment is gross investment minus depreciation (the capital that wears out or becomes obsolete). Net investment shows the actual increase in the capital stock: if gross investment is £50bn and depreciation £40bn, net investment is £10bn.`,
+        markScheme: [`1 mark: definition of gross investment.`, `1 mark: net = gross − depreciation.`, `1 mark: net shows change in the capital stock / example.`],
+        examinerTip: `Always mention depreciation and what net investment tells us about the capital stock.`,
+      },
+      {
+        id: '2.2.3-q2',
+        question: `Examine two factors, other than interest rates, that may explain low levels of business investment in an economy. (8 marks)`,
+        marks: 8,
+        commandWord: 'Examine',
+        modelAnswer: `First, low business confidence. Investment decisions are based on expected future returns, which are uncertain. If firms expect weak demand, perhaps due to political uncertainty or fears of recession, they will delay investment, especially because it is irreversible. Keynes described this as animal spirits: pessimism can become self-fulfilling, as lower investment reduces AD and confirms the expectation of weak demand.\n\nSecond, limited access to credit. Even if interest rates are low, many firms, especially SMEs, rely on bank loans. If banks are unwilling to lend – for example after a financial crisis when they need to rebuild capital – firms cannot finance projects. This limits investment regardless of the price of credit.\n\nEvaluation: the importance of each factor depends on the type of firm. Large firms can finance investment from retained profits or by issuing bonds, so credit constraints matter mainly for SMEs. Confidence may be the dominant factor in periods of uncertainty, as firms may sit on cash rather than invest. Government policy, such as investment allowances, may partly offset both factors.`,
+        markScheme: [
+          `KAA (up to 6): two factors explained with developed chains, e.g. confidence/animal spirits, access to credit, slow growth (accelerator), weak export demand, regulation/corporation tax.`,
+          `Evaluation (2): e.g. relative importance, firm size, offsetting policy, time period.`,
+        ],
+        examinerTip: `Do not use interest rates – the question excludes them. Read the stem carefully.`,
+      },
+      {
+        id: '2.2.3-q3',
+        question: `Evaluate the view that cutting corporation tax is the most effective way for the UK government to increase business investment. (25 marks)`,
+        marks: 25,
+        commandWord: 'Evaluate',
+        modelAnswer: `Business investment is spending by firms on capital goods. The UK has historically had a relatively low investment share of GDP compared with other advanced economies, which is linked to weak productivity growth. Corporation tax is a tax on company profits.\n\n**The case for cutting corporation tax.** Firms invest when the expected post-tax return exceeds the cost of capital. Cutting corporation tax increases post-tax profits, raising the expected return on every project, so more projects become worthwhile – the MEC curve shifts right. It also increases retained profits, a major source of investment finance, which matters when credit is hard to obtain. A lower rate may attract foreign direct investment from multinationals choosing where to locate, raising investment, employment and technology transfer. Higher investment raises AD in the short run (with a multiplier effect) and increases the capital stock and LRAS in the long run, improving productivity and potential growth.\n\n**Limitations.** First, the evidence is mixed: the UK cut its main corporation tax rate substantially during the 2010s, to among the lowest in the G7, yet business investment remained weak, suggesting tax was not the binding constraint. Second, a general cut rewards all profits, including those of firms that would have invested anyway or do not invest at all, so it is poorly targeted and costly. Third, investment depends heavily on expectations and confidence: if firms are pessimistic about demand, or uncertain about trade arrangements, a tax cut may simply raise dividends or share buybacks. Fourth, cutting corporation tax reduces government revenue, potentially requiring cuts to public investment in infrastructure and education, which themselves support private investment.\n\n**Alternative policies.** Targeted investment incentives, such as full expensing or capital allowances, reduce tax only when firms invest, so they offer more "bang for the buck". Policy stability and certainty, for example a long-term industrial strategy or stable trade relationships, could improve confidence. Improving access to finance for SMEs – e.g. through the British Business Bank – addresses credit constraints. Public infrastructure investment can crowd in private investment by improving transport and digital connectivity. Lower interest rates could reduce the cost of capital, though they are set by the Bank of England for inflation targeting.\n\n**Evaluation.** The effectiveness of cutting corporation tax depends on the main barrier to investment. If firms are constrained by low post-tax returns or retained profits, it may work; if the barrier is weak demand, uncertainty or poor infrastructure, it will not. It also depends on international tax competition: the global minimum corporate tax agreed through the OECD limits the gains from low headline rates. And there are time lags: investment projects take years to plan.\n\n**Conclusion.** Cutting corporation tax is unlikely to be the most effective way to increase UK business investment. UK experience suggests headline rate cuts had limited impact. Targeted allowances, policy certainty and public investment are likely to be more cost-effective, because they address the main constraints – uncertainty, finance and demand – more directly.`,
+        markScheme: [
+          `KAA L4 (13–16): post-tax returns/MEC, retained profits, FDI; effects on AD and LRAS; UK context.`,
+          `KAA L3 (9–12): good analysis, some gaps.`,
+          `KAA L2 (5–8): limited development.`,
+          `KAA L1 (1–4): descriptive.`,
+          `Evaluation L3 (7–9): evidence of UK cuts, targeting, confidence, fiscal cost, comparison with alternatives; reasoned judgement on "most effective".`,
+          `Evaluation L2 (4–6): some supported evaluation.`,
+          `Evaluation L1 (1–3): asserted.`,
+        ],
+        examinerTip: `"Most effective" questions require comparison with alternatives – reserve a paragraph for this.`,
+      },
+    ],
+    examinerAdvice: [
+      `Define investment as spending on capital goods – never as buying shares or saving.`,
+      `Explain the accelerator with a simple numerical example to show its mechanism.`,
+      `Separate the cost of finance (interest rates, credit) from expected returns (growth, confidence) in your analysis.`,
+      `Show investment's effect on both AD and LRAS in extended answers.`,
+    ],
+    commonMistakes: [
+      `Confusing investment with financial investment such as buying shares.`,
+      `Forgetting depreciation when discussing net investment.`,
+      `Assuming lower interest rates always increase investment, ignoring confidence.`,
+      `Explaining the accelerator using the level of output rather than the change in output.`,
+      `Only showing investment shifting AD and forgetting its effect on LRAS.`,
+    ],
+  },
+  flashcards: [
+    { id: '2.2.3-f1', front: `Net investment formula?`, back: `Gross investment − depreciation.` },
+    { id: '2.2.3-f2', front: `What is the accelerator?`, back: `Investment depends on the rate of change of output: I = v × ΔY.` },
+    { id: '2.2.3-f3', front: `What did Keynes mean by "animal spirits"?`, back: `Spontaneous optimism/pessimism driving investment decisions under uncertainty.` },
+    { id: '2.2.3-f4', front: `Why do higher interest rates reduce investment?`, back: `Higher cost of borrowing and opportunity cost of retained profits; fewer projects exceed the cost of capital.` },
+    { id: '2.2.3-f5', front: `Why is investment so volatile?`, back: `Depends on uncertain expectations, can be postponed, and the accelerator magnifies changes in growth.` },
+    { id: '2.2.3-f6', front: `How can government influence investment?`, back: `Corporation tax, capital allowances, grants, infrastructure, regulation, policy stability.` },
+    { id: '2.2.3-f7', front: `Investment: AD or AS?`, back: `Both – it is a component of AD and, via the capital stock, shifts LRAS.` },
+    { id: '2.2.3-f8', front: `Evaluate: will low interest rates boost investment?`, back: `Only if confidence and credit availability allow; spare capacity and uncertainty can dominate.` },
+  ],
+};
+
+const t224: TopicContent = {
+  code: '2.2.4',
+  specOutcomes: [
+    { ref: 'a', text: `Explain the main influences on government spending: how the trade cycle changes spending automatically (automatic stabilisers) and how governments deliberately change spending as part of fiscal policy.` },
+  ],
+  summary: `Government expenditure is shaped by the trade cycle, through automatic stabilisers, and by deliberate fiscal policy decisions about spending and borrowing.`,
+  knowledge: {
+    notes: {
+      simple: `Government expenditure (G) is spending by the government on goods and services, such as the NHS, schools, defence and roads. In AD, it does not include benefits and pensions because these are just transfers of money, not payment for things produced. Government spending changes for two main reasons. First, the trade cycle: in a recession more people are unemployed and claim benefits, and the government may spend more to support the economy; in a boom, spending on benefits falls. Second, fiscal policy: the government decides to spend more or less to influence the economy or to meet its goals, such as improving public services or reducing borrowing.`,
+      standard: `**Government expenditure** includes **current spending** (day-to-day spending on public sector wages, medicines, etc.), **capital spending** (investment in infrastructure, hospitals, schools) and **transfer payments** (pensions, benefits, debt interest). Only current and capital spending on goods and services count towards G in AD; transfer payments affect AD indirectly by raising disposable income and consumption.\n\n**The trade cycle:** total government spending varies with the cycle through **automatic stabilisers**. In a downturn, unemployment rises, so spending on welfare benefits rises automatically, while tax revenue falls; this cushions the fall in disposable income and AD. In a boom, welfare spending falls and tax receipts rise, dampening AD. Thus total public spending is **counter-cyclical** as a share of GDP. Spending also rises as a share of GDP in a recession simply because GDP falls.\n\n**Fiscal policy:** **discretionary** changes in spending are deliberate decisions announced in Budgets and Spending Reviews. **Expansionary** fiscal policy increases G (or cuts taxes) to boost AD in a recession; **contractionary** (austerity) policy reduces G to cut a budget deficit or curb inflation. Fiscal policy also reflects long-term priorities – e.g. an ageing population raising health and pension spending, political choices about the size of the state, and **fiscal rules** limiting borrowing. The **OBR** provides independent forecasts and judges whether the government is on track to meet its fiscal rules.`,
+      advanced: `The distinction between automatic and discretionary changes underlies the concepts of the **cyclical** and **structural** budget deficit: the cyclical component disappears as the economy recovers, but the structural deficit persists even at full capacity and requires discretionary action. Automatic stabilisers act quickly without implementation lags, but are limited in size; discretionary policy can be larger but suffers recognition, decision and implementation lags.\n\nThe effectiveness of changes in G depends on the fiscal multiplier, which is larger when there is spare capacity, interest rates are at the zero lower bound and leakages are low, and smaller when crowding out occurs (higher government borrowing raising interest rates or displacing private activity). Keynesians emphasise G as a stabilisation tool; classical and monetarist economists emphasise crowding out and the risks of rising debt.\n\nPolitical economy matters: spending decisions are influenced by electoral cycles, demographic pressures and the cost of servicing debt (higher interest rates since 2022 increased UK debt interest significantly). Capital spending has often been cut first during austerity because it is politically easier, despite its long-run supply-side benefits – an argument behind fiscal rules that exempt public investment.`,
+    },
+    definitions: [
+      { term: 'Government expenditure (G)', definition: `Spending by central and local government on goods and services, including current and capital spending, but excluding transfer payments in AD.` },
+      { term: 'Transfer payments', definition: `Payments from government to individuals (e.g. pensions, benefits) for which no good or service is produced in return.` },
+      { term: 'Current expenditure', definition: `Day-to-day government spending on goods and services, such as public sector wages and supplies.` },
+      { term: 'Capital expenditure', definition: `Government spending on investment, such as roads, schools and hospitals, which adds to the public capital stock.` },
+      { term: 'Fiscal policy', definition: `The use of government spending, taxation and borrowing to influence AD and the economy.` },
+      { term: 'Automatic stabilisers', definition: `Changes in government spending and tax revenue that occur automatically over the trade cycle, dampening fluctuations in AD.` },
+      { term: 'Discretionary fiscal policy', definition: `Deliberate changes in government spending or tax rates made by the government.` },
+    ],
+    theories: [
+      { name: 'Keynesian demand management', explanation: `Governments should increase G in recessions to fill the gap in AD, and reduce it in booms, using the multiplier to stabilise output.` },
+      { name: 'Crowding out', explanation: `Higher government spending financed by borrowing may raise interest rates or use resources, reducing private investment and consumption, so AD rises less than expected.` },
+      { name: 'Automatic stabilisers', explanation: `The tax and benefit system automatically makes fiscal policy counter-cyclical, reducing the amplitude of the trade cycle.` },
+    ],
+    equations: [
+      { name: 'Budget balance', formula: `Budget balance = Tax revenue − Government spending (including transfers)`, notes: `Negative = budget deficit; financed by borrowing.` },
+      { name: 'Government spending as % of GDP', formula: `G ÷ GDP × 100`, notes: `Rises in a recession partly because GDP falls.` },
+      { name: 'Effect on national income', formula: `ΔY = Multiplier × ΔG`, notes: `Multiplier = 1 ÷ (1 − MPC) in a simple model, or 1 ÷ MPW with taxes and imports.` },
+    ],
+    assumptions: [
+      `Changes in G are not fully offset by crowding out.`,
+      `The government can identify the stage of the trade cycle accurately.`,
+      `Spending decisions are made to meet macroeconomic objectives rather than purely political goals.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `When the economy slows, people lose their jobs and the government automatically pays more in Universal Credit, which helps people keep spending – this softens the recession. The government might also decide to spend more on building roads and hospitals to create jobs. When the economy is booming, fewer people need benefits, so spending falls automatically, and the government may cut spending to stop prices rising too fast or to reduce borrowing.`,
+      standard: `Automatic stabilisers work through the tax and benefit system. In a recession, households' incomes fall, but because benefits rise and tax payments fall, disposable income falls by less. This means consumption falls less, so the fall in AD is smaller, reducing the depth of the recession. In a boom the opposite happens. This occurs without any decision by the government.\n\nDiscretionary fiscal policy involves deliberate decisions. An increase in G directly raises AD; through the multiplier, national income rises by more. Capital spending also raises LRAS over time. Decisions are constrained by the government's fiscal rules and the state of public finances; if debt is high, the government may cut spending even in a downturn, as UK austerity did after 2010.\n\nLong-term influences include demographic change (more pensioners increase pension and health spending), technology (costly new treatments), political priorities, the cost of debt interest, and unexpected events (e.g. the pandemic).`,
+      advanced: `Over the cycle, measured changes in total government spending reflect both automatic and discretionary changes, so to assess the fiscal stance economists look at the cyclically adjusted (structural) balance. A rising deficit in a recession may simply reflect automatic stabilisers rather than a deliberate stimulus.\n\nThe effectiveness of discretionary increases in G depends on context: with a large negative output gap and interest rates near zero, multipliers are likely higher and crowding out lower; near full capacity, extra G may mainly cause inflation and crowd out private spending through higher interest rates or the Bank of England's response. The composition of spending also matters: capital spending typically has a larger multiplier and supply-side benefits than current spending, though both matter for public service quality. Finally, high public debt can limit fiscal space, as markets may demand higher yields (as illustrated by the gilt market turmoil following the September 2022 "mini-budget", which was mainly about unfunded tax cuts).`,
+    },
+    steps: [
+      `Identify the source of the change in government spending: automatic (trade cycle) or discretionary (fiscal policy).`,
+      `Determine whether the change affects G directly (goods and services) or via transfers (disposable income → C).`,
+      `Show the shift in AD, applying the multiplier.`,
+      `Consider the effect on the budget deficit and national debt.`,
+      `Consider supply-side effects of capital spending on LRAS.`,
+      `Evaluate: time lags, crowding out, spare capacity, fiscal constraints.`,
+    ],
+    examples: [
+      { title: 'Pandemic spending', body: `In 2020–21 UK government spending rose dramatically to fund the furlough scheme, business support and the health response, causing a very large budget deficit – an example of discretionary expansionary fiscal policy.`, kind: 'real-world' },
+      { title: 'Austerity after 2010', body: `From 2010, the UK coalition government pursued a programme of spending restraint ("austerity") to reduce the large budget deficit that followed the financial crisis.`, kind: 'real-world' },
+      { title: 'Automatic stabiliser (hypothetical)', body: `In a recession, 500,000 more people claim unemployment-related benefits averaging £8,000 a year. Government transfer spending rises automatically by £4bn, supporting consumption without any policy decision.`, kind: 'illustrative' },
+    ],
+    diagrams: ['ad-as', 'multiplier-circular-flow'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Automatic stabilisers in a recession',
+        steps: [
+          `A fall in exports reduces output and employment.`,
+          `Unemployment rises; benefit payments increase automatically and income tax receipts fall.`,
+          `Household disposable income falls by less than gross income.`,
+          `Consumption falls less than it otherwise would.`,
+          `The fall in AD and the depth of the recession are reduced, though the budget deficit rises.`,
+        ],
+      },
+      {
+        title: 'Discretionary increase in capital spending',
+        steps: [
+          `The government increases spending on transport infrastructure.`,
+          `G rises, directly increasing AD; construction firms hire workers.`,
+          `Workers spend their incomes, producing a multiplier effect on national income.`,
+          `Once complete, better infrastructure reduces firms' costs and improves productivity.`,
+          `LRAS shifts right, raising potential growth without long-run inflation.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, changes in G shift AD and affect output and employment, with automatic stabilisers smoothing the cycle. In the long run, the composition of spending matters: capital spending on infrastructure, education and health can raise LRAS, whereas sustained deficits increase national debt and future debt interest costs, potentially requiring higher taxes or lower spending later. Demographic pressures mean long-run spending on health and pensions is projected to rise as a share of GDP.`,
+    microMacroLinks: [
+      `Links to 2.6.2 demand-side policies: fiscal policy and its strengths and weaknesses.`,
+      `Links to 2.4.4 the multiplier: the impact of changes in G on national income.`,
+      `Links to 4.5.1 public expenditure and 4.5.3 public sector finances: composition of spending, deficits and debt.`,
+      `Links to 2.5.3 trade (business) cycle: automatic stabilisers respond to the cycle.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Time lags', body: `Discretionary changes take time to plan and implement; by the time spending rises, the economy may have recovered.` },
+      { title: 'Crowding out', body: `Higher government borrowing may raise interest rates or displace private activity, reducing the net effect on AD.` },
+      { title: 'Size of the multiplier', body: `The impact depends on the multiplier, which varies with spare capacity, leakages and confidence.` },
+      { title: 'Fiscal space', body: `High debt and fiscal rules may limit the ability to increase spending in a downturn.` },
+      { title: 'Composition of spending', body: `Capital spending can boost both AD and LRAS; current spending supports services but may have smaller long-run effects.` },
+      { title: 'Political influences', body: `Spending may be shaped by electoral considerations rather than economic need, leading to pro-cyclical policy.` },
+    ],
+    stakeholders: [
+      { group: 'Households', impact: `Benefit from public services and transfers; may face higher taxes in future to fund deficits.` },
+      { group: 'Firms', impact: `Gain from government contracts and infrastructure; may be crowded out if interest rates rise.` },
+      { group: 'Public sector workers', impact: `Pay and jobs depend directly on spending decisions.` },
+      { group: 'Future generations', impact: `Inherit higher debt from deficits, but also benefit from public investment.` },
+    ],
+    limitations: [
+      `It is difficult to separate automatic from discretionary changes in real-time data.`,
+      `Models assume government spending is efficient; government failure may reduce its value.`,
+      `The effect of G on AD is uncertain because multiplier estimates vary widely.`,
+    ],
+    advanced: `A top-band answer separates automatic and discretionary influences on G and recognises that a rising deficit in a recession may be a sign of automatic stabilisers working, not of fiscal irresponsibility. It evaluates the impact of changes in G by considering the output gap, the multiplier, crowding out and fiscal space, and distinguishes current from capital spending. It also recognises long-run structural pressures, such as an ageing population, which will raise spending regardless of the cycle.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.2.4-q1',
+        question: `Explain how automatic stabilisers affect government expenditure during a recession. (4 marks)`,
+        marks: 4,
+        commandWord: 'Explain',
+        modelAnswer: `Automatic stabilisers are changes in government spending and tax revenue that happen without any policy decision. In a recession, unemployment rises, so more people claim unemployment-related benefits such as Universal Credit; government spending on transfer payments therefore rises automatically. At the same time, tax revenue falls as incomes and spending fall. This means disposable income falls by less than it would otherwise, supporting consumption and limiting the fall in AD.`,
+        markScheme: [
+          `1 mark: definition of automatic stabilisers.`,
+          `1 mark: rising unemployment increases benefit spending.`,
+          `1 mark: tax revenue falls.`,
+          `1 mark: effect on disposable income/AD, cushioning recession.`,
+        ],
+        examinerTip: `Emphasise "automatic" – no change in policy or tax rates is needed.`,
+      },
+      {
+        id: '2.2.4-q2',
+        question: `Assess the likely effectiveness of an increase in government capital expenditure in raising real GDP. (12 marks)`,
+        marks: 12,
+        commandWord: 'Assess',
+        modelAnswer: `Government capital expenditure is investment in assets such as roads, railways, schools and hospitals. An increase in it raises G, a component of AD, shifting AD to the right. Construction firms hire more workers and buy materials; those workers and suppliers then spend part of their incomes, so through the multiplier process national income rises by more than the initial spending. If the economy has a negative output gap, the increase in AD raises real output with little inflation.\n\nCapital spending also has supply-side effects. Better infrastructure reduces transport times and costs, improves the mobility of labour and raises productivity, shifting LRAS to the right. This raises potential output, allowing sustained non-inflationary growth.\n\nHowever, effectiveness depends on several factors. If the economy is near full capacity, the increase in AD will mainly raise the price level, and the Bank of England may raise interest rates in response, offsetting the stimulus. Increased borrowing could cause crowding out if it pushes up gilt yields and interest rates. The UK has relatively high leakages, especially imports, so the multiplier may be modest. Capital projects suffer from long time lags – planning approval and construction can take years, as with major rail projects – so the demand boost may arrive too late. Projects can also suffer cost overruns and may not generate expected productivity gains if poorly chosen.\n\nOverall, an increase in capital expenditure is likely to raise real GDP, particularly in the long run through LRAS, and in the short run when there is spare capacity. Its effectiveness is greatest when projects are well chosen and the economy has a negative output gap.`,
+        markScheme: [
+          `KAA L3 (7–8): AD and multiplier chain plus LRAS/productivity chain, with diagrammatic or applied support.`,
+          `KAA L2 (4–6): one channel developed.`,
+          `KAA L1 (1–3): limited.`,
+          `Evaluation L2 (3–4): spare capacity, crowding out, leakages, time lags, project quality; judgement.`,
+          `Evaluation L1 (1–2): unsupported evaluation.`,
+        ],
+        examinerTip: `Capital spending is ideal for showing both AD and LRAS shifts on one diagram.`,
+      },
+      {
+        id: '2.2.4-q3',
+        question: `Discuss the factors that are likely to influence the level of government expenditure in the UK over the next decade. (15 marks)`,
+        marks: 15,
+        commandWord: 'Discuss',
+        modelAnswer: `Government expenditure includes current and capital spending on goods and services, plus transfer payments such as pensions and benefits. Several factors will influence its level.\n\n**The trade cycle.** Automatic stabilisers mean spending on benefits rises in downturns and falls in booms. If the UK experiences a recession, welfare spending will rise automatically and spending as a share of GDP will increase as GDP falls. In a period of strong growth, spending as a share of GDP would fall.\n\n**Fiscal policy choices.** Governments make discretionary decisions in Budgets and Spending Reviews, guided by fiscal rules, such as targets for debt to fall as a share of GDP. With public debt at a high level relative to recent history, there is pressure to restrain spending. But a government may choose to increase capital spending to boost productivity, or to use expansionary fiscal policy if a recession occurs.\n\n**Demographic change.** The UK's ageing population will increase spending on the state pension, health and social care. These pressures are long-term and largely independent of the cycle.\n\n**Debt interest.** Higher interest rates since 2022 have increased the cost of servicing national debt, raising government expenditure without improving public services.\n\n**Political priorities and external events.** Defence spending pressures due to geopolitical tensions, commitments to net zero investment and unexpected shocks such as pandemics all affect expenditure.\n\n**Evaluation.** The most important factor depends on the time horizon. In the short run, the trade cycle and discretionary responses to shocks dominate. Over a decade, structural pressures from demographics and debt interest are likely to push spending up as a share of GDP, while fiscal rules and political reluctance to raise taxes push it down. The outcome will depend on economic growth: strong growth eases all these pressures by raising tax revenue and reducing spending relative to GDP. Overall, demographic and debt interest pressures are likely to make it difficult to reduce spending significantly, even if the government's discretionary policy aims to do so.`,
+        markScheme: [
+          `KAA L3 (7–10): developed analysis of trade cycle (automatic stabilisers), fiscal policy and rules, demographics, debt interest, other pressures; UK application.`,
+          `KAA L2 (4–6): some factors explained with limited development.`,
+          `KAA L1 (1–3): list-like.`,
+          `Evaluation L2 (3–5): prioritisation by time horizon, role of growth, conflicting pressures; judgement.`,
+          `Evaluation L1 (1–2): limited.`,
+        ],
+        examinerTip: `Prioritise: decide which factor is most important and justify it, rather than listing factors equally.`,
+      },
+    ],
+    examinerAdvice: [
+      `Distinguish between G in AD (goods and services) and total public spending (including transfers).`,
+      `Use the terms "automatic stabilisers" and "discretionary fiscal policy" precisely.`,
+      `Link changes in G to the budget deficit and national debt.`,
+      `Evaluate using output gap, multiplier size and crowding out.`,
+    ],
+    commonMistakes: [
+      `Including benefits and pensions in G when calculating AD.`,
+      `Saying government spending always falls in a recession – automatic stabilisers make it rise.`,
+      `Confusing the budget deficit with the national debt.`,
+      `Ignoring time lags of discretionary fiscal policy.`,
+      `Confusing fiscal policy (government) with monetary policy (Bank of England).`,
+    ],
+  },
+  flashcards: [
+    { id: '2.2.4-f1', front: `What counts as G in AD?`, back: `Government current and capital spending on goods and services – not transfer payments.` },
+    { id: '2.2.4-f2', front: `Define automatic stabilisers.`, back: `Changes in spending and tax revenue that occur automatically over the cycle, dampening fluctuations.` },
+    { id: '2.2.4-f3', front: `Discretionary fiscal policy?`, back: `Deliberate changes in government spending or tax rates.` },
+    { id: '2.2.4-f4', front: `Current vs capital spending?`, back: `Current: day-to-day (wages, supplies). Capital: investment (roads, hospitals).` },
+    { id: '2.2.4-f5', front: `How does the trade cycle affect G?`, back: `Recession → welfare spending rises; boom → welfare spending falls.` },
+    { id: '2.2.4-f6', front: `What is crowding out?`, back: `Government borrowing/spending displaces private spending, e.g. via higher interest rates.` },
+    { id: '2.2.4-f7', front: `Role of the OBR?`, back: `Independent fiscal forecasts and assessment of whether the government is meeting its fiscal rules.` },
+    { id: '2.2.4-f8', front: `Evaluate: will more G raise real GDP?`, back: `Depends on spare capacity, multiplier, crowding out, time lags, composition (capital vs current).` },
+  ],
+};
+
+const t225: TopicContent = {
+  code: '2.2.5',
+  specOutcomes: [
+    { ref: 'a', text: `Explain what determines net trade (exports minus imports): real incomes at home and abroad, exchange rates, the state of the world economy, the level of protectionism and non-price factors such as quality and reputation.` },
+  ],
+  summary: `Net trade (X − M) depends on domestic and foreign real incomes, the exchange rate, global economic conditions, trade barriers and non-price competitiveness.`,
+  knowledge: {
+    notes: {
+      simple: `Net trade is the value of exports minus the value of imports. Exports add to UK aggregate demand because foreigners are buying UK-made goods; imports are taken away because UK spending goes to foreign producers. Several things affect net trade. When UK incomes rise, people buy more imports, so net trade falls. When the pound is weak, UK goods are cheaper abroad and imports are more expensive, so net trade usually improves. When the world economy is booming, other countries buy more UK exports. Tariffs and quotas make trade harder. Non-price factors – like quality, design, reliability and brand image – also matter.`,
+      standard: `**Net trade = X − M**, the value of exports minus imports of goods and services; it is a component of AD.\n\n- **Real income:** as UK real incomes rise, demand for imports rises (imports are normal goods, and the UK has a relatively high marginal propensity to import), so net trade worsens. Rising real incomes abroad increase demand for UK exports.\n- **Exchange rates:** a **depreciation** (fall in the value of the pound) makes UK exports cheaper in foreign currency and imports dearer in pounds; the volume of exports rises and imports falls, improving net trade if demand is sufficiently price elastic (the **Marshall-Lerner condition**: PEDx + PEDm > 1). Initially the trade balance may worsen before improving – the **J-curve** – because contracts are fixed and demand takes time to respond. An appreciation has the opposite effect ("SPICED": strong pound, imports cheap, exports dear).\n- **State of the world economy:** global recessions reduce demand for UK exports; strong growth in major trading partners (the EU and USA) boosts them.\n- **Degree of protectionism:** tariffs, quotas and non-tariff barriers imposed by other countries reduce UK exports; UK protection reduces imports. Trade agreements reduce barriers.\n- **Non-price factors:** quality, design, reliability, innovation, brand reputation, after-sales service, and delivery times affect competitiveness independently of price.\n\nAlso relevant: relative inflation rates and productivity (unit labour costs), which determine price competitiveness.`,
+      advanced: `Net trade responds to both income and price effects, and the relative strength of each matters for policy. For the UK, the income elasticity of demand for imports appears relatively high, so domestic booms widen the trade deficit. Price effects of exchange rates are weakened when exports have significant imported content (global value chains), when trade is invoiced in dollars, and when exporters "price to market" by raising profit margins rather than cutting foreign-currency prices. This helps explain why the large sterling depreciations of 2008 and 2016 produced smaller improvements in UK net trade than simple models predicted.\n\nThe UK's comparative advantage in services means that barriers to services trade (regulatory differences, recognition of qualifications, data rules) can matter more than tariffs. Leaving the EU single market and customs union introduced non-tariff barriers such as customs checks and rules of origin, raising trade costs with the UK's largest trading partner.\n\nNon-price competitiveness is often more important for advanced economies competing in high-value markets: German manufacturing exports remain strong despite high costs because of quality and reputation. Improving non-price competitiveness requires supply-side measures (R&D, skills, infrastructure) and works only in the long run.`,
+    },
+    definitions: [
+      { term: 'Net trade', definition: `The value of exports minus the value of imports of goods and services (X − M).` },
+      { term: 'Exports', definition: `Goods and services produced domestically and sold to non-residents; an injection into the circular flow.` },
+      { term: 'Imports', definition: `Goods and services produced abroad and bought by residents; a withdrawal from the circular flow.` },
+      { term: 'Depreciation', definition: `A fall in the value of a currency in a floating exchange rate system relative to other currencies.` },
+      { term: 'Protectionism', definition: `Policies that restrict imports to protect domestic producers, such as tariffs, quotas and non-tariff barriers.` },
+      { term: 'Non-price competitiveness', definition: `The ability to sell goods and services because of factors other than price, such as quality, design, reliability, brand and after-sales service.` },
+      { term: 'Marginal propensity to import (MPM)', definition: `The proportion of an increase in income spent on imports: ΔM ÷ ΔY.` },
+    ],
+    theories: [
+      { name: 'Marshall-Lerner condition', explanation: `A depreciation will improve the trade balance only if the sum of the price elasticities of demand for exports and imports is greater than one.` },
+      { name: 'J-curve effect', explanation: `After a depreciation, the trade balance first worsens because volumes take time to adjust while import prices rise immediately, then improves as volumes respond.` },
+      { name: 'Comparative advantage', explanation: `Countries benefit by specialising in goods and services in which they have the lowest opportunity cost; trade patterns reflect these advantages.` },
+    ],
+    equations: [
+      { name: 'Net trade', formula: `Net trade = X − M`, notes: `A component of AD.` },
+      { name: 'Marginal propensity to import', formula: `MPM = ΔM ÷ ΔY`, notes: `Higher MPM means more of any rise in income leaks abroad.` },
+      { name: 'Marshall-Lerner condition', formula: `|PEDx| + |PEDm| > 1`, notes: `Required for a depreciation to improve the trade balance.` },
+      { name: 'Foreign price of exports', formula: `Price in foreign currency = Price in £ × Exchange rate (foreign currency per £)`, notes: `A fall in the exchange rate lowers the foreign-currency price.` },
+    ],
+    assumptions: [
+      `Exporters pass exchange rate changes through to foreign-currency prices.`,
+      `Demand for exports and imports is responsive to prices (sufficiently elastic).`,
+      `Other factors, such as foreign incomes and protectionism, are held constant when considering one influence.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `If the pound falls from $1.40 to $1.20, a £10 UK-made product now costs Americans $12 instead of $14, so they buy more. Meanwhile a $12 American product costs UK buyers £10 instead of about £8.57, so they buy fewer imports. This improves net trade. But if the world is in recession, foreigners buy less, whatever the price. And if UK consumers get richer, they buy more imported cars and phones, so imports rise.`,
+      standard: `Changes in net trade shift AD. A rise in X or a fall in M shifts AD right; through the multiplier, national income rises.\n\n**Income effects:** strong UK growth raises imports through the marginal propensity to import, worsening net trade; strong growth in the eurozone or USA raises UK exports. **Price effects:** relative inflation and the exchange rate determine the relative price of UK goods. A depreciation makes exports cheaper abroad and imports dearer, but its effect on the trade balance depends on price elasticities (Marshall-Lerner) and time (J-curve). **Protectionism:** tariffs raise the price of goods crossing borders, while quotas limit volumes; non-tariff barriers such as regulations and customs checks raise trade costs. **Non-price factors:** a reputation for quality and innovation allows firms to sell even at higher prices (inelastic demand for exports), making them less vulnerable to appreciations.\n\nThese influences interact. A depreciation may coincide with a global recession, so exports may not rise despite becoming cheaper. Imported inputs used in exports become more expensive after a depreciation, eroding the price advantage.`,
+      advanced: `The response of net trade to the exchange rate depends heavily on the structure of trade. When exports are differentiated, high-quality products with inelastic demand, a depreciation raises export revenue in sterling but not volumes much; firms may choose to keep foreign prices unchanged and enjoy higher margins. When imports are necessities with few domestic substitutes (energy, food, components), demand is inelastic, so a depreciation increases the import bill. Under these conditions the Marshall-Lerner condition may fail in the short run.\n\nNet trade is also affected by global value chains: much trade is in intermediate goods, so exports and imports are complements – rising exports require rising imports of components. This reduces the net effect of any exchange rate change. Protectionism tends to provoke retaliation, and in a world of supply chains it raises costs for domestic exporters. The weight of evidence suggests long-run improvements in net trade come mainly from improved productivity and non-price competitiveness rather than currency movements.`,
+    },
+    steps: [
+      `Identify which determinant has changed: domestic income, foreign income, exchange rate, protectionism or non-price factors.`,
+      `Explain the effect on export and/or import demand (price or income effect).`,
+      `Consider elasticities (Marshall-Lerner) and timing (J-curve) for price changes.`,
+      `Determine the change in net trade and shift AD accordingly, with the multiplier.`,
+      `Evaluate: interactions between factors, imported inputs, retaliation and the time period.`,
+    ],
+    examples: [
+      { title: 'Sterling depreciation after 2016', body: `The pound fell sharply after the 2016 EU referendum. Despite this, the improvement in UK net trade was limited, which economists have attributed partly to imported inputs, uncertainty and relatively inelastic demand.`, kind: 'real-world' },
+      { title: 'Post-Brexit trade barriers', body: `Since the UK left the EU single market and customs union at the start of 2021, UK–EU trade has faced new non-tariff barriers such as customs declarations, rules of origin and sanitary checks.`, kind: 'real-world' },
+      { title: 'US tariffs', body: `The United States has imposed significant tariffs on imports at various points, including on Chinese goods from 2018, raising the cost of those goods for US buyers and prompting retaliatory tariffs.`, kind: 'real-world' },
+      { title: 'Exchange rate arithmetic (hypothetical)', body: `A UK machine costs £50,000. At £1 = €1.20 it costs €60,000 in the eurozone; if the pound depreciates to £1 = €1.10 it costs €55,000, making it more competitive.`, kind: 'illustrative' },
+    ],
+    diagrams: ['exchange-rate', 'ad-as', 'tariff'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Depreciation and net trade',
+        steps: [
+          `The pound depreciates against the euro and dollar.`,
+          `UK exports become cheaper in foreign currencies; imports become dearer in pounds.`,
+          `If demand is price elastic, export volumes rise and import volumes fall.`,
+          `Provided the Marshall-Lerner condition holds, net trade improves after a J-curve lag.`,
+          `AD shifts right, raising output and employment, but import prices raise inflation.`,
+        ],
+      },
+      {
+        title: 'Global recession',
+        steps: [
+          `Major trading partners enter recession.`,
+          `Their real incomes fall, so they buy fewer UK exports.`,
+          `UK X falls, reducing net trade.`,
+          `AD shifts left and, through the multiplier, UK output and employment fall.`,
+          `Some offset occurs as lower UK incomes reduce imports.`,
+        ],
+      },
+      {
+        title: 'Non-price competitiveness',
+        steps: [
+          `UK firms invest in R&D, design and skills.`,
+          `Product quality and brand reputation improve.`,
+          `Foreign demand for UK goods rises and becomes less price elastic.`,
+          `Exports grow even if the pound is strong.`,
+          `Net trade improves sustainably, raising AD and long-term growth.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, net trade is driven by cyclical changes in domestic and foreign incomes and by exchange rate movements, but the J-curve means a depreciation may initially worsen the trade balance. In the long run, volumes adjust to relative prices, but the competitive gains from depreciation tend to be eroded by higher import costs and inflation. Sustainable improvements in net trade therefore depend on long-run factors such as productivity, innovation, skills and non-price competitiveness, and on stable access to export markets.`,
+    microMacroLinks: [
+      `Links to 4.1.8 exchange rates: causes and effects of exchange rate changes, Marshall-Lerner and J-curve.`,
+      `Links to 4.1.6 restrictions on free trade: tariffs, quotas and non-tariff barriers.`,
+      `Links to 4.1.9 international competitiveness: unit labour costs and non-price factors.`,
+      `Links to 1.2.3 price elasticity of demand: elasticity determines the response of trade volumes to price changes.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Elasticities', body: `The effect of exchange rate changes depends on PED for exports and imports; inelastic demand weakens the effect.` },
+      { title: 'Time lags', body: `The J-curve means improvements in net trade take time; contracts and habits adjust slowly.` },
+      { title: 'Imported inputs', body: `Many UK exports contain imported components, so a depreciation raises costs and erodes competitiveness gains.` },
+      { title: 'Relative importance of income vs price', body: `Changes in world incomes may outweigh exchange rate effects, e.g. a depreciation during a global recession.` },
+      { title: 'Retaliation', body: `Protectionist measures may trigger retaliation, reducing exports and leaving net trade unchanged or worse.` },
+      { title: 'Non-price factors', body: `For high-quality products, price may matter less than reputation, so exchange rates have limited effect.` },
+    ],
+    stakeholders: [
+      { group: 'Exporters', impact: `Benefit from depreciation and global growth; hurt by protectionism abroad and a strong pound.` },
+      { group: 'Importers and consumers', impact: `Face higher prices after depreciation or tariffs; benefit from a strong pound.` },
+      { group: 'Workers in export industries', impact: `Job security depends on export demand.` },
+      { group: 'Government', impact: `Net trade affects growth, employment and the current account; trade policy choices affect relations with partners.` },
+    ],
+    limitations: [
+      `Models assume full pass-through of exchange rate changes into prices, which often does not occur.`,
+      `Non-price competitiveness is hard to measure.`,
+      `Separating effects of individual determinants is difficult as they change simultaneously.`,
+    ],
+    advanced: `A top-band answer weighs income and price effects, recognising that net trade responds to both and that their relative strength depends on context. It applies the Marshall-Lerner condition and the J-curve to evaluate whether a depreciation will improve net trade, considers imported inputs and pricing to market, and concludes that sustained improvements depend on supply-side competitiveness and market access rather than on currency movements or protectionism.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.2.5-q1',
+        question: `Explain how an increase in UK real incomes is likely to affect UK net trade. (4 marks)`,
+        marks: 4,
+        commandWord: 'Explain',
+        modelAnswer: `When UK real incomes rise, households can afford to buy more goods and services, including imports, since most imports are normal goods. The UK has a relatively high marginal propensity to import, so a significant share of extra spending goes on foreign goods such as cars, electronics and holidays. Exports depend on foreign incomes, so they are unaffected. Imports rise while exports do not, so net trade (X − M) worsens, reducing the contribution of net trade to AD.`,
+        markScheme: [
+          `1 mark: rising income increases demand for imports (normal goods).`,
+          `1 mark: reference to marginal propensity to import.`,
+          `1 mark: exports depend on foreign incomes, unaffected.`,
+          `1 mark: net trade falls/worsens.`,
+        ],
+        examinerTip: `Remember that exports depend on foreign incomes, not domestic incomes.`,
+      },
+      {
+        id: '2.2.5-q2',
+        question: `Examine the likely effects of a depreciation of sterling on UK net trade. (8 marks)`,
+        marks: 8,
+        commandWord: 'Examine',
+        modelAnswer: `A depreciation is a fall in the value of the pound against other currencies. It makes UK exports cheaper in foreign currency terms, so foreign buyers demand more, and makes imports more expensive in pounds, so UK buyers switch towards domestic goods. If demand is sufficiently price elastic, the volume of exports rises and the volume of imports falls, so net trade improves, shifting AD right.\n\nHowever, the effect depends on elasticities. The Marshall-Lerner condition states that the trade balance improves only if the sum of the price elasticities of demand for exports and imports exceeds one. In the short run, demand is inelastic because contracts are fixed and buyers take time to switch, so the trade balance may initially worsen – the J-curve. In addition, many UK exports use imported components, whose costs rise, reducing the price advantage. If the depreciation occurs during a global downturn, foreign demand may not rise. Therefore, a depreciation is likely to improve net trade only gradually, and by less than simple theory predicts.`,
+        markScheme: [
+          `KAA (up to 6): price effects on X and M; volume responses; effect on net trade and AD.`,
+          `Evaluation (2): Marshall-Lerner, J-curve, imported inputs, global conditions, non-price factors.`,
+        ],
+        examinerTip: `Explicitly name the Marshall-Lerner condition and J-curve – they are the standard evaluation tools.`,
+      },
+      {
+        id: '2.2.5-q3',
+        question: `Evaluate the extent to which non-price factors are more important than the exchange rate in determining UK net trade. (25 marks)`,
+        marks: 25,
+        commandWord: 'Evaluate',
+        modelAnswer: `Net trade is the value of exports minus imports. Its determinants include price factors – mainly the exchange rate and relative inflation – and non-price factors such as quality, design, reliability, innovation, brand reputation and after-sales service.\n\n**The importance of the exchange rate.** The exchange rate directly determines the relative price of UK goods. A depreciation makes UK exports cheaper abroad and imports dearer at home. If demand is price elastic, export volumes rise and import volumes fall, improving net trade. For price-sensitive goods, such as standardised manufactured goods or tourism, the exchange rate can have a significant impact: a weaker pound attracts overseas tourists and makes UK holidays relatively cheaper for residents. Exchange rates can change rapidly and by large amounts, so in the short run they can have significant effects on trade flows and firms' profitability.\n\n**The importance of non-price factors.** Many UK exports are high-value, differentiated goods and services – financial and professional services, pharmaceuticals, aerospace, premium cars, creative industries. Demand for these depends more on quality, expertise, reputation and innovation than on price, so demand is relatively price inelastic. For these sectors, a depreciation has little effect on volumes; conversely, an appreciation does not destroy competitiveness. Evidence suggests that the large sterling depreciations of 2008 and 2016 produced only modest improvements in net trade volumes, supporting the view that price is not the main driver. Germany's experience of sustained export strength despite a strong currency and high labour costs also suggests non-price factors are critical for advanced economies.\n\nNon-price factors also include market access and trade barriers: post-2021 non-tariff barriers with the EU have arguably affected UK trade more than exchange rate movements.\n\n**Evaluation.** The relative importance depends on: (1) the type of product – price matters more for commodities and standardised goods, non-price factors for differentiated goods and services; (2) the time period – exchange rates have significant short-run effects, but long-run competitiveness depends on quality and productivity; (3) the size of the exchange rate change – very large changes can dominate; (4) imported inputs – these reduce the effect of exchange rate changes. Moreover, other determinants – foreign and domestic incomes – may outweigh both: a global recession reduces UK exports regardless of quality or price.\n\nThe two factors also interact: non-price competitiveness reduces price elasticity of demand for exports, which is precisely why depreciations have weak effects. Supply-side improvements (R&D, skills) improve both price competitiveness (via productivity and lower unit labour costs) and non-price competitiveness.\n\n**Conclusion.** For the UK, with its comparative advantage in high-value services and differentiated manufactures, non-price factors are likely to be more important than the exchange rate in determining net trade in the long run. The exchange rate matters for short-run fluctuations and for price-sensitive sectors, but it cannot substitute for quality, innovation and market access. Policy aimed at sustainably improving net trade should therefore focus on supply-side competitiveness rather than relying on a weaker pound.`,
+        markScheme: [
+          `KAA L4 (13–16): clear analysis of exchange rate effects (price elasticity, Marshall-Lerner, J-curve) and of non-price factors; application to UK sectors.`,
+          `KAA L3 (9–12): good analysis with less application.`,
+          `KAA L2 (5–8): limited chains.`,
+          `KAA L1 (1–4): descriptive.`,
+          `Evaluation L3 (7–9): depends on product type, time period, size of change, imported inputs, other determinants; interaction; justified conclusion.`,
+          `Evaluation L2 (4–6): some evaluation.`,
+          `Evaluation L1 (1–3): asserted.`,
+        ],
+        examinerTip: `Show how non-price factors affect the price elasticity of demand for exports – this links the two sides analytically.`,
+      },
+    ],
+    examinerAdvice: [
+      `Remember: exports depend on foreign incomes; imports depend on domestic incomes.`,
+      `Use the Marshall-Lerner condition and J-curve when evaluating exchange rate effects.`,
+      `Give specific examples of non-price factors rather than just "quality".`,
+      `Link changes in net trade to AD and the current account.`,
+    ],
+    commonMistakes: [
+      `Stating that a depreciation always improves the trade balance.`,
+      `Confusing depreciation (floating rate) with devaluation (fixed rate).`,
+      `Getting the direction of exchange rate effects wrong – remember SPICED (Strong Pound, Imports Cheap, Exports Dear).`,
+      `Saying that higher domestic income increases exports.`,
+      `Ignoring imported inputs when analysing the effect of depreciation.`,
+    ],
+  },
+  flashcards: [
+    { id: '2.2.5-f1', front: `Five influences on net trade (spec)?`, back: `Real income, exchange rates, state of the world economy, protectionism, non-price factors.` },
+    { id: '2.2.5-f2', front: `SPICED?`, back: `Strong Pound: Imports Cheap, Exports Dear.` },
+    { id: '2.2.5-f3', front: `Marshall-Lerner condition?`, back: `Depreciation improves the trade balance only if |PEDx| + |PEDm| > 1.` },
+    { id: '2.2.5-f4', front: `J-curve?`, back: `After depreciation, trade balance worsens first (inelastic short-run demand), then improves.` },
+    { id: '2.2.5-f5', front: `Effect of rising UK incomes on net trade?`, back: `Imports rise (MPM), so net trade worsens.` },
+    { id: '2.2.5-f6', front: `Give four non-price factors.`, back: `Quality, design, reliability, brand reputation, after-sales service, delivery times, innovation.` },
+    { id: '2.2.5-f7', front: `How does a global recession affect UK net trade?`, back: `Foreign incomes fall → UK exports fall → net trade worsens → AD falls.` },
+    { id: '2.2.5-f8', front: `Evaluate: does depreciation help UK net trade?`, back: `Depends on elasticities, time (J-curve), imported inputs, world demand, non-price factors.` },
+  ],
+};
+
+const t231: TopicContent = {
+  code: '2.3.1',
+  specOutcomes: [
+    { ref: 'a', text: `Understand the aggregate supply (AS) curve: the total output firms are willing and able to produce at each price level.` },
+    { ref: 'b', text: `Distinguish a movement along the AS curve (caused by a change in the price level) from a shift of the curve (caused by changes in costs or productive capacity).` },
+    { ref: 'c', text: `Understand how short-run AS (with some costs fixed) relates to long-run AS (the economy's productive potential).` },
+  ],
+  summary: `Aggregate supply is the total output firms plan to produce at each price level. Short-run AS slopes upward because some costs are fixed; long-run AS reflects productive capacity. Price level changes move along SRAS, while cost and capacity changes shift the curves.`,
+  knowledge: {
+    notes: {
+      simple: `Aggregate supply (AS) is the total amount of goods and services that all firms in an economy are willing and able to produce at each price level. In the short run, the AS curve slopes upwards: if prices in general rise while wages and other costs stay the same for a while, producing more becomes more profitable, so firms produce more. If the price level changes, we move along the SRAS curve. If firms' costs change – like wages, energy or taxes – the whole SRAS curve shifts. In the long run, aggregate supply depends on how much the economy can produce with its resources and technology – its productive capacity, shown by the long-run aggregate supply (LRAS) curve.`,
+      standard: `**Aggregate supply** is the total planned output of goods and services that firms are willing and able to supply at each general price level over a period.\n\n**Short-run aggregate supply (SRAS)** assumes that the prices of factors of production, especially money wages, are fixed. It slopes upward because: (1) when the price level rises while costs are fixed, profit margins increase, giving firms an incentive to raise output; (2) as output rises, firms face rising marginal costs (overtime, less efficient resources), so they need higher prices to justify extra output.\n\n- A **movement along** SRAS is caused by a change in the price level (usually due to a shift in AD).\n- A **shift** of SRAS is caused by a change in costs of production: raw material and energy prices, wages, exchange rates (affecting import costs), indirect taxes and subsidies, or short-run productivity changes. Higher costs shift SRAS left (upwards).\n\n**Long-run aggregate supply (LRAS)** represents the economy's productive potential when all factor prices have fully adjusted and resources are fully employed. It depends on the quantity and quality of factors of production and technology. Shifts in LRAS correspond to outward/inward shifts of the PPF.\n\n**Relationship:** SRAS shows how output responds to price changes given current costs; LRAS shows the maximum sustainable output. In the classical view, SRAS shifts until output returns to LRAS; anything that increases LRAS (e.g. productivity) typically shifts SRAS right too, but a one-off cost change shifts SRAS only.`,
+      advanced: `The upward slope of SRAS reflects sticky input prices: wages are set in contracts and adjust with a lag, so a rise in the price level temporarily reduces real wages and increases profitability. The slope varies with spare capacity – flat when there are many idle resources, steep near full capacity – which is why the Keynesian AS curve has a horizontal, intermediate and vertical section.\n\nThe relationship between SRAS and LRAS differs between schools. In the classical/new classical model, wages are flexible in the long run; if output exceeds potential, rising wages shift SRAS left until output returns to the vertical LRAS – demand affects only prices in the long run. Keynesians argue wages are sticky downward, so an economy can remain below full employment for long periods; the LRAS curve is horizontal at low output, meaning AD influences long-run output.\n\nDistinguishing SRAS from LRAS shifts is a frequent analytical challenge. A rise in oil prices is a cost shock that shifts SRAS but, if temporary, does not change potential output. However, persistent changes (e.g. permanently higher energy costs making some capital obsolete) may reduce potential output. Improvements in productivity shift both SRAS and LRAS. Hysteresis further blurs the line, as prolonged demand shortfalls can reduce potential output.`,
+    },
+    definitions: [
+      { term: 'Aggregate supply (AS)', definition: `The total planned output of goods and services that firms in an economy are willing and able to supply at each price level over a period.` },
+      { term: 'Short-run aggregate supply (SRAS)', definition: `Aggregate supply when the prices of factors of production (especially money wages) are assumed constant.` },
+      { term: 'Long-run aggregate supply (LRAS)', definition: `The productive potential of the economy when all factor prices have adjusted and resources are fully employed.` },
+      { term: 'Movement along SRAS', definition: `A change in real output supplied caused only by a change in the general price level.` },
+      { term: 'Shift in SRAS', definition: `A change in output supplied at every price level caused by changes in costs of production, e.g. wages, raw materials, taxes or exchange rates.` },
+      { term: 'Productive capacity', definition: `The maximum output an economy can produce when all its resources are fully and efficiently employed.` },
+    ],
+    theories: [
+      { name: 'Sticky wages', explanation: `Money wages adjust slowly because of contracts and bargaining, so in the short run a higher price level increases profitability and output, giving an upward-sloping SRAS.` },
+      { name: 'Classical self-correction', explanation: `In the long run, wages and prices adjust so that SRAS shifts until output returns to the level determined by the vertical LRAS.` },
+      { name: 'Keynesian AS', explanation: `AS is perfectly elastic at low output when there is spare capacity, becomes upward-sloping as bottlenecks appear and vertical at full capacity.` },
+    ],
+    equations: [],
+    assumptions: [
+      `In the short run, money wages and other factor prices are fixed.`,
+      `Firms aim to maximise profit and respond to changes in profitability.`,
+      `In the classical long run, wages and prices are fully flexible.`,
+      `LRAS depends on quantity and quality of factors of production and technology, not on the price level.`,
+    ],
+  },
+  understanding: {
+    explanation: {
+      simple: `Imagine a firm whose wages and rents are fixed for the next year. If prices for its products rise, it makes more profit on each item, so it produces more – that is a movement up the SRAS curve. If wages or energy prices rise, it costs more to produce every unit, so the firm produces less at every price level – SRAS shifts left. In the long run, how much the whole economy can produce depends on how many workers there are, their skills, the amount of capital and technology – this is LRAS.`,
+      standard: `To decide whether there is a movement or a shift, ask what has changed. If AD shifts and the price level changes, output adjusts along the existing SRAS – a movement. If a cost of production changes, SRAS shifts.\n\nSRAS and LRAS relate through time and factor-price adjustment. Starting at long-run equilibrium, if AD rises, output rises above potential along SRAS. In the classical view, workers then demand higher wages to restore real wages, shifting SRAS left until output returns to LRAS at a higher price level. If AD falls, unemployment eventually pushes wages down, shifting SRAS right back to LRAS.\n\nFactors that increase productive capacity – more or better labour and capital, technology, institutional improvements – shift LRAS right, and usually SRAS too, because higher productivity lowers unit costs. Factors that only change costs temporarily shift SRAS alone.`,
+      advanced: `The SRAS–LRAS relationship is central to debates about the effectiveness of demand-side policy. If self-correction is fast (classical), demand-side policies have only temporary effects on output and permanent effects on prices, so policy should focus on supply. If adjustment is slow or absent (Keynesian), demand management can raise output for long periods. Empirically, wage rigidity is asymmetric – nominal wages rarely fall – supporting a slow adjustment from below potential, while upward adjustment can be quicker.\n\nModern analysis also treats SRAS as influenced by inflation expectations: if firms and workers expect higher inflation, they build it into wages and prices, shifting SRAS left. Anchored expectations make SRAS more stable and allow central banks to "look through" temporary cost shocks. Finally, the line between short-run and long-run supply is fuzzy: supply shocks that destroy capital, or prolonged recessions causing hysteresis, can permanently reduce LRAS.`,
+    },
+    steps: [
+      `Draw axes: price level (vertical) and real national output (horizontal).`,
+      `Draw SRAS sloping upward and LRAS vertical (classical) or Keynesian-shaped.`,
+      `For a change in the price level, show a movement along SRAS.`,
+      `For a change in costs (wages, raw materials, taxes, exchange rate), shift SRAS.`,
+      `For a change in productive capacity (factor quantity/quality, technology), shift LRAS (and usually SRAS).`,
+      `Analyse how SRAS adjusts over time back towards LRAS in the classical model.`,
+    ],
+    examples: [
+      { title: 'Energy price shock', body: `The sharp rise in wholesale gas prices in 2021–22 raised costs for UK firms across many sectors, an example of a leftward shift in SRAS that contributed to higher inflation and weak growth.`, kind: 'real-world' },
+      { title: 'Movement vs shift (hypothetical)', body: `If a tax cut raises AD and the price level rises 2%, firms with fixed wage contracts expand output along SRAS. If, separately, a new 10% rise in the minimum wage increases labour costs, SRAS shifts left.`, kind: 'illustrative' },
+    ],
+    diagrams: ['ad-as', 'lras-keynesian'],
+  },
+  analysis: {
+    chains: [
+      {
+        title: 'Why SRAS slopes upward',
+        steps: [
+          `AD rises, pushing up the general price level.`,
+          `Money wages are fixed in contracts, so real wages fall and profit margins rise.`,
+          `Firms have an incentive to increase output.`,
+          `They hire more workers or use overtime, though marginal costs rise.`,
+          `Real output supplied increases – a movement up SRAS.`,
+        ],
+      },
+      {
+        title: 'Classical adjustment from SRAS to LRAS',
+        steps: [
+          `AD increase moves the economy beyond potential output along SRAS.`,
+          `Labour shortages and higher prices lead workers to demand higher wages.`,
+          `Rising wages increase firms' costs, shifting SRAS left.`,
+          `Output falls back towards potential while the price level rises further.`,
+          `Long-run equilibrium is restored at LRAS with a higher price level.`,
+        ],
+      },
+    ],
+    shortVsLongRun: `In the short run, factor prices are fixed, so SRAS slopes upward and changes in AD affect real output. In the long run, factor prices adjust: in the classical model output returns to the vertical LRAS, so AD affects only the price level and growth depends on supply-side factors. In the Keynesian model, adjustment may be slow, and at low output levels the economy can remain below full employment, giving demand a role in the long run too.`,
+    microMacroLinks: [
+      `Links to 2.4.3 equilibrium levels of real national output: AD and AS determine output and the price level.`,
+      `Links to 1.1.4 production possibility frontiers: LRAS shifts correspond to PPF shifts.`,
+      `Links to 2.5.2 output gaps: the gap between actual output and LRAS.`,
+      `Links to 3.3.2 costs: marginal costs rise with output, underpinning the SRAS slope.`,
+    ],
+  },
+  evaluation: {
+    points: [
+      { title: 'Speed of adjustment', body: `How quickly SRAS returns to LRAS is contested; slow adjustment justifies demand management.` },
+      { title: 'Shape depends on spare capacity', body: `SRAS is flatter with spare capacity and steeper near full employment, so AD changes have different effects.` },
+      { title: 'Distinguishing shifts', body: `It is often unclear whether a shock affects only SRAS (temporary) or LRAS (permanent).` },
+      { title: 'Expectations', body: `Inflation expectations can shift SRAS independently of actual costs.` },
+      { title: 'Aggregation', body: `AS aggregates diverse industries with different cost structures, so the model is a simplification.` },
+    ],
+    stakeholders: [
+      { group: 'Firms', impact: `Their output decisions determine AS; cost shocks squeeze profits.` },
+      { group: 'Workers', impact: `Wage bargaining affects SRAS and the speed of adjustment.` },
+      { group: 'Government', impact: `Supply-side policies can shift LRAS; taxes affect SRAS.` },
+      { group: 'Bank of England', impact: `Must judge whether inflation reflects SRAS shocks or excess AD.` },
+    ],
+    limitations: [
+      `The neat distinction between short run and long run does not have a fixed time period.`,
+      `The model assumes a single price level and homogeneous output.`,
+      `Real-world wage and price behaviour is more complex than the sticky-wage assumption.`,
+    ],
+    advanced: `A top-band answer correctly identifies whether a change causes a movement along or a shift of SRAS and/or LRAS, and recognises that the classical and Keynesian views differ on how SRAS relates to LRAS and how quickly adjustment occurs. It considers the possibility that short-run shocks have long-run effects (hysteresis, capital scrapping) and uses the shape of AS to judge the impact of AD changes on output versus prices.`,
+  },
+  exam: {
+    questions: [
+      {
+        id: '2.3.1-q1',
+        question: `Explain why the short-run aggregate supply curve slopes upward. (4 marks)`,
+        marks: 4,
+        commandWord: 'Explain',
+        modelAnswer: `In the short run, the prices of factors of production, especially money wages, are fixed by contracts. If the general price level rises, firms receive higher prices for their output while their costs stay the same, so profit margins increase and firms have an incentive to produce more. In addition, as firms increase output, they face rising marginal costs – for example paying overtime or using less efficient machinery – so they require higher prices to supply more. Hence real output supplied rises with the price level.`,
+        markScheme: [
+          `1 mark: factor prices/wages fixed in short run.`,
+          `1 mark: higher price level raises profitability.`,
+          `1 mark: incentive to increase output.`,
+          `1 mark: rising marginal costs as output expands.`,
+        ],
+        examinerTip: `Avoid microeconomic explanations about individual markets; refer to the general price level and costs.`,
+      },
+      {
+        id: '2.3.1-q2',
+        question: `With the help of an AD/AS diagram, examine the distinction between a movement along and a shift of the short-run aggregate supply curve. (8 marks)`,
+        marks: 8,
+        commandWord: 'Examine',
+        modelAnswer: `Diagram: price level on the vertical axis, real output on the horizontal; AD1 shifting to AD2 along SRAS1 (movement), and SRAS1 shifting to SRAS2 (shift).\n\nA movement along SRAS occurs when the price level changes while costs of production are unchanged. For example, if a rise in consumer confidence shifts AD from AD1 to AD2, the price level rises from P1 to P2 and real output rises from Y1 to Y2 as firms expand production along SRAS1.\n\nA shift of SRAS occurs when costs of production change at every level of output. For example, a sharp rise in energy prices increases unit costs, so firms supply less at every price level: SRAS shifts left from SRAS1 to SRAS2. With unchanged AD, the price level rises and real output falls – cost-push inflation.\n\nThe distinction matters for policy. Inflation caused by a movement along SRAS (higher AD) can be reduced by tightening demand with little long-term cost, whereas inflation caused by a leftward SRAS shift creates a trade-off, since reducing AD would worsen the fall in output. However, in practice it can be difficult to distinguish because AD and SRAS often shift simultaneously, and a rise in AD may lead to higher wage demands that later shift SRAS.`,
+        markScheme: [
+          `Diagram (2): correctly labelled axes, curves and equilibrium changes.`,
+          `KAA (up to 4): explanation of movement (price level via AD) and shift (cost changes), with examples.`,
+          `Evaluation (2): significance for policy; difficulty distinguishing; interaction over time.`,
+        ],
+        examinerTip: `Label axes "price level" and "real output"; label original and new equilibria clearly.`,
+      },
+      {
+        id: '2.3.1-q3',
+        question: `Discuss whether an economy will automatically return to its long-run level of output following a fall in aggregate demand. (15 marks)`,
+        marks: 15,
+        commandWord: 'Discuss',
+        modelAnswer: `Long-run output is the productive potential of the economy, shown by the LRAS curve. A fall in AD – e.g. due to a collapse in confidence – shifts AD left, reducing the price level and real output along SRAS, creating a negative output gap and demand-deficient unemployment.\n\n**The classical view: automatic return.** In the classical model, markets are flexible. With unemployment above its natural rate, workers compete for jobs and money wages fall. Lower wages reduce firms' costs, shifting SRAS to the right. The price level falls further and real output rises until the economy returns to LRAS at full employment. Lower prices also increase real wealth and lower interest rates, encouraging spending (movement along AD). So the economy self-corrects without government intervention, and demand-side policy is unnecessary or even harmful.\n\n**The Keynesian view: no automatic return.** Keynes argued that money wages are sticky downward due to contracts, minimum wages, union resistance and workers' concern about relative pay. Even if wages fall, this reduces incomes and consumption, causing AD to fall further – the paradox of wage cuts. Falling prices can increase real debt burdens and encourage households to postpone purchases, deepening the downturn. The economy may get stuck at an equilibrium below full employment for a long time. On the Keynesian AS curve, at low output AS is horizontal, so the economy can remain on that section. Keynes famously noted that "in the long run we are all dead", arguing that government should boost AD.\n\n**Hysteresis.** Even if adjustment eventually occurs, a long period below potential may reduce LRAS itself: unemployed workers lose skills, firms cancel investment, and capital is scrapped. Then the economy returns to a lower potential output, not the original one.\n\n**Evaluation.** Whether the economy returns automatically depends on the flexibility of wages and prices, which differs between countries and over time; the depth of the shock (small shocks may be absorbed quickly); expectations and confidence; and the presence of automatic stabilisers and monetary policy, which in practice support the recovery. The UK's slow recovery after the 2008 crisis, despite policy support, suggests adjustment can be very slow.\n\n**Conclusion.** An economy may eventually return to long-run output, but the process is likely to be slow and painful because wages are sticky downward and falling prices can depress demand. Hysteresis may also mean it returns to a lower level of potential. This supports a role for demand-side policy to speed recovery.`,
+        markScheme: [
+          `KAA L3 (7–10): accurate AD/AS analysis of classical self-correction (wage falls, SRAS shift) and Keynesian sticky wages/underemployment equilibrium; diagrams used.`,
+          `KAA L2 (4–6): one view developed.`,
+          `KAA L1 (1–3): limited.`,
+          `Evaluation L2 (3–5): wage flexibility, size of shock, expectations, hysteresis, real-world evidence; judgement.`,
+          `Evaluation L1 (1–2): limited.`,
+        ],
+        examinerTip: `This question is a classic Keynesian vs classical debate – show both mechanisms on diagrams.`,
+      },
+    ],
+    examinerAdvice: [
+      `Label AS diagrams with "price level" and "real national output" and distinguish SRAS from LRAS clearly.`,
+      `State whether a factor shifts SRAS only, or LRAS too.`,
+      `Explain the upward slope of SRAS in terms of fixed factor prices and rising costs.`,
+      `Use classical and Keynesian perspectives in evaluation.`,
+    ],
+    commonMistakes: [
+      `Shifting SRAS when the price level changes – this is a movement along.`,
+      `Treating a temporary cost shock as a shift in LRAS.`,
+      `Drawing LRAS as upward-sloping in the classical model.`,
+      `Forgetting that productivity improvements shift both SRAS and LRAS.`,
+      `Confusing AS with the supply curve of an individual market.`,
+    ],
+  },
+  flashcards: [
+    { id: '2.3.1-f1', front: `Define aggregate supply.`, back: `Total planned output firms are willing and able to supply at each price level.` },
+    { id: '2.3.1-f2', front: `Key assumption of SRAS?`, back: `Factor prices (especially money wages) are fixed.` },
+    { id: '2.3.1-f3', front: `What causes a movement along SRAS?`, back: `A change in the general price level (usually from a shift in AD).` },
+    { id: '2.3.1-f4', front: `What shifts SRAS?`, back: `Changes in costs: wages, raw materials, energy, exchange rate, indirect taxes, subsidies.` },
+    { id: '2.3.1-f5', front: `What does LRAS represent?`, back: `The productive potential of the economy when all resources are fully employed.` },
+    { id: '2.3.1-f6', front: `Classical adjustment after AD fall?`, back: `Wages fall → SRAS shifts right → output returns to LRAS at a lower price level.` },
+    { id: '2.3.1-f7', front: `Which shifts both SRAS and LRAS?`, back: `Productivity improvements, e.g. technology, better skills.` },
+    { id: '2.3.1-f8', front: `Evaluate: does the economy self-correct?`, back: `Classical: yes via flexible wages; Keynesian: sticky wages, slow/no return; hysteresis may reduce LRAS.` },
   ],
 };
