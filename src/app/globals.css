@@ -9,14 +9,14 @@
   --color-ink-800: #131722;
   --color-ink-700: #1c2130;
   --color-ink-600: #2a3144;
-  --color-ink-400: #6b7591;
+  --color-ink-400: #7e88a4; /* lightened from #6b7591 so small grey text meets WCAG AA (4.5:1) on cards */
   --color-ink-300: #98a1ba;
   --color-ink-200: #c4cadb;
   --color-ink-100: #e7eaf3;
 
   --color-brand-300: #b9a8ff;
   --color-brand-400: #9a85ff;
-  --color-brand-500: #7c5cff;
+  --color-brand-500: #7552fb; /* white text on it meets 4.5:1 */
   --color-brand-600: #6440f5;
   --color-cyan-300: #7ee6f7;
   --color-cyan-400: #22d3ee;

@@ -57,7 +57,7 @@ export default function HomePage() {
                           <span className="block text-sm font-medium text-white">{r.title}</span>
                           <span className="mt-0.5 block text-xs leading-relaxed text-ink-400">{r.reason}</span>
                         </span>
-                        <ArrowRight className="mt-2 size-4 shrink-0 text-ink-500 transition group-hover:translate-x-0.5 group-hover:text-brand-300" aria-hidden />
+                        <ArrowRight className="mt-2 size-4 shrink-0 text-ink-400 transition group-hover:translate-x-0.5 group-hover:text-brand-300" aria-hidden />
                       </Link>
                     </li>
                   );

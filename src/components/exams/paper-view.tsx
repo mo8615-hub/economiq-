@@ -60,7 +60,7 @@ export function PaperView({ id }: { id: string }) {
           </motion.div>
           <h1 className="text-center text-xl font-semibold text-white">Writing your paper</h1>
           <p className="mt-1 text-center text-sm text-ink-300">{paper.title}</p>
-          <Progress value={paper.progress.pct} className="mt-6" />
+          <Progress label="Generation progress" value={paper.progress.pct} className="mt-6" />
           <p className="mt-2 text-center text-sm text-ink-200" aria-live="polite">{paper.progress.stage}…</p>
           <ol className="mt-6 space-y-2">
             {PIPELINE.map((s, i) => (

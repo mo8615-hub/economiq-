@@ -62,10 +62,10 @@ export function Field({ label, hint, error, children, id }: { label: string; hin
 export const inputCls =
   'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white placeholder:text-ink-400 outline-none transition focus:border-brand-400/70 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/15';
 
-export function Progress({ value, className, tone = 'brand' }: { value: number; className?: string; tone?: 'brand' | 'mint' | 'amber' | 'rose' }) {
+export function Progress({ value, label, className, tone = 'brand' }: { value: number; label: string; className?: string; tone?: 'brand' | 'mint' | 'amber' | 'rose' }) {
   const color = { brand: 'from-brand-500 to-cyan-400', mint: 'from-mint-400 to-cyan-400', amber: 'from-amber-400 to-rose-400', rose: 'from-rose-400 to-amber-400' }[tone];
   return (
-    <div className={cn('h-2 overflow-hidden rounded-full bg-white/[0.06]', className)} role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={cn('h-2 overflow-hidden rounded-full bg-white/[0.06]', className)} role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
       <div className={cn('h-full rounded-full bg-gradient-to-r transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]', color)} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );

@@ -5,6 +5,7 @@ import { Camera, X, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge, Notice } from '@/components/ui/primitives';
 import type { Question } from './types';
+import { useModal } from '@/lib/a11y';
 
 type OcrResponse = {
   result: { answers: { number: string; text: string; confidence: 'high' | 'medium' | 'low' }[]; unassigned: string; notes: string };
@@ -18,6 +19,7 @@ export function HandwritingUpload({ attemptId, questions, onText }: { attemptId:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [review, setReview] = useState<{ items: { qid: string; number: string; text: string; confidence: string }[]; notes: string; unassigned: string; source: 'handwriting' | 'pdf'; testMode: boolean } | null>(null);
+  const dialog = useModal(!!review, () => setReview(null));
 
   async function upload(files: FileList | null) {
     if (!files?.length) return;
@@ -48,7 +50,7 @@ export function HandwritingUpload({ attemptId, questions, onText }: { attemptId:
 
   return (
     <>
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple className="sr-only" id={`hw-${questions[0]?.id}`} onChange={(e) => upload(e.target.files)} />
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple className="sr-only" tabIndex={-1} aria-label="Handwriting photos or PDF" id={`hw-${questions[0]?.id}`} onChange={(e) => upload(e.target.files)} />
       <span className="flex items-center gap-2">
         {error && <span className="text-rose-400" role="alert">{error}</span>}
         <Button type="button" variant="ghost" size="sm" loading={busy} onClick={() => input.current?.click()}>
@@ -58,8 +60,8 @@ export function HandwritingUpload({ attemptId, questions, onText }: { attemptId:
       <AnimatePresence>
         {review && (
           <motion.div className="fixed inset-0 z-[60] grid place-items-end sm:place-items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button className="absolute inset-0 bg-black/70" aria-label="Cancel" onClick={() => setReview(null)} />
-            <motion.div role="dialog" aria-modal="true" aria-labelledby="ocr-title" initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
+            <button className="absolute inset-0 bg-black/70" aria-label="Cancel" tabIndex={-1} onClick={() => setReview(null)} />
+            <motion.div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="ocr-title" initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
               className="pb-safe relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-ink-900 p-5 sm:rounded-3xl sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>

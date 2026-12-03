@@ -36,7 +36,7 @@ export function UsageCard({ usage, plan }: { usage: AccountData['usage']; plan: 
                 <span className="min-w-0 flex-1 truncate text-sm text-ink-200">{label}</span>
                 <span className="text-sm tabular-nums text-white">{used}<span className="text-ink-400"> / {limit}</span></span>
               </div>
-              <Progress value={value} tone={full ? 'rose' : value >= 75 ? 'amber' : 'brand'} />
+              <Progress label={`${label} used`} value={value} tone={full ? 'rose' : value >= 75 ? 'amber' : 'brand'} />
               {full && <p className="mt-2 text-xs text-rose-400">Limit reached – frees up as older uses pass 24 hours.</p>}
             </li>
           );

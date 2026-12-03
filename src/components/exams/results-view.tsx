@@ -96,7 +96,7 @@ export function ResultsView({ id }: { id: string }) {
           <motion.div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-400" animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 1.6, repeat: Infinity }}><Sparkles className="size-6 text-white" /></motion.div>
           <h1 className="text-xl font-semibold text-white">Marking your paper</h1>
           <p className="mt-1 text-sm text-ink-300" aria-live="polite">{p ? `${p.done} of ${p.total} questions marked` : 'Starting…'}</p>
-          <Progress value={p ? pct(p.done, p.total) : 3} className="mt-5" />
+          <Progress label="Marking progress" value={p ? pct(p.done, p.total) : 3} className="mt-5" />
           <p className="mt-4 text-xs text-ink-400">Each answer is checked against the mark scheme and level descriptors. This usually takes a minute or two.</p>
         </Card>
       </div>
@@ -147,7 +147,7 @@ function Report({ data, back }: { data: Data; back: React.ReactNode }) {
               return m ? (
                 <div key={k}>
                   <div className="mb-1 flex justify-between text-xs"><span className="text-ink-200">{AO_LABEL[k]}</span><span className="font-mono text-ink-300">{a}/{m}</span></div>
-                  <Progress value={pct(a, m)} tone={pct(a, m) >= 60 ? 'mint' : pct(a, m) >= 40 ? 'brand' : 'amber'} />
+                  <Progress label={AO_LABEL[k]} value={pct(a, m)} tone={pct(a, m) >= 60 ? 'mint' : pct(a, m) >= 40 ? 'brand' : 'amber'} />
                 </div>
               ) : null;
             })}

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { RotateCcw, Sparkles, Layers } from 'lucide-react';
 import { api } from '@/lib/fetcher';
@@ -28,6 +28,7 @@ export function FlashcardTrainer() {
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const refocus = useRef(false);
 
   const load = useCallback(async () => {
     setQueue(null);
@@ -50,6 +51,8 @@ export function FlashcardTrainer() {
     if (!card) return;
     setFlipped(false);
     setReviewed((r) => r + 1);
+    // The rating buttons disable themselves once the next card shows, so move keyboard focus onto that card.
+    refocus.current = document.activeElement?.closest('[data-grade]') != null;
     // "Again" cards return to the end of this session's queue.
     if (g === 0) setQueue((q) => (q ? [...q, card] : q));
     setI((v) => v + 1);
@@ -58,7 +61,11 @@ export function FlashcardTrainer() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!card) return;
+      if (!card || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Leave Space/digits alone when a control has focus: its own activation would otherwise double-fire
+      // (e.g. Space on the card button flipped it twice) or hijack typing.
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
       if (e.key === ' ') { e.preventDefault(); setFlipped((f) => !f); }
       if (flipped && ['1', '2', '3', '4'].includes(e.key)) grade((Number(e.key) - 1) as 0 | 1 | 2 | 3);
     };
@@ -93,26 +100,27 @@ export function FlashcardTrainer() {
         )
       ) : (
         <>
-          <Progress value={(i / queue.length) * 100} className="mb-4" />
+          <Progress label="Session progress" value={(i / queue.length) * 100} className="mb-4" />
           <div className="relative h-[22rem] [perspective:1400px] sm:h-[24rem]">
             <AnimatePresence mode="popLayout">
               <motion.button
                 key={card.id + i}
+                ref={(el) => { if (el && refocus.current) { refocus.current = false; el.focus({ preventScroll: true }); } }}
                 initial={{ opacity: 0, y: 30, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -60, rotate: -4 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => setFlipped((f) => !f)}
-                aria-label={flipped ? 'Show question' : 'Reveal answer'}
+                aria-describedby="card-hint"
                 className="absolute inset-0 w-full text-left"
               >
                 <motion.div className="relative size-full [transform-style:preserve-3d]" animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
-                  <Face>
+                  <Face hidden={flipped}>
                     <div className="flex items-center justify-between"><Badge className="font-mono">{card.topicCode}</Badge>{card.isNew && <Badge tone="brand">New</Badge>}</div>
                     <p className="my-auto py-6 text-center text-xl font-medium leading-snug text-white sm:text-2xl">{card.front}</p>
                     <p className="text-center text-xs text-ink-400">Tap to reveal · Space</p>
                   </Face>
-                  <Face back>
+                  <Face back hidden={!flipped}>
                     <p className="text-xs text-ink-400">{card.topicTitle}</p>
                     <p className="my-auto py-6 text-center text-lg leading-relaxed text-white sm:text-xl">{card.back}</p>
                     <p className="text-center text-xs text-ink-400">How well did you know it?</p>
@@ -121,9 +129,11 @@ export function FlashcardTrainer() {
               </motion.button>
             </AnimatePresence>
           </div>
-          <div className={cn('mt-5 grid grid-cols-4 gap-2 transition-opacity', flipped ? 'opacity-100' : 'pointer-events-none opacity-30')} aria-hidden={!flipped}>
+          <p className="sr-only" aria-live="polite">{flipped ? `Answer: ${card.back}` : ''}</p>
+          <p id="card-hint" className="sr-only">{flipped ? 'Showing the answer. Activate to show the question again, then rate yourself below.' : 'Activate to reveal the answer.'}</p>
+          <div className={cn('mt-5 grid grid-cols-4 gap-2 transition-opacity', flipped ? 'opacity-100' : 'pointer-events-none opacity-30')} role="group" aria-label="How well did you know it?">
             {GRADES.map((x) => (
-              <button key={x.g} onClick={() => grade(x.g)} tabIndex={flipped ? 0 : -1} className={cn('rounded-2xl py-3 text-sm font-medium ring-1 transition', x.cls)}>
+              <button key={x.g} data-grade onClick={() => grade(x.g)} disabled={!flipped} className={cn('rounded-2xl py-3 text-sm font-medium ring-1 transition', x.cls)}>
                 {x.label}<span className="block text-[10px] font-normal text-ink-400">{x.hint}</span>
               </button>
             ))}
@@ -135,9 +145,11 @@ export function FlashcardTrainer() {
   );
 }
 
-function Face({ children, back }: { children: React.ReactNode; back?: boolean }) {
+function Face({ children, back, hidden }: { children: React.ReactNode; back?: boolean; hidden: boolean }) {
+  // The face turned away is only visually hidden by backface-visibility, so hide it from assistive tech too
+  // (otherwise screen readers read the answer together with the question).
   return (
-    <div className={cn('card absolute inset-0 flex flex-col p-6 [backface-visibility:hidden] sm:p-8', back && '[transform:rotateY(180deg)] bg-gradient-to-br from-brand-600/20 to-ink-850')}>{children}</div>
+    <div aria-hidden={hidden} className={cn('card absolute inset-0 flex flex-col p-6 [backface-visibility:hidden] sm:p-8', back && '[transform:rotateY(180deg)] bg-gradient-to-br from-brand-600/20 to-ink-850')}>{children}</div>
   );
 }
 

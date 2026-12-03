@@ -1,9 +1,8 @@
 import { z } from 'zod';
+import { DIFFICULTIES, EXAM_YEARS, REVISION_LEVELS } from './prefs-options';
 
 /** Shared (client + server) definition of the editable profile preferences. */
-export const EXAM_YEARS = ['2025', '2026', '2027', '2028', '2029', '2030'] as const;
-export const DIFFICULTIES = ['foundation', 'standard', 'challenging', 'advanced'] as const;
-export const REVISION_LEVELS = ['simple', 'standard', 'advanced'] as const;
+export { DIFFICULTIES, EXAM_YEARS, REVISION_LEVELS };
 
 export const PreferencesSchema = z
   .object({

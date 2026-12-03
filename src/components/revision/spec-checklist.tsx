@@ -35,7 +35,7 @@ export function SpecChecklist({ themes }: { themes: SpecTheme[] }) {
             <p className="text-sm text-ink-300">{paper === 0 ? 'Whole specification' : `Paper ${paper} content`}</p>
             <p className="font-mono text-sm text-white">{progress ? `${done}/${allCodes.length}` : '—'}</p>
           </div>
-          <Progress value={pct(done, allCodes.length)} className="mt-2" />
+          <Progress label="Topics complete" value={pct(done, allCodes.length)} className="mt-2" />
           <p className="mt-2 text-xs text-ink-400">Topics count as complete when you mark them revised or confident, or have studied all five sections.</p>
         </div>
         <div className="flex gap-2">
@@ -46,9 +46,9 @@ export function SpecChecklist({ themes }: { themes: SpecTheme[] }) {
 
       <div className="sticky top-[calc(3.5rem+var(--safe-top))] z-20 -mx-4 mb-4 bg-ink-950/80 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:px-0 lg:top-0">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex gap-1 overflow-x-auto rounded-full bg-white/5 p-1 text-sm" role="tablist" aria-label="Filter by paper">
+          <div className="flex gap-1 overflow-x-auto rounded-full bg-white/5 p-1 text-sm" role="group" aria-label="Filter by paper">
             {([0, 1, 2, 3] as const).map((p) => (
-              <button key={p} role="tab" aria-selected={paper === p} onClick={() => setPaper(p)} className={cn('relative whitespace-nowrap rounded-full px-3.5 py-1.5 transition', paper === p ? 'text-ink-950' : 'text-ink-300 hover:text-white')}>
+              <button key={p} aria-pressed={paper === p} onClick={() => setPaper(p)} className={cn('relative whitespace-nowrap rounded-full px-3.5 py-1.5 transition', paper === p ? 'text-ink-950' : 'text-ink-300 hover:text-white')}>
                 {paper === p && <motion.span layoutId="paper-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
                 <span className="relative">{p === 0 ? 'All' : `Paper ${p}`}</span>
               </button>

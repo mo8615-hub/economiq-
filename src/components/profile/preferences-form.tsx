@@ -8,7 +8,9 @@ import { Field, Notice, inputCls } from '@/components/ui/primitives';
 import { api } from '@/lib/fetcher';
 import { cn } from '@/lib/utils';
 import { Section } from './section';
-import { DIFFICULTIES, EXAM_YEARS, REVISION_LEVELS, type AccountData, type ProfilePreferences } from './prefs';
+import { DIFFICULTIES, EXAM_YEARS, REVISION_LEVELS } from './prefs-options';
+import type { AccountData, ProfilePreferences } from './prefs';
+import { rovingKeyDown, rovingTabIndex } from '@/lib/a11y';
 
 type Difficulty = (typeof DIFFICULTIES)[number];
 type Level = (typeof REVISION_LEVELS)[number];
@@ -130,9 +132,9 @@ function Segmented<T extends string>({ id, label, hint, value, onChange, options
   return (
     <div>
       <p id={id} className="mb-2 text-sm font-medium text-ink-200">{label}</p>
-      <div className={cn('grid gap-1 rounded-2xl bg-white/[0.04] p-1', cols)} role="radiogroup" aria-labelledby={id}>
-        {options.map((o) => (
-          <button key={o.id} type="button" role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)}
+      <div className={cn('grid gap-1 rounded-2xl bg-white/[0.04] p-1', cols)} role="radiogroup" aria-labelledby={id} onKeyDown={(e) => rovingKeyDown(e, options.map((o) => o.id), value, onChange)}>
+        {options.map((o, i) => (
+          <button key={o.id} type="button" role="radio" aria-checked={value === o.id} tabIndex={rovingTabIndex(value === o.id, i, true)} onClick={() => onChange(o.id)}
             className={cn('relative min-h-11 rounded-xl px-3 py-2.5 text-sm transition', value === o.id ? 'text-ink-950' : 'text-ink-300 hover:text-white')}>
             {value === o.id && <motion.span layoutId={`${id}-pill`} className="absolute inset-0 rounded-xl bg-white" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
             <span className="relative font-medium">{o.label}</span>

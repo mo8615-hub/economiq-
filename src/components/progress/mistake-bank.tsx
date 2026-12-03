@@ -57,9 +57,9 @@ export function MistakeBank() {
       {user.isDemo && <DemoBanner />}
       {error && <Notice tone="error" className="mb-4">{error}</Notice>}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label="Mistake state" className="flex rounded-full bg-white/[0.05] p-1">
+        <div role="group" aria-label="Mistake state" className="flex rounded-full bg-white/[0.05] p-1">
           {(['open', 'resolved'] as const).map((s) => (
-            <button key={s} role="tab" aria-selected={state === s} onClick={() => setParam('state', s === 'open' ? null : s)} className={cn('rounded-full px-3.5 py-1.5 text-sm capitalize transition', state === s ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>{s === 'open' ? 'To fix' : 'Fixed'}</button>
+            <button key={s} aria-pressed={state === s} onClick={() => setParam('state', s === 'open' ? null : s)} className={cn('rounded-full px-3.5 py-1.5 text-sm capitalize transition', state === s ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>{s === 'open' ? 'To fix' : 'Fixed'}</button>
           ))}
         </div>
       </div>

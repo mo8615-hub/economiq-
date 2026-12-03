@@ -10,6 +10,7 @@ import { Rich } from '@/components/ui/rich';
 import { cn } from '@/lib/utils';
 import { ExtractCard } from './extract-card';
 import { TestModeBanner } from './test-mode-banner';
+import { rovingKeyDown, rovingTabIndex, useModal } from '@/lib/a11y';
 import type { AnswerRow, AttemptRow, PaperContent, Question } from './types';
 import { HandwritingUpload } from './handwriting-upload';
 
@@ -38,6 +39,8 @@ export function AttemptView({ id }: { id: string }) {
   const draftsRef = useRef(drafts);
   draftsRef.current = drafts;
   const backupKey = `eq-attempt-${id}`;
+  const sheetRef = useModal(sheet, () => setSheet(false));
+  const confirmRef = useModal(confirm, () => { if (!submitting) setConfirm(false); });
 
   useEffect(() => {
     api<Data>(`/api/attempts/${id}`)
@@ -199,8 +202,9 @@ export function AttemptView({ id }: { id: string }) {
               return (
                 <button key={x.id} onClick={() => setIdx(i)} aria-current={i === idx ? 'step' : undefined}
                   className={cn('relative h-8 shrink-0 rounded-full px-3 font-mono text-xs ring-1 transition',
-                    i === idx ? 'bg-white text-ink-950 ring-white' : answered(x) ? 'bg-mint-400/10 text-mint-400 ring-mint-400/30' : isReq ? 'text-ink-200 ring-white/15 hover:ring-white/30' : 'text-ink-500 ring-white/5')}>
-                  {x.number}
+                    i === idx ? 'bg-white text-ink-950 ring-white' : answered(x) ? 'bg-mint-400/10 text-mint-400 ring-mint-400/30' : isReq ? 'text-ink-200 ring-white/15 hover:ring-white/30' : 'text-ink-400 ring-white/5')}>
+                  <span className="sr-only">Question </span>{x.number}
+                  <span className="sr-only">{answered(x) ? ', answered' : isReq ? ', not answered' : ', optional, not chosen'}</span>
                 </button>
               );
             })}
@@ -222,7 +226,7 @@ export function AttemptView({ id }: { id: string }) {
         )}
 
         {/* Question pane */}
-        <main className="min-w-0 flex-1 overflow-y-auto" id="question-pane">
+        <section className="min-w-0 flex-1 overflow-y-auto" id="question-pane" aria-label="Question">
           <div className="mx-auto max-w-2xl px-4 py-6 pb-32 sm:px-6">
             <AnimatePresence mode="wait">
               <motion.div key={q.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }}>
@@ -262,14 +266,15 @@ export function AttemptView({ id }: { id: string }) {
                 <div className={cn('mt-6', !chosen && 'pointer-events-none opacity-40')} aria-disabled={!chosen}>
                   {!chosen && <p className="mb-3 text-sm text-ink-400">Choose this question above to answer it.</p>}
                   {q.content.options ? (
-                    <div role="radiogroup" aria-label={`Answer to ${q.number}`} className="grid gap-2.5">
-                      {q.content.options.map((o) => {
+                    <div role="radiogroup" aria-label={`Answer to ${q.number}`} className="grid gap-2.5"
+                      onKeyDown={(e) => rovingKeyDown(e, q.content.options!.map((o) => o.key), d?.selectedOption, (k) => update(q.id, { selectedOption: k }))}>
+                      {q.content.options.map((o, oi) => {
                         const sel = d?.selectedOption === o.key;
                         return (
-                          <button key={o.key} role="radio" aria-checked={sel} onClick={() => update(q.id, { selectedOption: o.key })}
+                          <button key={o.key} role="radio" aria-checked={sel} tabIndex={rovingTabIndex(sel, oi, !!d?.selectedOption)} onClick={() => update(q.id, { selectedOption: o.key })}
                             className={cn('flex items-start gap-3 rounded-2xl border p-4 text-left transition active:scale-[0.99]', sel ? 'border-brand-400/70 bg-brand-500/15' : 'border-white/10 bg-white/[0.02] hover:border-white/25')}>
-                            <span className={cn('grid size-7 shrink-0 place-items-center rounded-full font-mono text-sm ring-1', sel ? 'bg-white text-ink-950 ring-white' : 'text-ink-300 ring-white/20')}>{o.key}</span>
-                            <span className="pt-0.5 text-[15px] text-ink-100">{o.text}</span>
+                            <span aria-hidden className={cn('grid size-7 shrink-0 place-items-center rounded-full font-mono text-sm ring-1', sel ? 'bg-white text-ink-950 ring-white' : 'text-ink-300 ring-white/20')}>{o.key}</span>
+                            <span className="pt-0.5 text-[15px] text-ink-100"><span className="sr-only">{o.key}. </span>{o.text}</span>
                           </button>
                         );
                       })}
@@ -280,7 +285,7 @@ export function AttemptView({ id }: { id: string }) {
                       <textarea id={`ans-${q.id}`} value={d?.text ?? ''} onChange={(e) => update(q.id, { text: e.target.value, source: d?.source === 'typed' || !d ? 'typed' : d.source })}
                         placeholder={q.marks >= 8 ? 'Plan briefly, then write your answer. Use paragraphs. Describe any diagram in words, e.g. [Diagram: supply shifts left from S1 to S2...]' : 'Type your answer…'}
                         rows={q.marks >= 12 ? 18 : q.marks >= 8 ? 12 : 6} spellCheck
-                        className="w-full resize-y rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[16px] leading-relaxed text-white outline-none placeholder:text-ink-500 focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/10" />
+                        className="w-full resize-y rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[16px] leading-relaxed text-white outline-none placeholder:text-ink-400 focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/10" />
                       <div className="mt-2 flex items-center justify-between text-xs text-ink-400">
                         <span>{words(d?.text ?? '')} words{d?.source && d.source !== 'typed' ? ` · from ${d.source === 'pdf' ? 'PDF' : 'handwriting'} (check the transcription)` : ''}</span>
                         <HandwritingUpload attemptId={id} questions={[q]} onText={(qid, text, source) => update(qid, { text: [drafts[qid]?.text, text].filter(Boolean).join('\n\n'), source })} />
@@ -291,7 +296,7 @@ export function AttemptView({ id }: { id: string }) {
               </motion.div>
             </AnimatePresence>
           </div>
-        </main>
+        </section>
       </div>
 
       {/* Bottom controls */}
@@ -308,8 +313,8 @@ export function AttemptView({ id }: { id: string }) {
       <AnimatePresence>
         {sheet && section && (
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button className="absolute inset-0 bg-black/60" aria-label="Close extracts" onClick={() => setSheet(false)} />
-            <motion.div role="dialog" aria-modal="true" aria-label="Extracts" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }}
+            <button className="absolute inset-0 bg-black/60" aria-label="Close extracts" tabIndex={-1} onClick={() => setSheet(false)} />
+            <motion.div ref={sheetRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Extracts" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }}
               drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }} onDragEnd={(_, i) => { if (i.offset.y > 120) setSheet(false); }}
               className="pb-safe absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-ink-900 p-4">
               <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-white/20" />
@@ -324,10 +329,10 @@ export function AttemptView({ id }: { id: string }) {
       <AnimatePresence>
         {confirm && (
           <motion.div className="fixed inset-0 z-50 grid place-items-end p-3 sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button className="absolute inset-0 bg-black/60" aria-label="Cancel" onClick={() => !submitting && setConfirm(false)} />
-            <motion.div role="alertdialog" aria-modal="true" aria-labelledby="submit-title" initial={{ y: 30, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30 }} className="card pb-safe relative w-full max-w-md !bg-ink-900 p-6 shadow-2xl">
+            <button className="absolute inset-0 bg-black/60" aria-label="Cancel" tabIndex={-1} onClick={() => !submitting && setConfirm(false)} />
+            <motion.div ref={confirmRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-labelledby="submit-title" aria-describedby="submit-desc" initial={{ y: 30, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30 }} className="card pb-safe relative w-full max-w-md !bg-ink-900 p-6 shadow-2xl">
               <h2 id="submit-title" className="text-lg font-semibold text-white">Submit for marking?</h2>
-              <p className="mt-1 text-sm text-ink-300">You won't be able to change your answers afterwards.</p>
+              <p id="submit-desc" className="mt-1 text-sm text-ink-300">You won't be able to change your answers afterwards.</p>
               {unchosenGroups.length > 0 && <Notice tone="warn" className="mt-4">You haven't chosen which optional essay to answer.</Notice>}
               {unanswered.length > 0 ? (
                 <div className="mt-4 rounded-xl bg-amber-400/5 p-3 text-sm text-amber-300 ring-1 ring-inset ring-amber-400/20">
@@ -336,7 +341,7 @@ export function AttemptView({ id }: { id: string }) {
                 </div>
               ) : <Notice tone="success" className="mt-4">All required questions answered.</Notice>}
               <div className="mt-6 flex gap-2">
-                <Button variant="secondary" className="flex-1" onClick={() => setConfirm(false)} disabled={submitting}>Keep working</Button>
+                <Button variant="secondary" className="flex-1" onClick={() => setConfirm(false)} disabled={submitting} data-autofocus>Keep working</Button>
                 <Button className="flex-1" onClick={submit} loading={submitting}>Submit</Button>
               </div>
             </motion.div>
@@ -348,6 +353,7 @@ export function AttemptView({ id }: { id: string }) {
 }
 
 function SaveBadge({ state }: { state: SaveState }) {
+  // The live region stays mounted so the first status change is announced; on phones the text is visually hidden.
   const map = {
     idle: null,
     pending: { Icon: Cloud, text: 'Unsaved', cls: 'text-ink-400' },
@@ -355,8 +361,7 @@ function SaveBadge({ state }: { state: SaveState }) {
     saved: { Icon: Cloud, text: 'Saved', cls: 'text-mint-400' },
     error: { Icon: CloudOff, text: 'Offline – saved on device', cls: 'text-amber-400' },
   }[state];
-  if (!map) return null;
-  return <span className={cn('flex items-center gap-1.5 text-xs', map.cls)} aria-live="polite"><map.Icon className="size-3.5" /><span className="hidden sm:inline">{map.text}</span></span>;
+  return <span className={cn('flex items-center gap-1.5 text-xs', map?.cls)} role="status">{map && <><map.Icon className="size-3.5" aria-hidden /><span className="sr-only sm:not-sr-only">{map.text}</span></>}</span>;
 }
 
 function Timer({ ms }: { ms: number }) {
@@ -364,7 +369,7 @@ function Timer({ ms }: { ms: number }) {
   const s = Math.floor(Math.abs(ms) / 1000);
   const t = `${over ? '+' : ''}${Math.floor(s / 3600) ? `${Math.floor(s / 3600)}:` : ''}${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   return (
-    <span role="timer" aria-label={over ? 'Over time' : 'Time remaining'} className={cn('flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-sm tabular-nums ring-1', over ? 'bg-rose-400/15 text-rose-300 ring-rose-400/30' : ms < 10 * 60000 ? 'text-amber-400 ring-amber-400/30' : 'text-white ring-white/10')}>
+    <span role="timer" aria-label={`${over ? 'Over time' : 'Time remaining'} ${t}`} className={cn('flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-sm tabular-nums ring-1', over ? 'bg-rose-400/15 text-rose-300 ring-rose-400/30' : ms < 10 * 60000 ? 'text-amber-400 ring-amber-400/30' : 'text-white ring-white/10')}>
       <Clock className="size-3.5" />{t}
     </span>
   );

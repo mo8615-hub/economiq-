@@ -12,6 +12,7 @@ import { api } from '@/lib/fetcher';
 import { DISCLAIMERS } from '@/config/brand';
 import { useAiStatus } from './use-ai-status';
 import { TestModeBanner } from './test-mode-banner';
+import { rovingKeyDown, rovingTabIndex } from '@/lib/a11y';
 
 type Kind = 'paper1' | 'paper2' | 'paper3' | 'mock' | 'custom';
 type Difficulty = 'foundation' | 'standard' | 'challenging' | 'advanced';
@@ -94,9 +95,9 @@ export function ExamGenerator() {
 
         <section aria-labelledby="g-kind">
           <h2 id="g-kind" className="mb-3 text-sm font-medium text-ink-300">1 · Choose a paper</h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="g-kind">
-            {KINDS.map((x) => (
-              <button key={x.id} role="radio" aria-checked={kind === x.id} onClick={() => setKind(x.id)}
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="g-kind" onKeyDown={(e) => rovingKeyDown(e, KINDS.map((x) => x.id), kind, setKind)}>
+            {KINDS.map((x, i) => (
+              <button key={x.id} role="radio" aria-checked={kind === x.id} tabIndex={rovingTabIndex(kind === x.id, i, true)} onClick={() => setKind(x.id)}
                 className={cn('group relative overflow-hidden rounded-2xl border p-4 text-left transition', kind === x.id ? 'border-brand-400/60 bg-brand-500/10' : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]')}>
                 {kind === x.id && <motion.span layoutId="kind-glow" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_0%,rgba(124,92,255,.25),transparent_60%)]" />}
                 <span className="relative flex items-start justify-between gap-2">
@@ -114,15 +115,15 @@ export function ExamGenerator() {
 
         <section aria-labelledby="g-diff">
           <h2 id="g-diff" className="mb-3 text-sm font-medium text-ink-300">2 · Difficulty</h2>
-          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] p-1 sm:grid-cols-4" role="radiogroup" aria-labelledby="g-diff">
-            {DIFFS.map((d) => (
-              <button key={d.id} role="radio" aria-checked={difficulty === d.id} onClick={() => setDifficulty(d.id)} className={cn('relative rounded-xl px-3 py-2.5 text-sm transition', difficulty === d.id ? 'text-ink-950' : 'text-ink-300 hover:text-white')}>
+          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] p-1 sm:grid-cols-4" role="radiogroup" aria-labelledby="g-diff" aria-describedby="g-diff-hint" onKeyDown={(e) => rovingKeyDown(e, DIFFS.map((d) => d.id), difficulty, setDifficulty)}>
+            {DIFFS.map((d, i) => (
+              <button key={d.id} role="radio" aria-checked={difficulty === d.id} tabIndex={rovingTabIndex(difficulty === d.id, i, true)} onClick={() => setDifficulty(d.id)} className={cn('relative rounded-xl px-3 py-2.5 text-sm transition', difficulty === d.id ? 'text-ink-950' : 'text-ink-300 hover:text-white')}>
                 {difficulty === d.id && <motion.span layoutId="diff-pill" className="absolute inset-0 rounded-xl bg-white" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
                 <span className="relative font-medium">{d.label}</span>
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-ink-400">{DIFFS.find((d) => d.id === difficulty)?.hint}</p>
+          <p id="g-diff-hint" className="mt-2 text-xs text-ink-400">{DIFFS.find((d) => d.id === difficulty)?.hint}</p>
         </section>
 
         {kind !== 'mock' && (
@@ -156,7 +157,7 @@ export function ExamGenerator() {
                                 <div key={s.code} className="pt-3">
                                   <div className="flex items-center justify-between px-2 pb-1">
                                     <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400">{s.code} {s.title}</p>
-                                    <button onClick={() => toggleMany(sc, !all)} className="text-[11px] text-brand-300 hover:text-white">{all ? 'None' : 'All'}</button>
+                                    <button onClick={() => toggleMany(sc, !all)} className="text-[11px] text-brand-300 hover:text-white">{all ? 'None' : 'All'}<span className="sr-only"> in {s.code} {s.title}</span></button>
                                   </div>
                                   {s.subtopics.map((st) => (
                                     <label key={st.code} className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 hover:bg-white/[0.04]">

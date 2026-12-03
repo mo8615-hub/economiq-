@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ECONOMIQ
 
-## Getting Started
+An AI-powered revision platform for **Pearson Edexcel A level Economics A (9EC0)**: specification checklist, revision library, flashcards, interactive diagrams, AI-generated practice papers with mark schemes, AI marking of typed and handwritten answers, a mistake bank, progress analytics and an AI tutor.
 
-First, run the development server:
+> ECONOMIQ is independent and is not affiliated with or endorsed by Pearson. Every paper it generates is labelled
+> **"ORIGINAL AI-GENERATED PRACTICE PAPER – NOT AN OFFICIAL PEARSON EXAMINATION."** No past papers, mark schemes or
+> textbooks are reproduced. AI marking is guidance, not an official grade.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Motion · React Three Fiber · PostgreSQL + Drizzle ORM · Anthropic Claude API (server-side only) · Vitest · Playwright.
+
+## What you need (credentials)
+
+| Variable | Required | What it's for |
+|---|---|---|
+| `DATABASE_URL` | **Yes** | PostgreSQL 14+ connection string (local Postgres, Neon, Supabase, Railway, RDS…). |
+| `ANTHROPIC_API_KEY` | For AI features | Paper generation, marking, handwriting OCR and the tutor. Get one at console.anthropic.com. **Never** prefix it with `NEXT_PUBLIC_`; it is only read on the server. |
+
+Without `ANTHROPIC_API_KEY` the app still works for revision notes, flashcards, diagrams, the checklist and accounts. AI features show a clear "not configured" message instead of pretending to work.
+
+Optional settings (free-launch limits and flags) are listed in `.env.example` and `src/config/features.ts`, e.g. `LIMIT_FREE_PAPERS_PER_DAY`, `LIMIT_FREE_MARKINGS_PER_DAY`, `LIMIT_FREE_TUTOR_PER_DAY`, `LIMIT_FREE_OCR_PER_DAY`, `FEATURE_TUTOR_WEB_SEARCH`. There are no payment gates.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env            # then fill in DATABASE_URL (and ANTHROPIC_API_KEY for AI)
+npx drizzle-kit migrate          # creates the tables
+npm run dev                      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production: `npm run build && npm start`. Deploys to any Node host (Vercel, Railway, Fly, Render). Set the two variables in the host's environment settings, run `npx drizzle-kit migrate` against the production database once, and serve over HTTPS (session cookies are `Secure` in production).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test                         # unit tests (exam blueprint, validators, marking rules, analytics)
+npm run test:e2e                 # Playwright on iPhone 15 Pro + desktop Chrome
+```
 
-## Learn More
+End-to-end tests start (or reuse) a dev server in **fixture mode** (`AI_FIXTURES=1 E2E_TEST=1`): every AI response is a fixed sample clearly marked **TEST MODE**, so no API key is used or billed. Fixture mode requires both variables and must never be set in production. The suite needs `DATABASE_URL`, creates throwaway `e2e-…@example.com` students and deletes them when it finishes.
 
-To learn more about Next.js, take a look at the following resources:
+Coverage includes sign-up/sign-in, every page rendering without errors or sideways scrolling, the full generate → sit → autosave → submit → mark → feedback → mistake-bank flow, the tutor, cross-account isolation (another student gets 404 for your papers, attempts and chats), mark schemes hidden until marking, CSRF (Origin) checks, 401s for signed-out API calls, httpOnly/SameSite session cookies, and that no secret keys appear in browser JavaScript.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How the AI parts work
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Paper generation** (`src/lib/ai/generate.ts`): the paper structure comes from a fixed blueprint (`src/lib/exams/structure.ts`). Claude writes each section as structured output. Code then validates it: question numbers, marks, AO splits, extract tables, MCQ options, allowed topics, and that all data is labelled synthetic. A second Claude pass reviews quality, and a section is regenerated if critical issues are found.
+- **Marking** (`src/lib/ai/mark.ts`): MCQs are marked by code. Written answers are marked against the stored mark scheme and level descriptors. The output is normalised so marks can't exceed the maximum, AO marks reconcile with the total, blank answers score 0 and low-confidence marks are flagged for review. Length is never rewarded.
+- **Handwriting/PDF**: transcribed by Claude, then shown to the student to correct *before* marking. Uploaded files are processed in memory and never stored.
+- **Tutor**: keeps theory, real evidence and illustrative examples separate. Optional web search is restricted to official sources (ONS, Bank of England, OBR, gov.uk, IFS, IMF, World Bank, OECD, WTO, EU) and cited. It never invents sources or statistics.
 
-## Deploy on Vercel
+## Things to check before launch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Section tariffs.** Question types and mark tariffs in `src/lib/exams/structure.ts` are modelled on the published 9EC0 assessment structure. Check them against a recent past paper you have permission to use, and adjust if Pearson has changed the format.
+2. **Content review.** Revision notes and flashcards were written for this project. An economics teacher should review them, in particular for recent policy facts (e.g. the DMCC Act 2024, the bankers' bonus cap) and topics that overlap (3.4.6 / 3.6.1).
+3. **Real AI runs.** The automated tests use fixtures. Once `ANTHROPIC_API_KEY` is set, generate and mark a few papers of each type and read the results.
+4. **Privacy notice** (`/privacy`): confirm the wording with whoever is the data controller. The app collects only an email, a display name and optional exam year; students can export or delete everything from Profile.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo accounts
+
+Accounts with `is_demo = true` show a "Demonstration account" banner on every analytics view, and their data is labelled as sample data. Real accounts only ever show the student's own activity; nothing is padded or estimated.
+
+## Project layout
+
+```
+src/app/(app)/        signed-in pages (home, revision, exams, progress, tutor, profile)
+src/app/api/          route handlers (auth, exams, attempts, mistakes, progress, tutor, account)
+src/content/          9EC0 topics, notes, flashcards, diagram definitions
+src/lib/ai/           Claude client, generation, marking, OCR, tutor, test fixtures
+src/lib/exams/        blueprint, validation, marking rules, queries
+src/lib/db/           Drizzle schema
+drizzle/              SQL migrations
+tests/unit, tests/e2e
+```

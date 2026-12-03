@@ -10,6 +10,7 @@ import { Notice } from '@/components/ui/primitives';
 import { Rich } from '@/components/ui/rich';
 import { cn, timeAgo } from '@/lib/utils';
 import { TestModeBanner } from '@/components/exams/test-mode-banner';
+import { useModal } from '@/lib/a11y';
 
 type Msg = { id: string; role: 'user' | 'assistant'; content: string; sources?: { url: string; title: string }[]; pending?: boolean; status?: string };
 type Conv = { id: string; updatedAt: string; firstMessage: string; count: number };
@@ -44,6 +45,7 @@ export function TutorChat() {
   const [drawer, setDrawer] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  const drawerRef = useModal(drawer, () => setDrawer(false));
 
   const loadConvs = useCallback(() => api<{ conversations: Conv[]; webSearch: boolean; configured: boolean; testMode: boolean }>('/api/tutor').then((r) => { setConvs(r.conversations); setMeta(r); }).catch((e) => setError(e.message)), []);
   useEffect(() => { loadConvs(); }, [loadConvs]);
@@ -124,7 +126,7 @@ export function TutorChat() {
             <span className="block truncate text-sm text-ink-100">{c.firstMessage}</span>
             <span className="text-[11px] text-ink-400">{timeAgo(c.updatedAt)}</span>
           </button>
-          <button onClick={() => remove(c.id)} aria-label="Delete conversation" className="mr-1 grid size-8 place-items-center rounded-full text-ink-500 opacity-0 hover:text-rose-400 group-hover:opacity-100 focus:opacity-100"><Trash2 className="size-3.5" /></button>
+          <button onClick={() => remove(c.id)} aria-label="Delete conversation" className="mr-1 grid size-8 place-items-center rounded-full text-ink-400 opacity-0 hover:text-rose-400 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"><Trash2 className="size-3.5" /></button>
         </div>
       ))}
     </div>
@@ -139,13 +141,13 @@ export function TutorChat() {
 
       <section className="flex min-w-0 min-h-[calc(100dvh-13rem)] flex-col lg:min-h-[calc(100dvh-9rem)]" aria-label="Tutor chat">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <button onClick={() => setDrawer(true)} className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-ink-300 ring-1 ring-white/10 lg:hidden"><History className="size-4" />History</button>
+          <button onClick={() => setDrawer(true)} aria-haspopup="dialog" className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-ink-300 ring-1 ring-white/10 lg:hidden"><History className="size-4" />History</button>
           {topic && <Link href={`/revision/${topic.slug}`} className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full bg-cyan-400/10 px-3 py-1.5 text-xs text-cyan-300 ring-1 ring-cyan-400/25"><BookOpen className="size-3.5 shrink-0" /><span className="truncate">{topic.code} {topic.title}</span></Link>}
         </div>
         <TestModeBanner show={!!meta?.testMode} />
         {meta && !meta.configured && <Notice tone="warn" title="The AI tutor isn't configured yet" className="mb-4">This server has no Claude API key (ANTHROPIC_API_KEY). Revision notes, flashcards and diagrams still work.</Notice>}
 
-        <div className="flex-1 space-y-5 pb-4" aria-live="polite">
+        <div className="flex-1 space-y-5 pb-4" role="log" aria-live="polite" aria-busy={busy} aria-label="Conversation">
           {!messages.length && (
             <div className="flex flex-col items-center pt-6 text-center">
               <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-400 shadow-[0_10px_40px_-10px_rgba(124,92,255,.7)]"><Sparkles className="size-6 text-white" /></motion.div>
@@ -181,11 +183,11 @@ export function TutorChat() {
 
         {error && <Notice tone="error" className="mb-3">{error}</Notice>}
         <form onSubmit={(e) => { e.preventDefault(); send(); }} className="sticky bottom-[calc(var(--nav-h)+var(--safe-bottom)+0.5rem)] lg:bottom-4">
-          <div className="rounded-3xl border border-white/10 bg-ink-900/95 p-2 shadow-2xl backdrop-blur-xl">
+          <div className="rounded-3xl border border-white/10 bg-ink-900/95 p-2 shadow-2xl backdrop-blur-xl transition-colors focus-within:border-brand-400/60">
             <label htmlFor="tutor-input" className="sr-only">Ask the tutor</label>
             <textarea id="tutor-input" ref={taRef} value={input} onChange={(e) => setInput(e.target.value)} rows={1} maxLength={6000}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
-              placeholder="Ask about a topic, a diagram or an exam question…" className="max-h-[200px] w-full resize-none bg-transparent px-3 py-2 text-[16px] text-white outline-none placeholder:text-ink-500" />
+              placeholder="Ask about a topic, a diagram or an exam question…" className="max-h-[200px] w-full resize-none bg-transparent px-3 py-2 text-[16px] text-white outline-none placeholder:text-ink-400" />
             <div className="flex items-center justify-between px-1">
               {meta?.webSearch ? (
                 <button type="button" role="switch" aria-checked={web} onClick={() => setWeb((w) => !w)} className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs ring-1 transition', web ? 'bg-cyan-400/15 text-cyan-300 ring-cyan-400/40' : 'text-ink-400 ring-white/10 hover:text-white')}>
@@ -197,15 +199,15 @@ export function TutorChat() {
               </button>
             </div>
           </div>
-          <p className="mt-1.5 text-center text-[11px] text-ink-500">AI can make mistakes. Check important facts with your teacher or the specification.{web && ' Searches ONS, Bank of England, OBR, gov.uk, IFS, IMF, World Bank, OECD, WTO and EU sites only.'}</p>
+          <p className="mt-1.5 text-center text-[11px] text-ink-400">AI can make mistakes. Check important facts with your teacher or the specification.{web && ' Searches ONS, Bank of England, OBR, gov.uk, IFS, IMF, World Bank, OECD, WTO and EU sites only.'}</p>
         </form>
       </section>
 
       <AnimatePresence>
         {drawer && (
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button className="absolute inset-0 bg-black/60" aria-label="Close" onClick={() => setDrawer(false)} />
-            <motion.div role="dialog" aria-modal="true" aria-label="Conversations" initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }} className="pt-safe absolute inset-y-0 left-0 w-[82%] max-w-xs overflow-y-auto bg-ink-900 p-3">
+            <button className="absolute inset-0 bg-black/60" aria-label="Close" tabIndex={-1} onClick={() => setDrawer(false)} />
+            <motion.div ref={drawerRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Conversations" initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }} className="pt-safe absolute inset-y-0 left-0 w-[82%] max-w-xs overflow-y-auto bg-ink-900 p-3">
               <div className="mb-2 flex items-center justify-between px-2"><p className="text-sm font-medium text-white">Conversations</p><button onClick={() => setDrawer(false)} aria-label="Close" className="grid size-9 place-items-center rounded-full text-ink-300"><X className="size-5" /></button></div>
               {list}
             </motion.div>

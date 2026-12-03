@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { BRAND } from '@/config/brand';
 import { cn } from '@/lib/utils';
@@ -12,11 +12,14 @@ import { Logo } from './logo';
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative min-h-dvh">
+      {/* Honour the OS reduce-motion setting for the nav indicators too (page content gets the user's own preference via UserProvider). */}
+      <MotionConfig reducedMotion="user">
       <Backdrop />
       {/* The pathname is request-time data on dynamic routes, so the chrome that depends on it streams in. */}
       <Suspense fallback={<Chrome path="" />}>
         <RoutedChrome />
       </Suspense>
+      </MotionConfig>
       <main id="main" className="relative z-10 min-w-0 lg:pl-72">
         <div className="mx-auto w-full max-w-6xl px-4 pb-safe pt-4 sm:px-6 lg:px-10 lg:pt-10">{children}</div>
       </main>
@@ -53,16 +56,16 @@ function Backdrop() {
 
 function Sidebar({ path }: { path: string }) {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r hairline bg-ink-950/70 px-4 py-6 backdrop-blur-xl lg:flex" aria-label="Main">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r hairline bg-ink-950/70 px-4 py-6 backdrop-blur-xl lg:flex" aria-label="Sidebar">
       <Link href="/home" className="mb-8 flex items-center gap-3 px-3" aria-label={`${BRAND.name} home`}>
         <Logo className="size-9" />
         <span className="text-lg font-semibold tracking-[0.12em] text-white">{BRAND.name}</span>
       </Link>
-      <nav className="space-y-1">
+      <nav className="space-y-1" aria-label="Main">
         {PRIMARY_NAV.map((item) => <SideLink key={item.href} {...item} active={isActive(path, item.href)} />)}
       </nav>
-      <p className="mb-2 mt-8 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-400">Study tools</p>
-      <nav className="space-y-1">
+      <p id="nav-study-tools" className="mb-2 mt-8 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-400">Study tools</p>
+      <nav className="space-y-1" aria-labelledby="nav-study-tools">
         {SECONDARY_NAV.map((item) => <SideLink key={item.href} {...item} active={isActive(path, item.href)} />)}
       </nav>
       <div className="mt-auto rounded-2xl border hairline bg-white/[0.02] p-4 text-xs leading-relaxed text-ink-400">

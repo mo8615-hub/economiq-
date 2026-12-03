@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Star, BookOpen, Lightbulb, GitBranch, Scale, PenLine, Layers, Sparkles, MessageCircle, ChevronDown, AlertTriangle, CheckCircle2, ArrowLeft, MessageSquareText } from 'lucide-react';
+import { Star, BookOpen, Lightbulb, GitBranch, Scale, PenLine, Layers, Sparkles, MessageCircle, ChevronDown, AlertTriangle, CheckCircle2, ArrowLeft } from 'lucide-react';
 import type { TopicContent, Leveled } from '@/content/types';
 import type { DiagramSpec } from '@/content/diagrams/types';
 import type { TopicRef } from '@/content';
@@ -12,6 +12,7 @@ import { Badge, Card } from '@/components/ui/primitives';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Rich } from '@/components/ui/rich';
 import { DiagramPlayer } from '@/components/diagrams/diagram-player';
+import { rovingKeyDown, rovingTabIndex } from '@/lib/a11y';
 
 const TABS = [
   { id: 'knowledge', label: 'Knowledge', icon: BookOpen },
@@ -76,7 +77,6 @@ export function TopicView({ topic, content, diagrams, prev, next }: { topic: Top
             <Star className={cn('size-4', bookmarked && 'fill-amber-400 text-amber-400')} /> {bookmarked ? 'Saved' : 'Save'}
           </Button>
           <ButtonLink href={`/exams/new?topics=${topic.code}`} variant="secondary" size="sm"><Sparkles className="size-4" /> Practice questions</ButtonLink>
-          <ButtonLink href={`/tutor?topic=${topic.code}`} variant="ghost" size="sm"><MessageSquareText className="size-4" /> Ask the tutor</ButtonLink>
           <ButtonLink href={`/revision/flashcards?topic=${topic.code}`} variant="secondary" size="sm"><Layers className="size-4" /> Flashcards</ButtonLink>
           <ButtonLink href={`/tutor?topic=${topic.code}`} variant="secondary" size="sm"><MessageCircle className="size-4" /> Ask the tutor</ButtonLink>
         </div>
@@ -86,12 +86,12 @@ export function TopicView({ topic, content, diagrams, prev, next }: { topic: Top
 
       <div ref={tabsRef} className="sticky top-[calc(3.5rem+var(--safe-top))] z-20 -mx-4 mb-6 border-b hairline bg-ink-950/85 px-4 backdrop-blur-xl sm:mx-0 sm:px-0 lg:top-0">
         <div className="flex items-center justify-between gap-3">
-          <div className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Topic sections">
-            {TABS.map((t) => (
-              <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`panel-${t.id}`}
+          <div className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Topic sections" onKeyDown={(e) => rovingKeyDown(e, TABS.map((t) => t.id), tab, setTab)}>
+            {TABS.map((t, i) => (
+              <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls={tab === t.id ? `panel-${t.id}` : undefined} tabIndex={rovingTabIndex(tab === t.id, i, true)}
                 onClick={() => { setTab(t.id); tabsRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }}
                 className={cn('relative flex items-center gap-2 whitespace-nowrap px-3 py-3.5 text-sm transition', tab === t.id ? 'text-white' : 'text-ink-400 hover:text-ink-200')}>
-                <t.icon className="size-4" /> {t.label}
+                <t.icon className="size-4" aria-hidden /> {t.label}
                 {tab === t.id && <motion.span layoutId="topic-tab" className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-brand-400 to-cyan-400" />}
               </button>
             ))}
@@ -102,9 +102,9 @@ export function TopicView({ topic, content, diagrams, prev, next }: { topic: Top
       {(tab === 'knowledge' || tab === 'understanding') && (
         <div className="mb-5 flex items-center gap-3">
           <span className="text-xs text-ink-400">Depth</span>
-          <div className="flex rounded-full bg-white/5 p-1 text-xs" role="radiogroup" aria-label="Explanation depth">
-            {LEVELS.map((l) => (
-              <button key={l.id} role="radio" aria-checked={level === l.id} onClick={() => chooseLevel(l.id)} className={cn('rounded-full px-3 py-1.5 transition', level === l.id ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>{l.label}</button>
+          <div className="flex rounded-full bg-white/5 p-1 text-xs" role="radiogroup" aria-label="Explanation depth" onKeyDown={(e) => rovingKeyDown(e, LEVELS.map((l) => l.id), level, chooseLevel)}>
+            {LEVELS.map((l, i) => (
+              <button key={l.id} role="radio" aria-checked={level === l.id} tabIndex={rovingTabIndex(level === l.id, i, true)} onClick={() => chooseLevel(l.id)} className={cn('rounded-full px-3 py-1.5 transition', level === l.id ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>{l.label}</button>
             ))}
           </div>
         </div>

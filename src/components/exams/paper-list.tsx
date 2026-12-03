@@ -61,7 +61,7 @@ export function PaperList() {
                 <span className="mt-1.5 block truncate font-medium text-white group-hover:text-brand-200">{p.title}</span>
                 {p.status === 'generating' ? (
                   <span className="mt-2 block">
-                    <Progress value={p.progress.pct} />
+                    <Progress label="Generation progress" value={p.progress.pct} />
                     <span className="mt-1 block text-xs text-ink-400">{p.progress.stage}…</span>
                   </span>
                 ) : p.status === 'failed' ? (

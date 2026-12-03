@@ -243,15 +243,15 @@ function HowItWorks() {
         </Reveal>
         <ol className="space-y-4">
           {steps.map((s, i) => (
-            <Reveal key={s.t} delay={i * 0.06}>
-              <li className="card flex gap-5 p-6">
-                <span className="font-serif text-4xl italic leading-none text-brand-300">{String(i + 1).padStart(2, '0')}</span>
+            <li key={s.t}>
+              <Reveal delay={i * 0.06} className="card flex gap-5 p-6">
+                <span className="font-serif text-4xl italic leading-none text-brand-300" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="text-lg font-semibold text-white">{s.t}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-ink-300">{s.d}</p>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </div>

@@ -21,7 +21,7 @@ export default async function DiagramPage({ params }: { params: Promise<{ id: st
     <>
       <Link href="/revision/diagrams" className="mb-5 inline-flex items-center gap-1.5 text-sm text-ink-400 hover:text-white"><ArrowLeft className="size-4" /> All diagrams</Link>
       <PageHeader title={d.title} description={d.summary} />
-      <DiagramPlayer spec={d} />
+      <DiagramPlayer spec={d} headingLevel={2} />
       <div className="mt-6">
         <p className="mb-2 text-sm text-ink-400">Used in these specification topics</p>
         <div className="flex flex-wrap gap-2">

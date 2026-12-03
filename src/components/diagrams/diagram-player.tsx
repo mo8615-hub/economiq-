@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, RotateCcw, CheckCircle2, XCircle, HelpCircle } from 'lucide-react';
 import type { DiagramElement, DiagramSpec, Pt, Tone } from '@/content/diagrams/types';
@@ -29,7 +29,8 @@ function pathFor(points: Pt[], smooth?: boolean) {
   return d;
 }
 
-export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRender = false }: { spec: DiagramSpec; compact?: boolean; initialStep?: number; staticRender?: boolean }) {
+export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRender = false, headingLevel = 3 }: { spec: DiagramSpec; compact?: boolean; initialStep?: number; staticRender?: boolean; headingLevel?: 2 | 3 }) {
+  const StepHeading = headingLevel === 2 ? 'h2' : 'h3';
   const [step, setStep] = useState(initialStep);
   const [labels, setLabels] = useState(true);
   const [mode, setMode] = useState<'learn' | 'test'>('learn');
@@ -55,7 +56,7 @@ export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRe
             <path d={`M${sx(0)},${sy(100) - 6} L${sx(0)},${sy(0)} L${sx(100) + 6},${sy(0)}`} fill="none" stroke="rgba(231,234,243,.55)" strokeWidth="1.4" />
             <text x={sx(0) - 6} y={sy(100) - 9} fill="#c4cadb" fontSize="12" textAnchor="start">{spec.yLabel}</text>
             <text x={sx(100) + 4} y={sy(0) + 30} fill="#c4cadb" fontSize="12" textAnchor="end">{spec.xLabel}</text>
-            <text x={sx(0) - 8} y={sy(0) + 14} fill="#6b7591" fontSize="11" textAnchor="end">O</text>
+            <text x={sx(0) - 8} y={sy(0) + 14} fill="#7e88a4" fontSize="11" textAnchor="end">O</text>
             <AnimatePresence>
               {spec.elements.filter((e) => visible.has(e.key)).sort(order).map((e) => (
                 <motion.g key={e.key} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
@@ -68,9 +69,9 @@ export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRe
             <button onClick={() => setLabels((v) => !v)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs text-ink-300 hover:bg-white/5 hover:text-white" aria-pressed={!labels}>
               {labels ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />} {labels ? 'Hide labels' : 'Reveal labels'}
             </button>
-            <div className="flex rounded-full bg-white/5 p-1 text-xs" role="tablist" aria-label="Mode">
+            <div className="flex rounded-full bg-white/5 p-1 text-xs" role="group" aria-label="Mode">
               {(['learn', 'test'] as const).map((m) => (
-                <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={cn('rounded-full px-3 py-1.5 capitalize transition', mode === m ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>
+                <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className={cn('rounded-full px-3 py-1.5 capitalize transition', mode === m ? 'bg-white text-ink-950' : 'text-ink-300 hover:text-white')}>
                   {m === 'learn' ? 'Step through' : 'Test me'}
                 </button>
               ))}
@@ -91,7 +92,7 @@ export function DiagramPlayer({ spec, compact = false, initialStep = 0, staticRe
               </div>
               <AnimatePresence mode="wait">
                 <motion.div key={step} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="mt-4 flex-1" aria-live="polite">
-                  <h3 className="text-lg font-semibold text-white">{s.title}</h3>
+                  <StepHeading className="text-lg font-semibold text-white">{s.title}</StepHeading>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-200">{s.text}</p>
                 </motion.div>
               </AnimatePresence>
@@ -187,6 +188,8 @@ function Quiz({ spec }: { spec: DiagramSpec }) {
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (picked !== null) nextRef.current?.focus({ preventScroll: true }); }, [picked]);
   const q = spec.quiz[i];
   if (!q) {
     return (
@@ -209,18 +212,21 @@ function Quiz({ spec }: { spec: DiagramSpec }) {
               className={cn('flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm ring-1 transition',
                 state === 'right' ? 'bg-mint-400/10 text-white ring-mint-400/40' : state === 'wrong' ? 'bg-rose-400/10 text-white ring-rose-400/40' : 'text-ink-200 ring-white/10 hover:bg-white/5')}>
               {o}
-              {state === 'right' && <CheckCircle2 className="size-4 shrink-0 text-mint-400" />}
-              {state === 'wrong' && <XCircle className="size-4 shrink-0 text-rose-400" />}
+              {state === 'right' && <CheckCircle2 className="size-4 shrink-0 text-mint-400" role="img" aria-label="Correct answer" />}
+              {state === 'wrong' && <XCircle className="size-4 shrink-0 text-rose-400" role="img" aria-label="Your answer: incorrect" />}
             </button>
           );
         })}
       </div>
-      {picked !== null && (
-        <div className="mt-4" aria-live="polite">
-          <p className="text-sm leading-relaxed text-ink-200">{q.explain}</p>
-          <Button size="sm" className="mt-4 w-full" onClick={() => { setI((v) => v + 1); setPicked(null); }}>{i + 1 < spec.quiz.length ? 'Next question' : 'See score'}</Button>
-        </div>
-      )}
+      <div className="mt-4" aria-live="polite">
+        {picked !== null && (
+          <>
+            <p className="text-sm leading-relaxed text-ink-200"><span className="sr-only">{picked === q.answer ? 'Correct. ' : 'Incorrect. '}</span>{q.explain}</p>
+            {/* The options disable once answered, so hand focus to the next action. */}
+            <Button size="sm" className="mt-4 w-full" ref={nextRef} onClick={() => { setI((v) => v + 1); setPicked(null); }}>{i + 1 < spec.quiz.length ? 'Next question' : 'See score'}</Button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
