@@ -156,3 +156,20 @@ describe('analytics', async () => {
     expect(r.map((x) => x.kind)).toContain('flashcards');
   });
 });
+
+describe('streak and activity across the UK clock change', () => {
+  // 00:30 BST on Mon 30 Mar 2026 = 23:30 UTC on Sun 29 Mar (clocks went forward at 01:00 GMT on 29 Mar).
+  const now = new Date('2026-03-29T23:30:00Z');
+  it('counts every London calendar day', async () => {
+    const { streak, lastNDays, dayKey } = await import('@/lib/analytics');
+    expect(dayKey(now)).toBe('2026-03-30');
+    const days = new Set(['2026-03-30', '2026-03-29', '2026-03-28', '2026-03-27']);
+    expect(streak(days, now)).toBe(4);
+    expect(lastNDays(4, new Map(), now).map((d) => d.day)).toEqual(['2026-03-27', '2026-03-28', '2026-03-29', '2026-03-30']);
+  });
+  it('also works across the autumn change', async () => {
+    const { lastNDays } = await import('@/lib/analytics');
+    // 00:30 GMT Mon 26 Oct 2026, the day after clocks went back.
+    expect(lastNDays(3, new Map(), new Date('2026-10-26T00:30:00Z')).map((d) => d.day)).toEqual(['2026-10-24', '2026-10-25', '2026-10-26']);
+  });
+});

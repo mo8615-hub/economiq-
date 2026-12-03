@@ -65,11 +65,16 @@ export function FlashcardTrainer() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!card || e.metaKey || e.ctrlKey || e.altKey) return;
-      // Leave Space/digits alone when a control has focus: its own activation would otherwise double-fire
-      // (e.g. Space on the card button flipped it twice) or hijack typing.
       const t = e.target as HTMLElement | null;
-      if (t?.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
-      if (e.key === ' ') { e.preventDefault(); setFlipped((f) => !f); }
+      // Never hijack typing.
+      if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      // A focused button or link handles Space itself (the card button flips on its own click), so handling it
+      // here too would double-fire. Digit shortcuts still work wherever focus is.
+      if (e.key === ' ') {
+        if (t?.closest('button, a')) return;
+        e.preventDefault();
+        setFlipped((f) => !f);
+      }
       if (flipped && ['1', '2', '3', '4'].includes(e.key)) grade((Number(e.key) - 1) as 0 | 1 | 2 | 3);
     };
     window.addEventListener('keydown', onKey);

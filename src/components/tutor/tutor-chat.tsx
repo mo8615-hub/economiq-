@@ -11,12 +11,12 @@ import { Rich } from '@/components/ui/rich';
 import { cn, timeAgo } from '@/lib/utils';
 import { TestModeBanner } from '@/components/exams/test-mode-banner';
 import { useModal } from '@/lib/a11y';
+import { parseStored } from '@/lib/tutor-sources';
 
 type Msg = { id: string; role: 'user' | 'assistant'; content: string; sources?: { url: string; title: string }[]; pending?: boolean; status?: string };
 type Conv = { id: string; updatedAt: string; firstMessage: string; count: number };
 
 const TOPICS = new Map(SPEC_THEMES.flatMap((t) => t.sections.flatMap((s) => s.subtopics.map((x) => [x.code, x] as const))));
-const MARK = '\n\n---\nSources:\n';
 const STARTERS = [
   'Explain price elasticity of demand with a real-world example',
   'How do I structure a 25-mark evaluate essay?',
@@ -24,11 +24,6 @@ const STARTERS = [
   'Give me a chain of analysis for a rise in interest rates',
 ];
 
-function parse(content: string): { text: string; sources: { url: string; title: string }[] } {
-  const [text, src] = content.split(MARK);
-  const sources = (src ?? '').split('\n').map((l) => l.replace(/^- /, '').split(' | ')).filter((p) => p.length === 2 && /^https?:\/\//.test(p[1])).map(([title, url]) => ({ title, url }));
-  return { text, sources };
-}
 
 export function TutorChat() {
   const sp = useSearchParams();
@@ -58,18 +53,40 @@ export function TutorChat() {
     ta.style.height = Math.min(ta.scrollHeight, 200) + 'px';
   }, [input]);
 
+  /** Bumped whenever the visible conversation changes, so a reply still streaming for the old one is ignored. */
+  const view = useRef(0);
+
   async function open(id: string) {
     setDrawer(false);
-    setConversationId(id);
     setError(null);
-    const r = await api<{ messages: { id: string; role: 'user' | 'assistant'; content: string }[] }>(`/api/tutor?c=${id}`);
-    setMessages(r.messages.map((m) => (m.role === 'assistant' ? { ...m, ...{ content: parse(m.content).text, sources: parse(m.content).sources } } : m)));
+    const my = ++view.current;
+    try {
+      const r = await api<{ messages: { id: string; role: 'user' | 'assistant'; content: string }[] }>(`/api/tutor?c=${id}`);
+      if (my !== view.current) return;
+      // Switch only once the messages are here, so the id and what's on screen always match.
+      setConversationId(id);
+      setMessages(r.messages.map((m) => (m.role === 'assistant' ? { ...m, ...parseStored(m.content) } : m)));
+    } catch (e) {
+      if (my === view.current) setError(`Couldn't open that conversation: ${(e as Error).message}`);
+    }
+  }
+
+  function startNew() {
+    view.current++;
+    setConversationId(null);
+    setMessages([]);
+    setDrawer(false);
+    setError(null);
   }
 
   async function remove(id: string) {
     if (!confirm('Delete this conversation?')) return;
-    await api(`/api/tutor?c=${id}`, { method: 'DELETE' });
-    if (id === conversationId) { setConversationId(null); setMessages([]); }
+    try {
+      await api(`/api/tutor?c=${id}`, { method: 'DELETE' });
+      if (id === conversationId) startNew();
+    } catch (e) {
+      setError(`Couldn't delete that conversation: ${(e as Error).message}`);
+    }
     loadConvs();
   }
 
@@ -81,7 +98,9 @@ export function TutorChat() {
     setInput('');
     const uid = `u${Date.now()}`, aid = `a${Date.now()}`;
     setMessages((m) => [...m, { id: uid, role: 'user', content: msg }, { id: aid, role: 'assistant', content: '', pending: true, status: web ? 'Thinking…' : 'Thinking…' }]);
-    const patch = (fn: (m: Msg) => Msg) => setMessages((all) => all.map((m) => (m.id === aid ? fn(m) : m)));
+    const my = view.current;
+    const live = () => my === view.current; // false once the student switched conversation
+    const patch = (fn: (m: Msg) => Msg) => { if (live()) setMessages((all) => all.map((m) => (m.id === aid ? fn(m) : m))); };
     try {
       const res = await fetch('/api/tutor', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ conversationId, message: msg, web, topicCode: messages.length ? undefined : topicCode }) });
       if (!res.ok || !res.body) {
@@ -89,6 +108,10 @@ export function TutorChat() {
         if (res.status === 401) hardNavigate('/login');
         throw new Error(d.error ?? `Request failed (${res.status})`);
       }
+      // The server has already saved the question under this id; adopt it now so a retry after an error
+      // continues the same conversation instead of starting an orphan one.
+      const cid = res.headers.get('x-conversation-id');
+      if (cid && live()) setConversationId(cid);
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let buf = '';
@@ -105,13 +128,15 @@ export function TutorChat() {
           else if (ev.t === 'status') patch((m) => ({ ...m, status: ev.v }));
           else if (ev.t === 'sources') patch((m) => ({ ...m, sources: ev.v }));
           else if (ev.t === 'error') throw new Error(ev.v);
-          else if (ev.t === 'done') { setConversationId(ev.conversationId); patch((m) => ({ ...m, id: ev.id ?? m.id, pending: false })); }
+          else if (ev.t === 'done') { if (live()) setConversationId(ev.conversationId); patch((m) => ({ ...m, id: ev.id ?? m.id, pending: false })); }
         }
       }
       loadConvs();
     } catch (e) {
-      setError((e as Error).message);
-      setMessages((all) => all.filter((m) => m.id !== aid || m.content));
+      if (live()) {
+        setError((e as Error).message);
+        setMessages((all) => all.filter((m) => m.id !== aid || m.content));
+      }
     } finally {
       setBusy(false);
     }
@@ -119,7 +144,7 @@ export function TutorChat() {
 
   const list = (
     <div className="space-y-1">
-      <button onClick={() => { setConversationId(null); setMessages([]); setDrawer(false); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5"><Plus className="size-4" />New conversation</button>
+      <button onClick={startNew} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5"><Plus className="size-4" />New conversation</button>
       {convs.map((c) => (
         <div key={c.id} className={cn('group flex items-center gap-1 rounded-xl', c.id === conversationId && 'bg-white/[0.06]')}>
           <button onClick={() => open(c.id)} className="min-w-0 flex-1 px-3 py-2 text-left">

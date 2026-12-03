@@ -69,10 +69,12 @@ export const DELETE = handler({ mutate: true, schema: DeleteBody }, async ({ use
     await recordAttempt(key);
     throw new ApiError(400, 'That password is incorrect.', 'bad_password');
   }
-  await destroySession();
+  // Delete first, then clear the cookie: if the delete fails the student stays signed in and can retry,
+  // instead of being signed out of an account that still exists.
   // Every user-owned table references users.id with ON DELETE CASCADE (sessions, progress, bookmarks,
   // flashcards, papers → questions/mark schemes, attempts → answers/marks/feedback, mistakes, activity,
   // AI usage, tutor messages), so deleting the user row removes all of their data in one statement.
   await db.delete(schema.users).where(eq(schema.users.id, user.id));
+  await destroySession(); // the session row is already gone via the cascade; this clears the cookie
   return json({ ok: true });
 });

@@ -18,6 +18,7 @@ test('another student cannot read or change my papers, attempts or tutor chats',
   expect((await p2.request.post('/api/attempts', { headers: h, data: { paperId } })).status()).toBe(404);
   expect((await p2.request.post(`/api/attempts/${attemptId}/mark`, { headers: h })).status()).toBe(404);
   expect((await p2.request.get('/api/exams/not-a-uuid')).status()).toBe(404);
+  expect((await p2.request.get('/api/tutor?c=' + '-'.repeat(36))).status()).toBe(404);
   await other.close();
 });
 

@@ -10,14 +10,19 @@ export const CATEGORY_LABEL: Record<string, string> = {
 export const TZ = 'Europe/London';
 export const dayKey = (d: Date, tz = TZ) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 
+/** The London calendar date `back` days before `now` (calendar days, so clock changes can't skip or repeat a day). */
+function londonDayBack(now: Date, back: number) {
+  const [y, m, d] = dayKey(now).split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d - back, 12)).toISOString().slice(0, 10);
+}
+
 /** Consecutive study days ending today (or yesterday, so a streak isn't lost before today's session). */
 export function streak(days: Set<string>, now = new Date()) {
+  let back = days.has(londonDayBack(now, 0)) ? 0 : 1;
   let n = 0;
-  const d = new Date(now);
-  if (!days.has(dayKey(d))) d.setUTCDate(d.getUTCDate() - 1);
-  while (days.has(dayKey(d))) {
+  while (days.has(londonDayBack(now, back))) {
     n++;
-    d.setUTCDate(d.getUTCDate() - 1);
+    back++;
   }
   return n;
 }
@@ -25,9 +30,7 @@ export function streak(days: Set<string>, now = new Date()) {
 export function lastNDays(n: number, counts: Map<string, number>, now = new Date()) {
   const out: { day: string; count: number }[] = [];
   for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(now);
-    d.setUTCDate(d.getUTCDate() - i);
-    const k = dayKey(d);
+    const k = londonDayBack(now, i);
     out.push({ day: k, count: counts.get(k) ?? 0 });
   }
   return out;

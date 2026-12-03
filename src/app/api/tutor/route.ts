@@ -2,7 +2,7 @@ import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type Anthropic from '@anthropic-ai/sdk';
 import { db, schema } from '@/lib/db';
-import { ApiError, handler, json } from '@/lib/api';
+import { ApiError, assertUuid, handler, json } from '@/lib/api';
 import { aiConfigured, fixtureMode } from '@/lib/ai/client';
 import { streamTutor, withSources, SOURCES_MARK, type TutorEvent } from '@/lib/ai/tutor';
 import { assertWithinLimit, recordUsage, addTokens, refundUsage } from '@/lib/usage';
@@ -16,7 +16,7 @@ const HISTORY = 20;
 export const GET = handler({}, async ({ user, req }) => {
   const c = new URL(req.url).searchParams.get('c');
   if (c) {
-    if (!/^[0-9a-f-]{36}$/i.test(c)) throw new ApiError(404, 'Not found.');
+    assertUuid(c);
     const rows = await db.select({ id: schema.tutorMessages.id, role: schema.tutorMessages.role, content: schema.tutorMessages.content, createdAt: schema.tutorMessages.createdAt })
       .from(schema.tutorMessages).where(and(eq(schema.tutorMessages.userId, user.id), eq(schema.tutorMessages.conversationId, c))).orderBy(asc(schema.tutorMessages.createdAt));
     return json({ messages: rows });
@@ -30,7 +30,7 @@ export const GET = handler({}, async ({ user, req }) => {
 
 export const DELETE = handler({ mutate: true }, async ({ user, req }) => {
   const c = new URL(req.url).searchParams.get('c') ?? '';
-  if (!/^[0-9a-f-]{36}$/i.test(c)) throw new ApiError(404, 'Not found.');
+  assertUuid(c);
   const gone = await db.delete(schema.tutorMessages).where(and(eq(schema.tutorMessages.userId, user.id), eq(schema.tutorMessages.conversationId, c))).returning({ id: schema.tutorMessages.id });
   if (!gone.length) throw new ApiError(404, 'Conversation not found.');
   return json({ ok: true });
@@ -67,9 +67,16 @@ export const POST = handler({ mutate: true, schema: Body }, async ({ user, body 
   const web = body.web && FEATURES.tutorWebSearch;
 
   const enc = new TextEncoder();
+  // If the student closes the tab mid-reply we keep going: the tokens are being spent either way, so the usage
+  // stays counted (no refund) and the full reply is saved to the conversation for when they come back.
+  let clientGone = false;
   const stream = new ReadableStream({
+    cancel() { clientGone = true; },
     async start(controller) {
-      const send = (e: TutorEvent) => controller.enqueue(enc.encode(JSON.stringify(e) + '\n'));
+      const send = (e: TutorEvent) => {
+        if (clientGone) return;
+        try { controller.enqueue(enc.encode(JSON.stringify(e) + '\n')); } catch { clientGone = true; }
+      };
       try {
         let text = '';
         let sources: { url: string; title: string }[] = [];
@@ -88,10 +95,11 @@ export const POST = handler({ mutate: true, schema: Body }, async ({ user, body 
         send({ t: 'done', id: row.id, conversationId });
       } catch (e) {
         console.error('[tutor]', e);
+        // Only a model/API failure reaches here (send never throws), so the student isn't charged for it.
         await refundUsage(usageId).catch(() => {});
         send({ t: 'error', v: 'The tutor could not reply just now. Please try again.' });
       } finally {
-        controller.close();
+        if (!clientGone) try { controller.close(); } catch { /* already closed */ }
       }
     },
   });

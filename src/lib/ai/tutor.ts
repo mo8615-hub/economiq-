@@ -87,8 +87,4 @@ export async function* streamTutor(opts: { history: Anthropic.Beta.BetaMessagePa
   return { text, sources: [...sources.entries()].map(([url, title]) => ({ url, title })), usage };
 }
 
-/** Sources are stored at the end of the assistant message in a fixed, parseable format. */
-export const SOURCES_MARK = '\n\n---\nSources:\n';
-export function withSources(text: string, sources: { url: string; title: string }[]) {
-  return sources.length ? `${text}${SOURCES_MARK}${sources.map((s) => `- ${s.title} | ${s.url}`).join('\n')}` : text;
-}
+export { SOURCES_MARK, withSources } from '@/lib/tutor-sources';

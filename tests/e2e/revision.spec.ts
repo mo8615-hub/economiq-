@@ -17,6 +17,15 @@ test('flashcards: rating is locked until the card is flipped; rating advances; s
   await expect(page.locator('#card-hint')).toContainText('Activate to reveal');
   expect(firstCode).toMatch(/^1\./); // "All topics" starts in specification order
 
+  // Digit shortcuts work even while the card button has focus (clicking the card focuses it).
+  const before = await progress.getAttribute('aria-valuenow');
+  const cardBtn = page.locator('button[aria-describedby="card-hint"]');
+  await expect(cardBtn).toHaveCount(1); // previous card has finished animating out
+  await cardBtn.click();
+  await expect(page.locator('#card-hint')).toContainText('Showing the answer');
+  await page.keyboard.press('3');
+  await expect(progress).not.toHaveAttribute('aria-valuenow', before!);
+
   await page.getByRole('button', { name: 'Theme 3' }).click();
   await expect(page.getByRole('button', { name: 'Theme 3' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.font-mono').filter({ hasText: /^\d\.\d\.\d+$/ }).first()).toHaveText(/^3\./);

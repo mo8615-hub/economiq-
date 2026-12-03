@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { PASSWORD, uniqueEmail, noHorizontalOverflow } from './helpers';
+import { PASSWORD, uniqueEmail, noHorizontalOverflow, resetSignupLimit } from './helpers';
 
 test('signed-out visitors are sent to login', async ({ page }) => {
   await page.goto('/home');
@@ -8,6 +8,7 @@ test('signed-out visitors are sent to login', async ({ page }) => {
 
 test('register, sign out and sign back in through the UI', async ({ page }) => {
   const email = uniqueEmail('auth');
+  await resetSignupLimit();
   await page.goto('/register');
   await noHorizontalOverflow(page);
   await page.getByLabel('Display name').fill('Jordan');
