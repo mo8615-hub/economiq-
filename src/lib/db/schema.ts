@@ -43,6 +43,16 @@ export const loginAttempts = pgTable('login_attempts', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index('login_attempts_key_idx').on(t.key, t.createdAt)]);
 
+/** One-time password reset links. Only the SHA-256 of the token is stored; the raw token exists only in the email. */
+export const passwordResets = pgTable('password_resets', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex('password_resets_token_idx').on(t.tokenHash), index('password_resets_user_idx').on(t.userId)]);
+
 /* ───────────────────────────── Specification ───────────────────────────── */
 
 export const topics = pgTable('topics', {

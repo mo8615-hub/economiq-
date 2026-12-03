@@ -16,8 +16,10 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Mo
 |---|---|---|
 | `DATABASE_URL` | **Yes** | PostgreSQL 14+ connection string (local Postgres, Neon, Supabase, Railway, RDS…). |
 | `ANTHROPIC_API_KEY` | For AI features | Paper generation, marking, handwriting OCR and the tutor. Get one at console.anthropic.com. **Never** prefix it with `NEXT_PUBLIC_`; it is only read on the server. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | For password reset | Sends "reset your password" emails via [Resend](https://resend.com) (free tier available). `EMAIL_FROM` must use a domain you have verified in Resend. |
+| `APP_URL` | For password reset in production | The site's public address, e.g. `https://economiq.example.com`. Emailed links are only ever built from this, never from the incoming request. |
 
-Without `ANTHROPIC_API_KEY` the app still works for revision notes, flashcards, diagrams, the checklist and accounts. AI features show a clear "not configured" message instead of pretending to work.
+Without the email settings, "Forgot your password?" explains that reset by email isn't set up yet. Without `ANTHROPIC_API_KEY` the app still works for revision notes, flashcards, diagrams, the checklist and accounts. AI features show a clear "not configured" message instead of pretending to work.
 
 Optional settings (free-launch limits and flags) are listed in `.env.example` and `src/config/features.ts`, e.g. `LIMIT_FREE_PAPERS_PER_DAY`, `LIMIT_FREE_MARKINGS_PER_DAY`, `LIMIT_FREE_TUTOR_PER_DAY`, `LIMIT_FREE_OCR_PER_DAY`, `FEATURE_TUTOR_WEB_SEARCH`. There are no payment gates.
 
@@ -42,6 +44,10 @@ npm run test:e2e                 # Playwright on iPhone 15 Pro + desktop Chrome
 End-to-end tests start (or reuse) a dev server in **fixture mode** (`AI_FIXTURES=1 E2E_TEST=1`): every AI response is a fixed sample clearly marked **TEST MODE**, so no API key is used or billed. Fixture mode requires both variables and must never be set in production. The suite needs `DATABASE_URL`, creates throwaway `e2e-…@example.com` students and deletes them when it finishes.
 
 Coverage includes sign-up/sign-in, every page rendering without errors or sideways scrolling, the full generate → sit → autosave → submit → mark → feedback → mistake-bank flow, the tutor, cross-account isolation (another student gets 404 for your papers, attempts and chats), mark schemes hidden until marking, CSRF (Origin) checks, 401s for signed-out API calls, httpOnly/SameSite session cookies, and that no secret keys appear in browser JavaScript.
+
+## Password reset
+
+Students request a link at `/forgot-password`. The link is single-use, expires after 30 minutes, and only its SHA-256 hash is stored. The token is carried in the URL fragment (`#token=…`) so it never reaches server logs or other sites. The response is identical whether or not the email has an account, requests are rate-limited per IP and per address, and demo accounts never receive links. Setting a new password signs out every device and signs in the current one. In end-to-end tests (`E2E_TEST=1`, non-production, no provider configured) emails are written to a local outbox file instead of being sent.
 
 ## How the AI parts work
 

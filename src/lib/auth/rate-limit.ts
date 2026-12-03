@@ -17,3 +17,9 @@ export async function recordAttempt(rawKey: string) {
 export async function clearAttempts(rawKey: string) {
   await db.delete(schema.loginAttempts).where(eq(schema.loginAttempts.key, hashKey(rawKey)));
 }
+
+/** Best-effort client IP for rate-limit keys (first X-Forwarded-For hop, as set by the hosting proxy). */
+export async function clientIp() {
+  const { headers } = await import('next/headers');
+  return (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+}

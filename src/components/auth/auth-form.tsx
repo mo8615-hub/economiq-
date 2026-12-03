@@ -73,6 +73,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             </label>
           </>
         )}
+        {mode === 'login' && <p className="-mt-1 text-right text-sm"><Link href="/forgot-password" className="text-ink-300 underline decoration-white/20 underline-offset-4 hover:text-white">Forgot your password?</Link></p>}
         {error && <Notice tone="error">{error}</Notice>}
         <Button type="submit" className="w-full" size="lg" loading={loading}>{mode === 'login' ? 'Sign in' : 'Create account'}</Button>
       </form>
@@ -83,7 +84,6 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           <>Already have an account? <Link href="/login" className="font-medium text-white underline underline-offset-4">Sign in</Link></>
         )}
       </p>
-      {mode === 'login' && <p className="mt-3 text-center text-xs text-ink-400">Password reset by email is not available yet. If you are locked out, contact support.</p>}
     </motion.div>
   );
 }

@@ -21,6 +21,7 @@ export default function Page() {
       </ul>
       <h2>AI processing</h2>
       <p>To generate papers, mark answers, read handwriting and answer tutor questions, the relevant text or images are sent to Anthropic&apos;s Claude API. Do not include personal information in your answers or uploads.</p>
+      <p>If you ask to reset your password, your email address and a one-time link are sent to our email delivery provider (Resend) solely to deliver that email. The link expires after 30 minutes and only a scrambled (hashed) copy of it is stored.</p>
       <h2>Your rights</h2>
       <ul>
         <li>Download all your data as JSON from Profile → Export my data.</li>

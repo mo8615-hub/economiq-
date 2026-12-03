@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { createHash } from 'node:crypto';
 
 // The app rate-limits sign-ups per IP. The suite signs up many throwaway students from this machine, so before each
-// sign-up it clears ONLY the loopback sign-up counters (keys like "register:127.0.0.1", stored as SHA-256), never
+// sign-up it clears ONLY the loopback per-IP counters (keys like "register:127.0.0.1", stored as SHA-256), never
 // other rows.
 // Guard: refuses to run against a non-local database unless E2E_ALLOW_REMOTE_DB=1.
 const DB_URL = process.env.DATABASE_URL ?? 'postgres://economiq:economiq_dev_pw@localhost:5432/economiq';
@@ -12,7 +12,9 @@ if (!['localhost', '127.0.0.1', '::1'].includes(host) && process.env.E2E_ALLOW_R
   throw new Error(`E2E tests create and delete users; refusing to run against non-local database host "${host}". Set E2E_ALLOW_REMOTE_DB=1 to override.`);
 }
 const sql = postgres(DB_URL, { max: 1 });
-const LOCAL_SIGNUP_KEYS = ['127.0.0.1', '::1', '::ffff:127.0.0.1', 'local'].map((ip) => createHash('sha256').update(`register:${ip}`).digest('hex'));
+const LOOPBACK = ['127.0.0.1', '::1', '::ffff:127.0.0.1', 'local'];
+// Per-IP auth limits the suite hits from this machine: sign-ups and password reset requests/uses.
+const LOCAL_SIGNUP_KEYS = LOOPBACK.flatMap((ip) => ['register', 'reset-ip', 'reset-use'].map((k) => createHash('sha256').update(`${k}:${ip}`).digest('hex')));
 export async function resetSignupLimit() { await sql`delete from login_attempts where key in ${sql(LOCAL_SIGNUP_KEYS)}`; }
 
 export const PASSWORD = 'economics123';

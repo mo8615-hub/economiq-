@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { signUp, noHorizontalOverflow } from './helpers';
 
-const PUBLIC = ['/', '/login', '/register', '/privacy', '/terms'];
+const PUBLIC = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/privacy', '/terms'];
 const APP = ['/home', '/revision', '/revision/1-2-3', '/revision/flashcards', '/revision/diagrams', '/revision/diagrams/supply-demand', '/exams', '/exams/new', '/progress', '/progress/mistakes', '/tutor', '/profile'];
 
 test('public and signed-in pages render without errors or sideways scrolling', async ({ page }) => {

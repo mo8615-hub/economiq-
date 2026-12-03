@@ -8,6 +8,13 @@
       "when": 1796235569410,
       "tag": "0000_majestic_bill_hollister",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796294806253,
+      "tag": "0001_password_resets",
+      "breakpoints": true
     }
   ]
 }
