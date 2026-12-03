@@ -36,7 +36,7 @@ test('state-changing requests need a same-site Origin; APIs need a session', asy
   const forged = await page.request.post('/api/exams', { headers: { Origin: 'https://evil.example' }, data: { kind: 'paper1' } });
   expect(forged.status()).toBe(403);
   const anon = await pwRequest.newContext({ baseURL });
-  for (const url of ['/api/exams', '/api/progress/overview', '/api/mistakes', '/api/tutor', '/api/account']) expect((await anon.get(url)).status(), url).toBe(401);
+  for (const url of ['/api/exams', '/api/progress/overview', '/api/mistakes', '/api/tutor', '/api/account', '/api/export/obsidian']) expect((await anon.get(url)).status(), url).toBe(401);
   await anon.dispose();
 });
 

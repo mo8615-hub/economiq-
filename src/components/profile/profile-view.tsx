@@ -10,6 +10,7 @@ import { UsageCard } from './usage-card';
 import { PreferencesForm, applyLocalPreferences } from './preferences-form';
 import { SecurityCard } from './security-card';
 import { DataCard } from './data-card';
+import { ObsidianCard } from './obsidian-card';
 import { DangerZone } from './danger-zone';
 
 const fade = (i: number) => ({ initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] as const } });
@@ -65,6 +66,7 @@ export function ProfileView() {
       <motion.div {...fade(2)}><PreferencesForm data={data} onSaved={setData} /></motion.div>
       <motion.div {...fade(3)}><SecurityCard isDemo={profile.isDemo} /></motion.div>
       <motion.div {...fade(4)}><DataCard counts={data.counts} /></motion.div>
+      <motion.div {...fade(4)}><ObsidianCard /></motion.div>
       <motion.div {...fade(5)}><DangerZone isDemo={profile.isDemo} /></motion.div>
     </div>
   );
