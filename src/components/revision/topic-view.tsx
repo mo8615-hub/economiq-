@@ -13,6 +13,8 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Rich } from '@/components/ui/rich';
 import { DiagramPlayer } from '@/components/diagrams/diagram-player';
 import { rovingKeyDown, rovingTabIndex } from '@/lib/a11y';
+import { useLevel } from '@/lib/level-store';
+import { useUser } from '@/components/shell/user-context';
 
 const TABS = [
   { id: 'knowledge', label: 'Knowledge', icon: BookOpen },
@@ -31,14 +33,13 @@ const LEVELS: { id: Level; label: string }[] = [
 
 export function TopicView({ topic, content, diagrams, prev, next }: { topic: TopicRef; content: TopicContent; diagrams: DiagramSpec[]; prev?: TopicRef; next?: TopicRef }) {
   const [tab, setTab] = useState<Tab>('knowledge');
-  const [level, setLevel] = useState<Level>('standard');
+  const user = useUser();
+  const [level, chooseLevel] = useLevel(user.preferences?.revisionLevel ?? user.preferences?.explanationLevel ?? 'standard');
   const [status, setStatus] = useState<string | null>(null);
   const [bookmarked, setBookmarked] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem('eq-level') as Level | null;
-    if (saved && ['simple', 'standard', 'advanced'].includes(saved)) setLevel(saved);
     api<{ progress: { status: string }[]; bookmarks: string[] }>(`/api/progress/topic?code=${topic.code}`).then((d) => {
       setStatus(d.progress[0]?.status ?? null);
       setBookmarked(d.bookmarks.includes(topic.code));
@@ -49,7 +50,6 @@ export function TopicView({ topic, content, diagrams, prev, next }: { topic: Top
     api('/api/progress/topic', { method: 'POST', json: { topicCode: topic.code, sectionViewed: tab } }).catch(() => {});
   }, [tab, topic.code]);
 
-  const chooseLevel = (l: Level) => { setLevel(l); localStorage.setItem('eq-level', l); };
   const rate = async (s: 'learning' | 'revised' | 'confident') => {
     setStatus(s);
     await api('/api/progress/topic', { method: 'POST', json: { topicCode: topic.code, status: s } }).catch(() => {});

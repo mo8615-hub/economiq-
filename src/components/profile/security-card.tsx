@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Check, Eye, EyeOff, KeyRound, LogOut, MonitorSmartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Notice, inputCls } from '@/components/ui/primitives';
-import { api } from '@/lib/fetcher';
+import { api, hardNavigate } from '@/lib/fetcher';
 import { cn } from '@/lib/utils';
 import { Section } from './section';
 
@@ -51,7 +51,7 @@ export function SecurityCard({ isDemo }: { isDemo: boolean }) {
     try {
       if (all) await api('/api/account/sessions', { method: 'POST', json: { all: true } });
       else await api('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/login';
+      hardNavigate('/login');
     } catch (err) {
       setSignOutError((err as Error).message);
       setSigningOut(null);

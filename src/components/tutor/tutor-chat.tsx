@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUp, Globe, History, Loader2, Plus, Sparkles, Trash2, X, ExternalLink, BookOpen } from 'lucide-react';
-import { api } from '@/lib/fetcher';
+import { api, hardNavigate } from '@/lib/fetcher';
 import { SPEC_THEMES } from '@/content/spec';
 import { Notice } from '@/components/ui/primitives';
 import { Rich } from '@/components/ui/rich';
@@ -86,7 +86,7 @@ export function TutorChat() {
       const res = await fetch('/api/tutor', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ conversationId, message: msg, web, topicCode: messages.length ? undefined : topicCode }) });
       if (!res.ok || !res.body) {
         const d = await res.json().catch(() => ({}));
-        if (res.status === 401) window.location.href = '/login';
+        if (res.status === 401) hardNavigate('/login');
         throw new Error(d.error ?? `Request failed (${res.status})`);
       }
       const reader = res.body.getReader();
@@ -152,7 +152,7 @@ export function TutorChat() {
             <div className="flex flex-col items-center pt-6 text-center">
               <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-400 shadow-[0_10px_40px_-10px_rgba(124,92,255,.7)]"><Sparkles className="size-6 text-white" /></motion.div>
               <h2 className="mt-4 text-xl font-semibold text-white">Ask anything about 9EC0 economics</h2>
-              <p className="mt-1 max-w-md text-sm text-ink-300">Clear explanations with theory, evidence and illustrative examples kept separate. I won't make up statistics or sources.</p>
+              <p className="mt-1 max-w-md text-sm text-ink-300">Clear explanations with theory, evidence and illustrative examples kept separate. I won&apos;t make up statistics or sources.</p>
               <div className="mt-6 grid w-full max-w-xl gap-2 sm:grid-cols-2">
                 {STARTERS.map((s) => <button key={s} onClick={() => send(s)} disabled={!meta?.configured} className="rounded-2xl border border-white/10 bg-white/[0.02] p-3 text-left text-sm text-ink-200 transition hover:border-white/20 hover:bg-white/[0.04] disabled:opacity-50">{s}</button>)}
               </div>

@@ -7,7 +7,7 @@ import { RotateCcw, Sparkles, Layers } from 'lucide-react';
 import { api } from '@/lib/fetcher';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Badge, Card, EmptyState, Notice, Progress, Skeleton } from '@/components/ui/primitives';
+import { Badge, EmptyState, Notice, Progress, Skeleton } from '@/components/ui/primitives';
 import { SPEC_THEMES } from '@/content/spec';
 
 type CardT = { id: string; front: string; back: string; topicCode: string; topicTitle: string; isNew: boolean };
@@ -30,21 +30,24 @@ export function FlashcardTrainer() {
   const [error, setError] = useState<string | null>(null);
   const refocus = useRef(false);
 
-  const load = useCallback(async () => {
+  const [reloadKey, setReloadKey] = useState(0);
+  /** Resets the session; called from event handlers so the effect below only fetches. */
+  const restart = useCallback((next?: { topic?: string; theme?: string }) => {
     setQueue(null);
     setI(0);
     setFlipped(false);
+    setError(null);
+    if (next) setScope(next);
+    else setReloadKey((k) => k + 1);
+  }, []);
+  useEffect(() => {
+    let alive = true; // ignore responses for a scope the student has already left
     const qs = new URLSearchParams({ ...(scope.topic ? { topic: scope.topic } : {}), ...(scope.theme ? { theme: scope.theme } : {}) });
-    try {
-      const d = await api<{ queue: CardT[]; stats: Stats }>(`/api/flashcards?${qs}`);
-      setQueue(d.queue);
-      setStats(d.stats);
-    } catch (e) {
-      setError((e as Error).message);
-      setQueue([]);
-    }
-  }, [scope]);
-  useEffect(() => { load(); }, [load]);
+    api<{ queue: CardT[]; stats: Stats }>(`/api/flashcards?${qs}`)
+      .then((d) => { if (alive) { setQueue(d.queue); setStats(d.stats); } })
+      .catch((e) => { if (alive) { setError((e as Error).message); setQueue([]); } });
+    return () => { alive = false; };
+  }, [scope, reloadKey]);
 
   const card = queue?.[i];
   const grade = async (g: 0 | 1 | 2 | 3) => {
@@ -76,8 +79,8 @@ export function FlashcardTrainer() {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-        <ScopeChip active={!scope.topic && !scope.theme} onClick={() => setScope({})}>All topics</ScopeChip>
-        {SPEC_THEMES.map((t) => <ScopeChip key={t.id} active={scope.theme === String(t.id)} onClick={() => setScope({ theme: String(t.id) })}>Theme {t.id}</ScopeChip>)}
+        <ScopeChip active={!scope.topic && !scope.theme} onClick={() => restart({})}>All topics</ScopeChip>
+        {SPEC_THEMES.map((t) => <ScopeChip key={t.id} active={scope.theme === String(t.id)} onClick={() => restart({ theme: String(t.id) })}>Theme {t.id}</ScopeChip>)}
         {scope.topic && <ScopeChip active onClick={() => {}}>Topic {scope.topic}</ScopeChip>}
       </div>
       {stats && (
@@ -92,7 +95,7 @@ export function FlashcardTrainer() {
         <Skeleton className="h-80" />
       ) : !card ? (
         reviewed > 0 ? (
-          <EmptyState icon={<Sparkles className="size-5" />} title={`Session complete — ${reviewed} review${reviewed === 1 ? '' : 's'}`} action={<Button variant="secondary" onClick={() => { setReviewed(0); load(); }}><RotateCcw className="size-4" /> Load more</Button>}>
+          <EmptyState icon={<Sparkles className="size-5" />} title={`Session complete — ${reviewed} review${reviewed === 1 ? '' : 's'}`} action={<Button variant="secondary" onClick={() => { setReviewed(0); restart(); }}><RotateCcw className="size-4" /> Load more</Button>}>
             Spaced repetition will bring cards back just before you are likely to forget them.
           </EmptyState>
         ) : (

@@ -20,6 +20,7 @@ export async function signUp(page: Page, tag = 'u', displayName = 'Alex Tester')
   return { email, origin: base };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose JSON in tests
 export async function json<T = any>(r: Awaited<ReturnType<APIRequestContext['get']>>): Promise<T> {
   return r.json() as Promise<T>;
 }

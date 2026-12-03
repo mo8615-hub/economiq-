@@ -19,13 +19,15 @@ export function ProfileView() {
   const [data, setData] = useState<AccountData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const load = () => {
-    setError(null);
+  const [attempt, setAttempt] = useState(0);
+  const load = () => { setError(null); setAttempt((n) => n + 1); };
+  useEffect(() => {
+    let alive = true;
     api<AccountData>('/api/account')
-      .then((d) => { setData(d); applyLocalPreferences(d.preferences); })
-      .catch((e) => setError((e as Error).message));
-  };
-  useEffect(load, []);
+      .then((d) => { if (alive) { setData(d); applyLocalPreferences(d.preferences); } })
+      .catch((e) => { if (alive) setError((e as Error).message); });
+    return () => { alive = false; };
+  }, [attempt]);
 
   if (!data) {
     if (error) return <div className="mx-auto max-w-3xl"><Notice tone="error" title="Couldn’t load your profile">{error}<div className="mt-3"><Button size="sm" variant="secondary" onClick={load}>Try again</Button></div></Notice></div>;

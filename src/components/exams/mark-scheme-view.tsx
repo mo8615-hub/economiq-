@@ -41,8 +41,8 @@ export function MarkSchemeView({ id }: { id: string }) {
       {!revealed ? (
         <div className="card mt-6 flex flex-col items-center p-8 text-center">
           <EyeOff className="size-8 text-ink-400" />
-          <p className="mt-3 font-medium text-white">Haven't sat this paper yet?</p>
-          <p className="mt-1 max-w-sm text-sm text-ink-300">Looking at the mark scheme first makes the practice much less useful. You'll get it question by question with your feedback after marking.</p>
+          <p className="mt-3 font-medium text-white">Haven&apos;t sat this paper yet?</p>
+          <p className="mt-1 max-w-sm text-sm text-ink-300">Looking at the mark scheme first makes the practice much less useful. You&apos;ll get it question by question with your feedback after marking.</p>
           <Button className="mt-5" variant="secondary" onClick={reveal}><Eye className="size-4" /> Show mark scheme anyway</Button>
         </div>
       ) : error ? (

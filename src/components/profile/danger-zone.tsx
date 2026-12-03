@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Notice, inputCls } from '@/components/ui/primitives';
-import { api } from '@/lib/fetcher';
+import { api, hardNavigate } from '@/lib/fetcher';
 import { Section } from './section';
 import { useModal } from '@/lib/a11y';
 
@@ -50,7 +50,7 @@ function DeleteDialog({ onClose }: { onClose: () => void }) {
     try {
       await api('/api/account', { method: 'DELETE', json: { password, confirm: 'DELETE' } });
       try { localStorage.removeItem('eq-level'); localStorage.removeItem('eq-reduced-motion'); } catch { /* ignore */ }
-      window.location.href = '/';
+      hardNavigate('/');
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

@@ -33,11 +33,12 @@ export function AttemptView({ id }: { id: string }) {
   const [confirm, setConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [now, setNow] = useState<number | null>(null);
-  const offset = useRef(0);
+  // Server clock minus device clock, so the timer is right even if the device clock is wrong.
+  const [offset, setOffset] = useState(0);
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const dirty = useRef<Set<string>>(new Set());
   const draftsRef = useRef(drafts);
-  draftsRef.current = drafts;
+  useEffect(() => { draftsRef.current = drafts; }, [drafts]);
   const backupKey = `eq-attempt-${id}`;
   const sheetRef = useModal(sheet, () => setSheet(false));
   const confirmRef = useModal(confirm, () => { if (!submitting) setConfirm(false); });
@@ -49,7 +50,7 @@ export function AttemptView({ id }: { id: string }) {
           router.replace(`/exams/attempt/${id}/results`);
           return;
         }
-        offset.current = new Date(d.serverNow).getTime() - Date.now();
+        setOffset(new Date(d.serverNow).getTime() - Date.now());
         const init: Record<string, Draft> = {};
         for (const a of d.answers) init[a.questionId] = { text: a.text, selectedOption: a.selectedOption, source: a.source };
         // Restore any local backup that is newer than the server copy (e.g. after losing signal).
@@ -126,11 +127,11 @@ export function AttemptView({ id }: { id: string }) {
     return () => clearInterval(t);
   }, [data?.attempt.timed]);
 
-  const questions = data?.questions ?? [];
+  const questions = useMemo(() => data?.questions ?? [], [data?.questions]);
   const q = questions[idx];
   const section = data?.paper.content.sections.find((s) => s.id === q?.section);
   const remainingMs = data?.attempt.timed && data.attempt.timeLimitMinutes && now !== null
-    ? new Date(data.attempt.startedAt).getTime() + data.attempt.timeLimitMinutes * 60000 - (now + offset.current)
+    ? new Date(data.attempt.startedAt).getTime() + data.attempt.timeLimitMinutes * 60000 - (now + offset)
     : null;
   const required = useMemo(() => questions.filter((x) => !x.choiceGroup || choices[x.choiceGroup] === x.id), [questions, choices]);
   const answered = (x: Question) => { const d = drafts[x.id]; return !!d && (x.content.options ? !!d.selectedOption : d.text.trim().length > 0); };
@@ -244,7 +245,7 @@ export function AttemptView({ id }: { id: string }) {
                       {groupSiblings.map((g) => (
                         <button key={g.id} onClick={() => { choose(q.choiceGroup!, g.id); setIdx(questions.indexOf(g)); }}
                           className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm ring-1', choices[q.choiceGroup!] === g.id ? 'bg-amber-400 text-ink-950 ring-amber-400' : 'text-ink-200 ring-white/15')}>
-                          {choices[q.choiceGroup!] === g.id && <Check className="size-3.5" />}I'll answer {g.number}
+                          {choices[q.choiceGroup!] === g.id && <Check className="size-3.5" />}I&apos;ll answer {g.number}
                         </button>
                       ))}
                     </div>
@@ -332,8 +333,8 @@ export function AttemptView({ id }: { id: string }) {
             <button className="absolute inset-0 bg-black/60" aria-label="Cancel" tabIndex={-1} onClick={() => !submitting && setConfirm(false)} />
             <motion.div ref={confirmRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-labelledby="submit-title" aria-describedby="submit-desc" initial={{ y: 30, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30 }} className="card pb-safe relative w-full max-w-md !bg-ink-900 p-6 shadow-2xl">
               <h2 id="submit-title" className="text-lg font-semibold text-white">Submit for marking?</h2>
-              <p id="submit-desc" className="mt-1 text-sm text-ink-300">You won't be able to change your answers afterwards.</p>
-              {unchosenGroups.length > 0 && <Notice tone="warn" className="mt-4">You haven't chosen which optional essay to answer.</Notice>}
+              <p id="submit-desc" className="mt-1 text-sm text-ink-300">You won&apos;t be able to change your answers afterwards.</p>
+              {unchosenGroups.length > 0 && <Notice tone="warn" className="mt-4">You haven&apos;t chosen which optional essay to answer.</Notice>}
               {unanswered.length > 0 ? (
                 <div className="mt-4 rounded-xl bg-amber-400/5 p-3 text-sm text-amber-300 ring-1 ring-inset ring-amber-400/20">
                   <p className="flex items-center gap-2"><AlertTriangle className="size-4" />{unanswered.length} unanswered: {unanswered.map((x) => x.number).join(', ')}</p>

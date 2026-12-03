@@ -1,22 +1,21 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { motion } from 'motion/react';
 import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Notice, inputCls } from '@/components/ui/primitives';
+
+const noSubscribe = () => () => {};
 
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [show, setShow] = useState(false);
-  const [years, setYears] = useState<number[]>([]);
-  useEffect(() => {
-    const y = new Date().getFullYear();
-    setYears([y, y + 1, y + 2]);
-  }, []);
+  const thisYear = useSyncExternalStore(noSubscribe, () => new Date().getFullYear(), () => null);
+  const years = thisYear ? [thisYear, thisYear + 1, thisYear + 2] : [];
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

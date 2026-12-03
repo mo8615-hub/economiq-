@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, RotateCcw, Target } from 'lucide-react';
@@ -20,15 +20,19 @@ export function MistakeBank() {
   const router = useRouter();
   const category = sp.get('category') ?? 'all';
   const state = sp.get('state') === 'resolved' ? 'resolved' : 'open';
-  const [items, setItems] = useState<Mistake[] | null>(null);
+  const [loaded, setLoaded] = useState<{ state: string; items: Mistake[] } | null>(null);
+  const items = loaded?.state === state ? loaded.items : null;
+  const setItems = (fn: (cur: Mistake[] | null) => Mistake[] | null) => setLoaded((l) => (l ? { ...l, items: fn(l.items) ?? [] } : l));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
 
-  const load = useCallback(() => {
-    setItems(null);
-    api<{ mistakes: Mistake[] }>(`/api/mistakes?state=${state}`).then((d) => setItems(d.mistakes)).catch((e) => setError(e.message));
+  useEffect(() => {
+    let alive = true;
+    api<{ mistakes: Mistake[] }>(`/api/mistakes?state=${state}`)
+      .then((d) => { if (alive) setLoaded({ state, items: d.mistakes }); })
+      .catch((e) => { if (alive) setError(e.message); });
+    return () => { alive = false; };
   }, [state]);
-  useEffect(load, [load]);
 
   const setParam = (k: string, v: string | null) => {
     const p = new URLSearchParams(sp);

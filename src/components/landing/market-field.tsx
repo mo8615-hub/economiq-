@@ -70,15 +70,16 @@ function Ribbons({ count }: { count: number }) {
     const pos = new Float32Array(count * 3);
     const seed = new Float32Array(count);
     const curve = new Float32Array(count);
+    const rand = mulberry32(0x9ec0); // seeded: same field every render, keeps render pure
     for (let i = 0; i < count; i++) {
-      const r = Math.random();
+      const r = rand();
       const kind = r < 0.42 ? 0 : r < 0.84 ? 1 : 2;
-      const x = (Math.random() * 2 - 1) * 4.2;
-      const spread = (Math.random() - 0.5) * (kind === 2 ? 5 : 0.55);
+      const x = (rand() * 2 - 1) * 4.2;
+      const spread = (rand() - 0.5) * (kind === 2 ? 5 : 0.55);
       // Demand slopes down, supply slopes up, dust fills the field.
       const y = kind === 0 ? -0.55 * x + spread * 0.6 : kind === 1 ? 0.55 * x + spread * 0.6 : spread;
-      pos.set([x, y, (Math.random() - 0.5) * (kind === 2 ? 3 : 0.7)], i * 3);
-      seed[i] = Math.random();
+      pos.set([x, y, (rand() - 0.5) * (kind === 2 ? 3 : 0.7)], i * 3);
+      seed[i] = rand();
       curve[i] = kind;
     }
     const g = new THREE.BufferGeometry();
@@ -125,4 +126,16 @@ export default function MarketField({ active = true }: { active?: boolean }) {
       <Ribbons count={small ? 5000 : 11000} />
     </Canvas>
   );
+}
+
+/** Small deterministic PRNG (mulberry32). */
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }

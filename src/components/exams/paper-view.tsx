@@ -70,7 +70,7 @@ export function PaperView({ id }: { id: string }) {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-center text-xs text-ink-400">This usually takes 2–5 minutes. You can leave this page; the paper will appear in your library when it's ready.</p>
+          <p className="mt-6 text-center text-xs text-ink-400">This usually takes 2–5 minutes. You can leave this page; the paper will appear in your library when it&apos;s ready.</p>
         </div>
       </div>
     );
@@ -80,7 +80,7 @@ export function PaperView({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-xl py-6">
         <BackLink />
-        <Notice tone="error" title="This paper couldn't be generated">{paper.error ?? 'Something went wrong.'} It hasn't counted towards your daily limit.</Notice>
+        <Notice tone="error" title="This paper couldn't be generated">{paper.error ?? 'Something went wrong.'} It hasn&apos;t counted towards your daily limit.</Notice>
         <ButtonLink href="/exams/new" className="mt-4">Try again</ButtonLink>
       </div>
     );

@@ -66,7 +66,7 @@ export function HandwritingUpload({ attemptId, questions, onText }: { attemptId:
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 id="ocr-title" className="text-lg font-semibold text-white">Check your transcription</h2>
-                  <p className="mt-1 text-sm text-ink-300">Correct anything misread before it's used. It is marked exactly as it appears here. Your photos are not stored.</p>
+                  <p className="mt-1 text-sm text-ink-300">Correct anything misread before it&apos;s used. It is marked exactly as it appears here. Your photos are not stored.</p>
                 </div>
                 <button onClick={() => setReview(null)} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-full text-ink-300 hover:bg-white/5"><X className="size-5" /></button>
               </div>
