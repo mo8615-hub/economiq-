@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["lhr1"],
+  "functions": {
+    "src/app/api/exams/route.ts": { "maxDuration": 300 },
+    "src/app/api/attempts/*/mark/route.ts": { "maxDuration": 300 },
+    "src/app/api/attempts/*/ocr/route.ts": { "maxDuration": 120 },
+    "src/app/api/tutor/route.ts": { "maxDuration": 300 }
+  }
+}

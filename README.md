@@ -32,7 +32,16 @@ npx drizzle-kit migrate          # creates the tables
 npm run dev                      # http://localhost:3000
 ```
 
-Production: `npm run build && npm start`. Deploys to any Node host (Vercel, Railway, Fly, Render). Set the two variables in the host's environment settings, run `npx drizzle-kit migrate` against the production database once, and serve over HTTPS (session cookies are `Secure` in production).
+### Deploy on Vercel + Neon
+
+1. Import the GitHub repo in Vercel (framework: Next.js, no settings to change) and deploy.
+2. In the Vercel project: **Storage → Create Database → Neon**, region **London (eu-west-2)**, connect it to all environments. This adds `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct).
+3. Add `ANTHROPIC_API_KEY`, and `APP_URL` = your production address, under **Settings → Environment Variables**.
+4. Redeploy. Production builds run `scripts/vercel-build.sh`, which applies database migrations (over the direct connection) and then builds; preview builds never touch the database. A failed migration fails the deploy, so a broken version never goes live.
+
+`vercel.json` runs functions in London (`lhr1`, next to the database) and gives the AI routes up to 5 minutes.
+
+Other hosts: Production: `npm run build && npm start`. Deploys to any Node host (Vercel, Railway, Fly, Render). Set the two variables in the host's environment settings, run `npx drizzle-kit migrate` against the production database once, and serve over HTTPS (session cookies are `Secure` in production).
 
 ## Tests
 
