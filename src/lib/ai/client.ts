@@ -3,8 +3,12 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import type { z } from 'zod';
 
-/** Model used for every AI feature. Override with ECONOMIQ_MODEL if needed. */
-export const MODEL = process.env.ECONOMIQ_MODEL ?? 'claude-opus-5-5';
+import { modelFor, supportsServerFallback, type AiFeature } from './models';
+
+/** Request fields for server-side refusal fallbacks, only on models that support them. */
+export function fallbackFields(model: string) {
+  return supportsServerFallback(model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {};
+}
 
 /**
  * Test-only fixture mode: exercises the full pipeline (validation, storage, UI) without calling the API.
@@ -34,17 +38,18 @@ export type Usage = { inputTokens: number; outputTokens: number };
  * against the Zod schema. Throws AiOutputError on refusal, truncation or schema mismatch.
  */
 export async function structured<S extends z.ZodType>(opts: {
+  feature: AiFeature;
   schema: S;
   system: string;
   content: Anthropic.Beta.BetaContentBlockParam[] | string;
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
 }): Promise<{ data: z.infer<S>; usage: Usage }> {
+  const model = modelFor(opts.feature);
   const res = await getClient().beta.messages.parse({
-    model: MODEL,
+    model,
     max_tokens: opts.maxTokens ?? 16000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
+    ...fallbackFields(model),
     system: opts.system,
     messages: [{ role: 'user', content: opts.content }],
     output_config: { effort: opts.effort ?? 'medium', format: betaZodOutputFormat(opts.schema) },

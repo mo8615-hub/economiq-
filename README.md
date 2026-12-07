@@ -16,6 +16,7 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Mo
 |---|---|---|
 | `DATABASE_URL` | **Yes** | PostgreSQL 14+ connection string (local Postgres, Neon, Supabase, Railway, RDS…). |
 | `ANTHROPIC_API_KEY` | For AI features | Paper generation, marking, handwriting OCR and the tutor. Get one at console.anthropic.com. **Never** prefix it with `NEXT_PUBLIC_`; it is only read on the server. |
+| `ECONOMIQ_MODEL` | Optional | Which Claude model the AI uses: `haiku` (default, cheapest), `sonnet` or `opus`. Set `ECONOMIQ_MODEL_EXAMS`, `_MARKING`, `_OCR` or `_TUTOR` to choose per feature. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | For password reset | Sends "reset your password" emails via [Resend](https://resend.com) (free tier available). `EMAIL_FROM` must use a domain you have verified in Resend. |
 | `APP_URL` | For password reset in production | The site's public address, e.g. `https://economiq.example.com`. Emailed links are only ever built from this, never from the incoming request. |
 

@@ -129,7 +129,7 @@ export async function runMarking(attemptId: string, usageId?: string) {
         raw = fixtureMark(q.marks, text);
       } else {
         const extracts = allExtracts.filter((e) => (q.content.extractRefs ?? []).includes(e.id));
-        const r = await structured({ schema: MarkResultSchema, system: markingSystem(), content: markPrompt(q, scheme, extracts, text), effort: q.marks >= 12 ? 'high' : 'medium', maxTokens: 10000 });
+        const r = await structured({ feature: 'marking', schema: MarkResultSchema, system: markingSystem(), content: markPrompt(q, scheme, extracts, text), effort: q.marks >= 12 ? 'high' : 'medium', maxTokens: 10000 });
         usage.inputTokens += r.usage.inputTokens;
         usage.outputTokens += r.usage.outputTokens;
         raw = r.data;

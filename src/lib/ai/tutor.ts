@@ -1,6 +1,7 @@
 import 'server-only';
 import type Anthropic from '@anthropic-ai/sdk';
-import { MODEL, getClient } from './client';
+import { fallbackFields, getClient } from './client';
+import { modelFor, webSearchToolType } from './models';
 
 /** Official and research sources the tutor may search. Nothing else is reachable. */
 export const TUTOR_SEARCH_DOMAINS = [
@@ -46,16 +47,16 @@ export async function* streamTutor(opts: { history: Anthropic.Beta.BetaMessagePa
   const sources = new Map<string, string>();
   let text = '';
   const usage = { inputTokens: 0, outputTokens: 0 };
+  const model = modelFor('tutor');
 
   for (let round = 0; round < 3; round++) {
     const stream = client.beta.messages.stream({
-      model: MODEL,
+      model,
       max_tokens: 16000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      ...fallbackFields(model),
       // Stable system prompt first so it is cached across turns and students.
       system: [{ type: 'text', text: TUTOR_SYSTEM, cache_control: { type: 'ephemeral' } }],
-      ...(opts.web ? { tools: [{ type: 'web_search_20260209', name: 'web_search', allowed_domains: TUTOR_SEARCH_DOMAINS, max_uses: 3, user_location: { type: 'approximate', country: 'GB' } }] } : {}),
+      ...(opts.web ? { tools: [{ type: webSearchToolType(model), name: 'web_search', allowed_domains: TUTOR_SEARCH_DOMAINS, max_uses: 3, user_location: { type: 'approximate', country: 'GB' } }] } : {}),
       output_config: { effort: 'medium' },
       messages,
     });

@@ -62,7 +62,7 @@ export const POST = handler<unknown, { id: string }>({ mutate: true }, async ({ 
       type: 'text',
       text: `Expected question number(s) on these pages: ${qs.map((q) => `${q.number} ("${q.content.stem.slice(0, 160)}")`).join('; ')}. Transcribe the student's answers.`,
     });
-    const { data, usage } = await structured({ schema: OcrSchema, system: OCR_SYSTEM, content: blocks, effort: 'low', maxTokens: 12000 });
+    const { data, usage } = await structured({ feature: 'ocr', schema: OcrSchema, system: OCR_SYSTEM, content: blocks, effort: 'low', maxTokens: 12000 });
     await addTokens(usageId, usage);
     return json({ result: data, questions: qs.map((q) => ({ id: q.id, number: q.number })), testMode: false });
   } catch (e) {

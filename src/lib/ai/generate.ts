@@ -124,7 +124,7 @@ async function generateSection(opts: {
   let lastProblem = '';
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     await opts.onStage(attempt === 1 ? `Writing ${opts.plan.title}` : `Rewriting ${opts.plan.title} (attempt ${attempt})`);
-    const gen = await structured({
+    const gen = await structured({ feature: 'exams',
       schema: GeneratedSectionSchema,
       system: EXAMINER_SYSTEM,
       content: sectionPrompt({
@@ -152,7 +152,7 @@ async function generateSection(opts: {
     }
 
     await opts.onStage(`Checking ${opts.plan.title}: maths, data and mark scheme`);
-    const rev = await structured({
+    const rev = await structured({ feature: 'exams',
       schema: ReviewSchema,
       system: REVIEW_SYSTEM,
       content: `Blueprint:\n${JSON.stringify(opts.plan.slots.map((s) => ({ number: s.number, marks: s.marks, type: s.type, commandWord: s.commandWord })))}\n\nAllowed topic codes: ${opts.allowedTopics.join(', ')}\n\nDraft section JSON:\n${JSON.stringify(checked.section)}`,
