@@ -2,6 +2,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 import { ApiError, assertUuid, handler, json } from '@/lib/api';
 import { ownedAttempt, paperQuestions } from '@/lib/exams/queries';
 import { aiConfigured, fixtureMode, structured } from '@/lib/ai/client';
+import { aiProvider } from '@/lib/ai/models';
 import { OcrSchema } from '@/lib/ai/schemas';
 import { fixtureOcr } from '@/lib/ai/fixtures';
 import { assertWithinLimit, addTokens, recordUsage, refundUsage } from '@/lib/usage';
@@ -22,7 +23,7 @@ const OCR_SYSTEM = `You transcribe a student's handwritten A level Economics exa
 /** Transcribes uploaded handwriting / PDF. Files are processed in memory and never stored. */
 export const POST = handler<unknown, { id: string }>({ mutate: true }, async ({ user, params, req }) => {
   if (!FEATURES.handwritingOcr) throw new ApiError(403, 'Handwriting upload is turned off.');
-  if (!aiConfigured()) throw new ApiError(503, 'Handwriting recognition is not configured on this server yet (missing ANTHROPIC_API_KEY).', 'ai_not_configured');
+  if (!aiConfigured()) throw new ApiError(503, 'Handwriting recognition is not configured on this server yet (no AI key set).', 'ai_not_configured');
   const attempt = await ownedAttempt(user.id, assertUuid(params.id));
   if (attempt.status !== 'in_progress') throw new ApiError(409, 'This attempt has already been submitted.');
 
@@ -46,6 +47,7 @@ export const POST = handler<unknown, { id: string }>({ mutate: true }, async ({ 
     const data = Buffer.from(await f.arrayBuffer()).toString('base64');
     if (type === 'application/pdf') {
       if (!FEATURES.pdfUpload) throw new ApiError(403, 'PDF upload is turned off.');
+      if (aiProvider() === 'groq' && !fixtureMode()) throw new ApiError(415, 'PDF files can’t be read with the free AI. Please upload photos of the pages instead.');
       blocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } });
     } else if ((IMAGE_TYPES as readonly string[]).includes(type)) {
       blocks.push({ type: 'image', source: { type: 'base64', media_type: type as (typeof IMAGE_TYPES)[number], data } });

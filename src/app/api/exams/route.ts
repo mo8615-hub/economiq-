@@ -34,7 +34,7 @@ export const GET = handler({}, async ({ user }) => {
 const Body = z.union([PaperConfigSchema, z.object({ kind: z.literal('mock'), difficulty: PaperConfigSchema.shape.difficulty, calculatorFriendly: z.boolean().default(true) })]);
 
 export const POST = handler({ mutate: true, schema: Body }, async ({ user, body }) => {
-  if (!aiConfigured()) throw new ApiError(503, 'AI exam generation is not configured on this server yet (missing ANTHROPIC_API_KEY).', 'ai_not_configured');
+  if (!aiConfigured()) throw new ApiError(503, 'AI exam generation is not configured on this server yet (no AI key set).', 'ai_not_configured');
   const configs: PaperConfig[] =
     body.kind === 'mock'
       ? (['paper1', 'paper2', 'paper3'] as const).map((k) => PaperConfigSchema.parse({ kind: k, difficulty: body.difficulty, calculatorFriendly: body.calculatorFriendly, timed: true }))

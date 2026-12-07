@@ -15,12 +15,13 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Mo
 | Variable | Required | What it's for |
 |---|---|---|
 | `DATABASE_URL` | **Yes** | PostgreSQL 14+ connection string (local Postgres, Neon, Supabase, Railway, RDS…). |
-| `ANTHROPIC_API_KEY` | For AI features | Paper generation, marking, handwriting OCR and the tutor. Get one at console.anthropic.com. **Never** prefix it with `NEXT_PUBLIC_`; it is only read on the server. |
+| `GROQ_API_KEY` | For AI features (free) | Free AI from Groq (console.groq.com). Used when no Claude key is set, or when `AI_PROVIDER=groq`. Daily limits are shared by the whole site; PDF upload and tutor web search aren't available with it (photos work). Turn on Zero Data Retention in Groq's Data Controls. Models: `GROQ_MODEL` (default `openai/gpt-oss-120b`), `GROQ_MODEL_OCR` (default `qwen/qwen3.8-27b`, must read images), or `GROQ_MODEL_<FEATURE>`. |
+| `ANTHROPIC_API_KEY` | For AI features (paid) | Paper generation, marking, handwriting OCR and the tutor. Get one at console.anthropic.com. **Never** prefix it with `NEXT_PUBLIC_`; it is only read on the server. |
 | `ECONOMIQ_MODEL` | Optional | Which Claude model the AI uses: `haiku` (default, cheapest), `sonnet` or `opus`. Set `ECONOMIQ_MODEL_EXAMS`, `_MARKING`, `_OCR` or `_TUTOR` to choose per feature. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | For password reset | Sends "reset your password" emails via [Resend](https://resend.com) (free tier available). `EMAIL_FROM` must use a domain you have verified in Resend. |
 | `APP_URL` | For password reset in production | The site's public address, e.g. `https://economiq.example.com`. Emailed links are only ever built from this, never from the incoming request. |
 
-Without the email settings, "Forgot your password?" explains that reset by email isn't set up yet. Without `ANTHROPIC_API_KEY` the app still works for revision notes, flashcards, diagrams, the checklist and accounts. AI features show a clear "not configured" message instead of pretending to work.
+Without the email settings, "Forgot your password?" explains that reset by email isn't set up yet. Without an AI key (`GROQ_API_KEY` or `ANTHROPIC_API_KEY`) the app still works for revision notes, flashcards, diagrams, the checklist and accounts. AI features show a clear "not configured" message instead of pretending to work.
 
 Optional settings (free-launch limits and flags) are listed in `.env.example` and `src/config/features.ts`, e.g. `LIMIT_FREE_PAPERS_PER_DAY`, `LIMIT_FREE_MARKINGS_PER_DAY`, `LIMIT_FREE_TUTOR_PER_DAY`, `LIMIT_FREE_OCR_PER_DAY`, `FEATURE_TUTOR_WEB_SEARCH`. There are no payment gates.
 
@@ -28,7 +29,7 @@ Optional settings (free-launch limits and flags) are listed in `.env.example` an
 
 ```bash
 npm install
-cp .env.example .env            # then fill in DATABASE_URL (and ANTHROPIC_API_KEY for AI)
+cp .env.example .env            # then fill in DATABASE_URL (and GROQ_API_KEY or ANTHROPIC_API_KEY for AI)
 npx drizzle-kit migrate          # creates the tables
 npm run dev                      # http://localhost:3000
 ```
@@ -37,7 +38,7 @@ npm run dev                      # http://localhost:3000
 
 1. Import the GitHub repo in Vercel (framework: Next.js, no settings to change) and deploy.
 2. In the Vercel project: **Storage → Create Database → Neon**, region **London (eu-west-2)**, connect it to all environments. This adds `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct).
-3. Add `ANTHROPIC_API_KEY`, and `APP_URL` = your production address, under **Settings → Environment Variables**.
+3. Add `GROQ_API_KEY` (free) or `ANTHROPIC_API_KEY`, and `APP_URL` = your production address, under **Settings → Environment Variables**.
 4. Redeploy. Production builds run `scripts/vercel-build.sh`, which applies database migrations (over the direct connection) and then builds; preview builds never touch the database. A failed migration fails the deploy, so a broken version never goes live.
 
 `vercel.json` runs functions in London (`lhr1`, next to the database) and gives the AI routes up to 5 minutes.
@@ -70,7 +71,7 @@ Students request a link at `/forgot-password`. The link is single-use, expires a
 
 1. **Section tariffs.** Question types and mark tariffs in `src/lib/exams/structure.ts` are modelled on the published 9EC0 assessment structure. Check them against a recent past paper you have permission to use, and adjust if Pearson has changed the format.
 2. **Content review.** Revision notes and flashcards were written for this project. An economics teacher should review them, in particular for recent policy facts (e.g. the DMCC Act 2024, the bankers' bonus cap) and topics that overlap (3.4.6 / 3.6.1).
-3. **Real AI runs.** The automated tests use fixtures. Once `ANTHROPIC_API_KEY` is set, generate and mark a few papers of each type and read the results.
+3. **Real AI runs.** The automated tests use fixtures. Once an AI key is set, generate and mark a few papers of each type and read the results.
 4. **Privacy notice** (`/privacy`): confirm the wording with whoever is the data controller. The app collects only an email, a display name and optional exam year; students can export or delete everything from Profile.
 
 ## Demo accounts

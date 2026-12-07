@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import type { z } from 'zod';
 
-import { modelFor, supportsServerFallback, type AiFeature } from './models';
+import { aiProvider, modelFor, supportsServerFallback, type AiFeature } from './models';
 
 /** Request fields for server-side refusal fallbacks, only on models that support them. */
 export function fallbackFields(model: string) {
@@ -15,11 +15,13 @@ export function fallbackFields(model: string) {
  * It requires BOTH flags so it can never switch on by accident, and the UI shows a TEST MODE banner.
  */
 export const fixtureMode = () => process.env.AI_FIXTURES === '1' && process.env.E2E_TEST === '1';
-export const aiConfigured = () => !!process.env.ANTHROPIC_API_KEY || fixtureMode();
+export const aiConfigured = () => aiProvider() !== null || fixtureMode();
+/** Live web search for the tutor only works with Claude. */
+export const aiWebSearchAvailable = () => aiProvider() === 'anthropic';
 
 export class AiUnavailableError extends Error {
   constructor() {
-    super('AI features are not configured on this server yet (missing ANTHROPIC_API_KEY).');
+    super('AI features are not configured on this server yet (no AI key set).');
   }
 }
 export class AiOutputError extends Error {}
@@ -45,6 +47,10 @@ export async function structured<S extends z.ZodType>(opts: {
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
 }): Promise<{ data: z.infer<S>; usage: Usage }> {
+  if (aiProvider() === 'groq') {
+    const { groqStructured } = await import('./groq');
+    return groqStructured(opts);
+  }
   const model = modelFor(opts.feature);
   const res = await getClient().beta.messages.parse({
     model,

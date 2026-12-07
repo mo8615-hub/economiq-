@@ -9,6 +9,40 @@
  * Default is the low-cost Haiku model so a free launch stays cheap.
  */
 export type AiFeature = 'exams' | 'marking' | 'ocr' | 'tutor';
+export type AiProvider = 'anthropic' | 'groq';
+type Env = Record<string, string | undefined>;
+
+/**
+ * Which AI company to use. AI_PROVIDER=groq or anthropic picks one; otherwise it follows whichever key is set,
+ * preferring Claude when both are. Returns null when no key is configured.
+ */
+export function aiProvider(env: Env = process.env): AiProvider | null {
+  const want = env.AI_PROVIDER?.trim().toLowerCase();
+  if (want === 'groq') return env.GROQ_API_KEY ? 'groq' : null;
+  if (want === 'anthropic' || want === 'claude') return env.ANTHROPIC_API_KEY ? 'anthropic' : null;
+  if (env.ANTHROPIC_API_KEY) return 'anthropic';
+  if (env.GROQ_API_KEY) return 'groq';
+  return null;
+}
+
+/**
+ * Groq (free tier) models. Override with GROQ_MODEL (all text features) or GROQ_MODEL_<FEATURE>.
+ * Handwriting needs a model that can read images.
+ */
+export const GROQ_TEXT_MODEL = 'openai/gpt-oss-120b';
+export const GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+
+export function groqModelFor(feature: AiFeature, env: Env = process.env): string {
+  const own = env[`GROQ_MODEL_${feature.toUpperCase()}`]?.trim();
+  if (own) return own;
+  if (feature === 'ocr') return GROQ_VISION_MODEL;
+  return env.GROQ_MODEL?.trim() || GROQ_TEXT_MODEL;
+}
+
+/** GPT-OSS models take a reasoning effort setting; others would reject it. */
+export function groqSupportsReasoningEffort(model: string): boolean {
+  return model.startsWith('openai/gpt-oss');
+}
 
 export const MODEL_ALIASES: Record<string, string> = {
   haiku: 'claude-haiku-5-5',
@@ -23,7 +57,7 @@ function resolve(value: string | undefined): string | undefined {
   return MODEL_ALIASES[v.toLowerCase()] ?? v;
 }
 
-export function modelFor(feature: AiFeature, env: Record<string, string | undefined> = process.env): string {
+export function modelFor(feature: AiFeature, env: Env = process.env): string {
   return resolve(env[`ECONOMIQ_MODEL_${feature.toUpperCase()}`]) ?? resolve(env.ECONOMIQ_MODEL) ?? DEFAULT_MODEL;
 }
 

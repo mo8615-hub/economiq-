@@ -1,7 +1,7 @@
 import 'server-only';
 import type Anthropic from '@anthropic-ai/sdk';
 import { fallbackFields, getClient } from './client';
-import { modelFor, webSearchToolType } from './models';
+import { aiProvider, modelFor, webSearchToolType } from './models';
 
 /** Official and research sources the tutor may search. Nothing else is reachable. */
 export const TUTOR_SEARCH_DOMAINS = [
@@ -42,6 +42,19 @@ export type TutorEvent =
  * Handles pause_turn (server-side web search loop limit) by resuming up to twice.
  */
 export async function* streamTutor(opts: { history: Anthropic.Beta.BetaMessageParam[]; web: boolean }) {
+  if (aiProvider() === 'groq') {
+    const { groqStream } = await import('./groq');
+    const history = opts.history.map((m) => ({ role: (m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant', content: typeof m.content === 'string' ? m.content : '' }));
+    const gen = groqStream({ feature: 'tutor', system: TUTOR_SYSTEM, history });
+    let text = '';
+    let r = await gen.next();
+    while (!r.done) {
+      text += r.value;
+      yield { t: 'text', v: r.value } as TutorEvent;
+      r = await gen.next();
+    }
+    return { text, sources: [] as { url: string; title: string }[], usage: r.value };
+  }
   const client = getClient();
   const messages = [...opts.history];
   const sources = new Map<string, string>();

@@ -170,7 +170,7 @@ export function TutorChat() {
           {topic && <Link href={`/revision/${topic.slug}`} className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full bg-cyan-400/10 px-3 py-1.5 text-xs text-cyan-300 ring-1 ring-cyan-400/25"><BookOpen className="size-3.5 shrink-0" /><span className="truncate">{topic.code} {topic.title}</span></Link>}
         </div>
         <TestModeBanner show={!!meta?.testMode} />
-        {meta && !meta.configured && <Notice tone="warn" title="The AI tutor isn't configured yet" className="mb-4">This server has no Claude API key (ANTHROPIC_API_KEY). Revision notes, flashcards and diagrams still work.</Notice>}
+        {meta && !meta.configured && <Notice tone="warn" title="The AI tutor isn't configured yet" className="mb-4">This server has no AI key set (GROQ_API_KEY or ANTHROPIC_API_KEY). Revision notes, flashcards and diagrams still work.</Notice>}
 
         <div className="flex-1 space-y-5 pb-4" role="log" aria-live="polite" aria-busy={busy} aria-label="Conversation">
           {!messages.length && (

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type Anthropic from '@anthropic-ai/sdk';
 import { db, schema } from '@/lib/db';
 import { ApiError, assertUuid, handler, json } from '@/lib/api';
-import { aiConfigured, fixtureMode } from '@/lib/ai/client';
+import { aiConfigured, aiWebSearchAvailable, fixtureMode } from '@/lib/ai/client';
 import { streamTutor, withSources, SOURCES_MARK, type TutorEvent } from '@/lib/ai/tutor';
 import { assertWithinLimit, recordUsage, addTokens, refundUsage } from '@/lib/usage';
 import { FEATURES } from '@/config/features';
@@ -25,7 +25,7 @@ export const GET = handler({}, async ({ user, req }) => {
     select conversation_id as id, max(created_at) as "updatedAt",
       (array_agg(content order by created_at asc))[1] as "firstMessage", count(*)::int as count
     from tutor_messages where user_id = ${user.id} group by conversation_id order by max(created_at) desc limit 50`);
-  return json({ conversations: convs, webSearch: FEATURES.tutorWebSearch, configured: aiConfigured(), testMode: fixtureMode() });
+  return json({ conversations: convs, webSearch: FEATURES.tutorWebSearch && (aiWebSearchAvailable() || fixtureMode()), configured: aiConfigured(), testMode: fixtureMode() });
 });
 
 export const DELETE = handler({ mutate: true }, async ({ user, req }) => {
@@ -45,7 +45,7 @@ const Body = z.object({
 
 /** Sends a message and streams the reply as NDJSON events. */
 export const POST = handler({ mutate: true, schema: Body }, async ({ user, body }) => {
-  if (!aiConfigured()) throw new ApiError(503, 'The AI tutor is not configured on this server yet (missing ANTHROPIC_API_KEY).', 'ai_not_configured');
+  if (!aiConfigured()) throw new ApiError(503, 'The AI tutor is not configured on this server yet (no AI key set).', 'ai_not_configured');
   await assertWithinLimit(user, 'tutor');
   const conversationId = body.conversationId ?? crypto.randomUUID();
   const past = body.conversationId
@@ -64,7 +64,7 @@ export const POST = handler({ mutate: true, schema: Body }, async ({ user, body 
   await db.insert(schema.tutorMessages).values({ userId: user.id, conversationId, role: 'user', content: body.message });
   const usageId = await recordUsage(user.id, 'tutor');
   await logActivity(user.id, 'tutor_message', conversationId);
-  const web = body.web && FEATURES.tutorWebSearch;
+  const web = body.web && FEATURES.tutorWebSearch && aiWebSearchAvailable();
 
   const enc = new TextEncoder();
   // If the student closes the tab mid-reply we keep going: the tokens are being spent either way, so the usage

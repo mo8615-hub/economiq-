@@ -51,6 +51,8 @@ test('no secret keys are shipped to the browser', async ({ page }) => {
   expect(all).not.toMatch(/sk-ant-[A-Za-z0-9_-]{10,}/);
   expect(all).not.toContain('economiq_dev_pw');
   expect(all).not.toMatch(/process\.env\.ANTHROPIC_API_KEY/);
+  expect(all).not.toMatch(/gsk_[A-Za-z0-9]{10,}/);
+  expect(all).not.toMatch(/process\.env\.GROQ_API_KEY/);
 });
 
 test('session cookie is httpOnly and SameSite', async ({ page }) => {

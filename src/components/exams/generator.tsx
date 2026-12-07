@@ -89,7 +89,7 @@ export function ExamGenerator() {
         <TestModeBanner show={!!status?.testMode} />
         {status && !status.configured && (
           <Notice tone="warn" title="AI generation isn't configured yet">
-            This server has no Claude API key (ANTHROPIC_API_KEY), so new papers can&apos;t be generated. Revision notes, flashcards and diagrams still work. Ask the site administrator to add the key.
+            This server has no AI key set (GROQ_API_KEY or ANTHROPIC_API_KEY), so new papers can&apos;t be generated. Revision notes, flashcards and diagrams still work. Ask the site administrator to add the key.
           </Notice>
         )}
 
