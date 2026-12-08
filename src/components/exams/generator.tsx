@@ -101,8 +101,8 @@ export function ExamGenerator() {
         )}
 
         {free && (
-          <Notice tone="info" title="Free AI plan">
-            This site uses a free AI service with a small per-minute allowance, so you can create custom papers of up to {free.maxQuestions} questions and {free.maxMarks} marks. They&apos;re usually ready in under a minute. Full 100-mark papers will be available when the site moves to the paid AI.
+          <Notice tone="info" title="Practice questions">
+            This site uses a free AI service shared by everyone, so instead of full papers you generate sets of up to {free.maxQuestions} exam-style questions ({free.maxMarks} marks), marked by the AI. They&apos;re usually ready in under a minute. You can make {status?.usage.paper.limit ?? 2} sets a day. Full 100-mark papers will come when the site moves to the paid AI.
           </Notice>
         )}
 
@@ -116,8 +116,8 @@ export function ExamGenerator() {
                 {kind === x.id && <motion.span layoutId="kind-glow" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_0%,rgba(124,92,255,.25),transparent_60%)]" />}
                 <span className="relative flex items-start justify-between gap-2">
                   <span>
-                    <span className="flex items-center gap-2 font-semibold text-white">{x.id === 'mock' ? <FileStack className="size-4 text-cyan-300" /> : x.id === 'custom' ? <Wand2 className="size-4 text-cyan-300" /> : <Layers3 className="size-4 text-cyan-300" />}{x.title}</span>
-                    <span className="mt-1 block text-sm text-ink-200">{x.sub}</span>
+                    <span className="flex items-center gap-2 font-semibold text-white">{x.id === 'mock' ? <FileStack className="size-4 text-cyan-300" /> : x.id === 'custom' ? <Wand2 className="size-4 text-cyan-300" /> : <Layers3 className="size-4 text-cyan-300" />}{free && x.id === 'custom' ? 'Practice questions' : x.title}</span>
+                    <span className="mt-1 block text-sm text-ink-200">{free && x.id === 'custom' ? `Up to ${free.maxQuestions} questions on your topics` : x.sub}</span>
                     <span className="mt-2 block text-xs text-ink-400">{free && x.id !== 'custom' ? 'Not available on the free AI plan' : x.meta}</span>
                   </span>
                   <span className={cn('grid size-5 shrink-0 place-items-center rounded-full ring-1', kind === x.id ? 'bg-white text-ink-950 ring-white' : 'ring-white/20')}>{kind === x.id && <Check className="size-3.5" />}</span>
@@ -243,7 +243,7 @@ export function ExamGenerator() {
           {error && <Notice tone="error">{error}</Notice>}
           {kind === 'custom' && !chosen.length && <p className="text-xs text-amber-400">Pick at least one topic.</p>}
           <Button className="w-full" size="lg" onClick={submit} loading={busy} disabled={blocked}>
-            <Sparkles className="size-4" /> Generate {kind === 'mock' ? 'mock series' : 'paper'}
+            <Sparkles className="size-4" /> Generate {kind === 'mock' ? 'mock series' : free ? 'questions' : 'paper'}
           </Button>
           <p className="text-[11px] leading-relaxed text-ink-400">Generation takes a few minutes: each section is written, checked by code and reviewed by a second AI pass before you see it. {DISCLAIMERS.generatedPaper}</p>
         </div>

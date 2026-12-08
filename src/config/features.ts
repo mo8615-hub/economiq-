@@ -28,6 +28,19 @@ export const FEATURES = {
   pdfUpload: true,
 } as const;
 
+/**
+ * Per-student daily limits while the site runs on the free Groq AI plan (its daily allowance is shared by
+ * everyone, so these are lower). Sized for about 30 students: roughly one question set plus its marking each,
+ * with headroom because not everyone revises every day. Override with the same LIMIT_FREE_* variables.
+ */
+export const FREE_AI_LIMITS: (typeof LIMITS)['free'] = {
+  papersPerDay: num(process.env.LIMIT_FREE_PAPERS_PER_DAY, 2),
+  markingsPerDay: num(process.env.LIMIT_FREE_MARKINGS_PER_DAY, 2),
+  tutorMessagesPerDay: num(process.env.LIMIT_FREE_TUTOR_PER_DAY, 15),
+  ocrPerDay: num(process.env.LIMIT_FREE_OCR_PER_DAY, 5),
+  savedPapers: num(process.env.LIMIT_FREE_SAVED_PAPERS, 100),
+};
+
 export type UsageKind = 'paper' | 'marking' | 'tutor' | 'ocr';
 export const LIMIT_KEY: Record<UsageKind, keyof (typeof LIMITS)['free']> = {
   paper: 'papersPerDay',

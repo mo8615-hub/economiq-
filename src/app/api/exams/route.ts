@@ -43,10 +43,10 @@ export const POST = handler({ mutate: true, schema: Body }, async ({ user, body 
   for (const c of configs) if (!allowedTopicsFor(c).length) throw new ApiError(400, 'Choose at least one topic.', 'no_topics');
   const free = freePlan();
   if (free) {
-    if (body.kind !== 'custom') throw new ApiError(400, `Full exam papers aren't available on the free AI plan yet. Create a custom paper with up to ${free.maxQuestions} questions instead.`, 'free_plan');
+    if (body.kind !== 'custom') throw new ApiError(400, `Full exam papers aren't available on the free AI plan yet. Generate a set of up to ${free.maxQuestions} practice questions instead.`, 'free_plan');
     const cu = configs[0].custom;
-    if ((cu?.questionCount ?? 6) > free.maxQuestions || (cu?.totalMarks ?? 40) > free.maxMarks) {
-      throw new ApiError(400, `On the free AI plan, custom papers can have up to ${free.maxQuestions} questions and ${free.maxMarks} marks.`, 'free_plan');
+    if (!cu || cu.questionCount > free.maxQuestions || cu.totalMarks > free.maxMarks) {
+      throw new ApiError(400, `On the free AI plan, a question set can have up to ${free.maxQuestions} questions and ${free.maxMarks} marks.`, 'free_plan');
     }
   }
 

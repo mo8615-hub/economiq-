@@ -1,7 +1,8 @@
 import 'server-only';
 import { and, count, eq, gte } from 'drizzle-orm';
 import { db, schema } from '@/lib/db';
-import { LIMITS, LIMIT_KEY, type Plan, type UsageKind } from '@/config/features';
+import { FREE_AI_LIMITS, LIMITS, LIMIT_KEY, type Plan, type UsageKind } from '@/config/features';
+import { freePlan } from '@/lib/ai/client';
 import { ApiError } from '@/lib/api';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -16,7 +17,8 @@ export async function usageToday(userId: string, kind: UsageKind) {
 }
 
 export function limitFor(plan: Plan, kind: UsageKind) {
-  return LIMITS[plan][LIMIT_KEY[kind]];
+  // Free students get lower limits while the site runs on the free AI plan.
+  return (plan === 'free' && freePlan() ? FREE_AI_LIMITS : LIMITS[plan])[LIMIT_KEY[kind]];
 }
 
 /** Throws 429 when `needed` more actions would exceed the plan's daily limit. */

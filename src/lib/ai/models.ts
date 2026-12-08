@@ -77,7 +77,8 @@ export function webSearchToolType(model: string): 'web_search_20260209' | 'web_s
 }
 
 /**
- * Limits on the free Groq plan, measured against its 8,000 tokens-per-minute allowance: custom papers of up to
- * 6 questions are written in under a minute, while full 100-mark papers are too large and get refused.
+ * Limits on the free Groq plan. Its allowance (8,000 tokens a minute, about 200,000 a day per model) is shared by
+ * the whole site, so instead of papers students generate short sets of practice questions. Full 100-mark papers
+ * are too large for it and get refused. Sized for about 30 students.
  */
-export const FREE_PLAN = { maxQuestions: 6, maxMarks: 40 } as const;
+export const FREE_PLAN = { maxQuestions: 3, maxMarks: 25 } as const;
