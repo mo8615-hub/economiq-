@@ -8,7 +8,8 @@
  * A per-feature value beats ECONOMIQ_MODEL. Accepts "haiku", "sonnet", "opus" or a full model id.
  * Default is the low-cost Haiku model so a free launch stays cheap.
  */
-export type AiFeature = 'exams' | 'marking' | 'ocr' | 'tutor';
+/** 'review' is the checking pass on newly written exam sections. */
+export type AiFeature = 'exams' | 'review' | 'marking' | 'ocr' | 'tutor';
 export type AiProvider = 'anthropic' | 'groq';
 type Env = Record<string, string | undefined>;
 
@@ -31,11 +32,14 @@ export function aiProvider(env: Env = process.env): AiProvider | null {
  */
 export const GROQ_TEXT_MODEL = 'openai/gpt-oss-120b';
 export const GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+/** Checking runs on a different model so it draws on a separate free per-minute allowance. */
+export const GROQ_REVIEW_MODEL = 'openai/gpt-oss-20b';
 
 export function groqModelFor(feature: AiFeature, env: Env = process.env): string {
   const own = env[`GROQ_MODEL_${feature.toUpperCase()}`]?.trim();
   if (own) return own;
   if (feature === 'ocr') return GROQ_VISION_MODEL;
+  if (feature === 'review') return GROQ_REVIEW_MODEL;
   return env.GROQ_MODEL?.trim() || GROQ_TEXT_MODEL;
 }
 
@@ -58,7 +62,8 @@ function resolve(value: string | undefined): string | undefined {
 }
 
 export function modelFor(feature: AiFeature, env: Env = process.env): string {
-  return resolve(env[`ECONOMIQ_MODEL_${feature.toUpperCase()}`]) ?? resolve(env.ECONOMIQ_MODEL) ?? DEFAULT_MODEL;
+  const own = resolve(env[`ECONOMIQ_MODEL_${feature.toUpperCase()}`]) ?? (feature === 'review' ? resolve(env.ECONOMIQ_MODEL_EXAMS) : undefined);
+  return own ?? resolve(env.ECONOMIQ_MODEL) ?? DEFAULT_MODEL;
 }
 
 /** Haiku models have no server-side refusal fallback; sending the field would be rejected. */
@@ -70,3 +75,9 @@ export function supportsServerFallback(model: string): boolean {
 export function webSearchToolType(model: string): 'web_search_20260209' | 'web_search_20250305' {
   return model.startsWith('claude-haiku') ? 'web_search_20250305' : 'web_search_20260209';
 }
+
+/**
+ * Limits on the free Groq plan, measured against its 8,000 tokens-per-minute allowance: custom papers of up to
+ * 6 questions are written in under a minute, while full 100-mark papers are too large and get refused.
+ */
+export const FREE_PLAN = { maxQuestions: 6, maxMarks: 40 } as const;

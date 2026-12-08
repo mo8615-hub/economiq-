@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, lt } from 'drizzle-orm';
+import { and, eq, inArray, lt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, schema } from '@/lib/db';
 import { ALL_TOPICS } from '@/content';
@@ -10,6 +10,7 @@ import {
 } from '@/lib/exams/structure';
 import { checkPaperTotals, checkSection, SYNTHETIC_NOTE } from '@/lib/exams/validate';
 import { structured, fixtureMode, AiOutputError, AiUnavailableError, type Usage } from './client';
+import { aiProvider } from './models';
 import { GeneratedSectionSchema, ReviewSchema, type GeneratedSection, type Review } from './schemas';
 import { EXAMINER_SYSTEM, REVIEW_SYSTEM, sectionPrompt } from './prompts';
 import { fixtureSection } from './fixtures';
@@ -107,7 +108,12 @@ async function generateSection(opts: {
   difficulty: Difficulty;
   calculatorFriendly: boolean;
   onStage: (stage: string) => Promise<void>;
+  /** Defaults to MAX_ATTEMPTS. Step-by-step mode uses 1 and retries in later steps. */
+  maxAttempts?: number;
+  /** Problems found in an earlier attempt, so a retry can fix them. */
+  feedback?: string;
 }): Promise<SectionOutcome> {
+  const maxAttempts = opts.maxAttempts ?? MAX_ATTEMPTS;
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const add = (u: Usage) => {
     usage.inputTokens += u.inputTokens;
@@ -120,9 +126,9 @@ async function generateSection(opts: {
     return { section: checked.section, review: null, attempts: 1, fixes: checked.fixes, usage };
   }
 
-  let feedback: string | undefined;
+  let feedback: string | undefined = opts.feedback;
   let lastProblem = '';
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     await opts.onStage(attempt === 1 ? `Writing ${opts.plan.title}` : `Rewriting ${opts.plan.title} (attempt ${attempt})`);
     const gen = await structured({ feature: 'exams',
       schema: GeneratedSectionSchema,
@@ -152,7 +158,7 @@ async function generateSection(opts: {
     }
 
     await opts.onStage(`Checking ${opts.plan.title}: maths, data and mark scheme`);
-    const rev = await structured({ feature: 'exams',
+    const rev = await structured({ feature: 'review',
       schema: ReviewSchema,
       system: REVIEW_SYSTEM,
       content: `Blueprint:\n${JSON.stringify(opts.plan.slots.map((s) => ({ number: s.number, marks: s.marks, type: s.type, commandWord: s.commandWord })))}\n\nAllowed topic codes: ${opts.allowedTopics.join(', ')}\n\nDraft section JSON:\n${JSON.stringify(checked.section)}`,
@@ -168,54 +174,35 @@ async function generateSection(opts: {
     }
     return { section: checked.section, review: rev.data, attempts: attempt, fixes: checked.fixes, usage };
   }
-  throw new AiOutputError(`${opts.plan.title} could not be validated after ${MAX_ATTEMPTS} attempts. Last problem: ${lastProblem.slice(0, 400)}`);
+  throw new SectionRejected(`${opts.plan.title} could not be validated after ${maxAttempts} attempt${maxAttempts === 1 ? '' : 's'}. Last problem: ${lastProblem.slice(0, 400)}`, feedback ?? '');
 }
 
-/** Runs the full multi-stage pipeline for one paper row. Safe to call from `after()`. */
-export async function runPaperGeneration(paperId: string, usageId?: string) {
-  const [paper] = await db.select().from(schema.papers).where(eq(schema.papers.id, paperId));
-  if (!paper || paper.status !== 'generating') return;
-  const cfg = PaperConfigSchema.parse(paper.config);
-  const plan = planFor(cfg);
-  const allowed = allowedTopicsFor(cfg);
-  const totalUsage: Usage = { inputTokens: 0, outputTokens: 0 };
+/** A section that failed its checks, with the feedback a retry should act on. */
+class SectionRejected extends AiOutputError {
+  constructor(message: string, readonly feedback: string) {
+    super(message);
+  }
+}
 
-  try {
-    if (!allowed.length) throw new AiOutputError('No valid topics were selected.');
-    const focusCodes = cfg.kind === 'custom' ? [] : cfg.topics.filter((c) => allowed.includes(c));
-    const focusLabels = focusCodes.map((c) => `${c} ${ALL_TOPICS.find((t) => t.code === c)?.title ?? ''}`);
-    const done = new Array(plan.length).fill(0);
-    const bump = async (i: number, stage: string, frac: number) => {
-      done[i] = frac;
-      await setProgress(paperId, stage, 5 + (done.reduce((a, b) => a + b, 0) / plan.length) * 85);
-    };
-    await setProgress(paperId, 'Building blueprint from the 9EC0 structure', 3);
+type Plan = SectionPlan[];
 
-    // Sections are independent, so generate them in parallel.
-    const outcomes = await Promise.all(
-      plan.map((sec, i) => {
-        // Paper 3 sections are synoptic; steer section A to micro and section B to macro contexts for variety.
-        const p3Focus = cfg.kind === 'paper3' ? [i === 0 ? 'Theme 1 and Theme 3 (microeconomic context, with synoptic links)' : 'Theme 2 and Theme 4 (macroeconomic context, with synoptic links)'] : [];
-        let stages = 0;
-        return generateSection({
-          paperTitle: paperTitle(cfg),
-          plan: sec,
-          allowedTopics: allowed,
-          focus: [...focusLabels, ...p3Focus],
-          difficulty: cfg.difficulty,
-          calculatorFriendly: cfg.calculatorFriendly,
-          onStage: (stage) => bump(i, stage, Math.min(0.9, (++stages) * 0.3)),
-        }).then(async (o) => {
-          await bump(i, `${sec.title} ready`, 1);
-          return o;
-        });
-      }),
-    );
-    for (const o of outcomes) {
-      totalUsage.inputTokens += o.usage.inputTokens;
-      totalUsage.outputTokens += o.usage.outputTokens;
-    }
+function sectionArgs(cfg: PaperConfig, plan: Plan, allowed: string[], i: number) {
+  const focusCodes = cfg.kind === 'custom' ? [] : cfg.topics.filter((c) => allowed.includes(c));
+  const focusLabels = focusCodes.map((c) => `${c} ${ALL_TOPICS.find((t) => t.code === c)?.title ?? ''}`);
+  // Paper 3 sections are synoptic; steer section A to micro and section B to macro contexts for variety.
+  const p3Focus = cfg.kind === 'paper3' ? [i === 0 ? 'Theme 1 and Theme 3 (microeconomic context, with synoptic links)' : 'Theme 2 and Theme 4 (macroeconomic context, with synoptic links)'] : [];
+  return {
+    paperTitle: paperTitle(cfg),
+    plan: plan[i],
+    allowedTopics: allowed,
+    focus: [...focusLabels, ...p3Focus],
+    difficulty: cfg.difficulty,
+    calculatorFriendly: cfg.calculatorFriendly,
+  };
+}
 
+/** Checks the whole paper, saves questions and mark schemes, and marks it ready. */
+async function finalizePaper(paperId: string, cfg: PaperConfig, plan: Plan, outcomes: SectionOutcome[], totalUsage: Usage, usageId?: string) {
     await setProgress(paperId, 'Final checks: totals, choices and labels', 93);
     const allSlots = plan.flatMap((s) => s.slots);
     const totalMarks = attainableMarks(allSlots);
@@ -268,21 +255,173 @@ export async function runPaperGeneration(paperId: string, usageId?: string) {
         .where(eq(schema.papers.id, paperId));
     });
     if (usageId) await addTokens(usageId, totalUsage);
+}
+
+async function failPaper(paperId: string, e: unknown, usageId?: string) {
+  const msg =
+    e instanceof AiUnavailableError || e instanceof AiOutputError
+      ? e.message
+      : 'Generation failed because of a problem talking to the AI service. Please try again.';
+  if (!(e instanceof AiOutputError || e instanceof AiUnavailableError)) console.error('[generate]', e);
+  await db.update(schema.papers).set({ status: 'failed', error: msg, progress: { stage: 'Failed', pct: 100 } }).where(eq(schema.papers.id, paperId));
+  if (usageId) await refundUsage(usageId);
+}
+
+/**
+ * Runs the pipeline for one paper row. Safe to call from `after()`.
+ * With the free Groq plan (a small tokens-per-minute allowance) papers are written one section per step;
+ * see runPaperSteps. Otherwise all sections are written in parallel in one go.
+ */
+export async function runPaperGeneration(paperId: string, usageId?: string) {
+  if (stepwiseMode()) return runPaperSteps(paperId, usageId);
+  const [paper] = await db.select().from(schema.papers).where(eq(schema.papers.id, paperId));
+  if (!paper || paper.status !== 'generating') return;
+  const cfg = PaperConfigSchema.parse(paper.config);
+  const plan = planFor(cfg);
+  const allowed = allowedTopicsFor(cfg);
+  const totalUsage: Usage = { inputTokens: 0, outputTokens: 0 };
+
+  try {
+    if (!allowed.length) throw new AiOutputError('No valid topics were selected.');
+    const done = new Array(plan.length).fill(0);
+    const bump = async (i: number, stage: string, frac: number) => {
+      done[i] = frac;
+      await setProgress(paperId, stage, 5 + (done.reduce((a, b) => a + b, 0) / plan.length) * 85);
+    };
+    await setProgress(paperId, 'Building blueprint from the 9EC0 structure', 3);
+
+    // Sections are independent, so generate them in parallel.
+    const outcomes = await Promise.all(
+      plan.map((sec, i) => {
+        let stages = 0;
+        return generateSection({
+          ...sectionArgs(cfg, plan, allowed, i),
+          onStage: (stage) => bump(i, stage, Math.min(0.9, (++stages) * 0.3)),
+        }).then(async (o) => {
+          await bump(i, `${sec.title} ready`, 1);
+          return o;
+        });
+      }),
+    );
+    for (const o of outcomes) {
+      totalUsage.inputTokens += o.usage.inputTokens;
+      totalUsage.outputTokens += o.usage.outputTokens;
+    }
+    await finalizePaper(paperId, cfg, plan, outcomes, totalUsage, usageId);
   } catch (e) {
-    const msg =
-      e instanceof AiUnavailableError || e instanceof AiOutputError
-        ? e.message
-        : 'Generation failed because of a problem talking to the AI service. Please try again.';
-    if (!(e instanceof AiOutputError || e instanceof AiUnavailableError)) console.error('[generate]', e);
-    await db.update(schema.papers).set({ status: 'failed', error: msg, progress: { stage: 'Failed', pct: 100 } }).where(eq(schema.papers.id, paperId));
-    if (usageId) await refundUsage(usageId);
+    await failPaper(paperId, e, usageId);
   }
+}
+
+/* ───────── Step-by-step mode (free Groq plan) ─────────
+ * Each step writes ONE section, then saves it on the paper row. A step holds a lease so only one runs at a time.
+ * The first step starts right after the paper is requested; later steps start when the student's page next
+ * checks progress (it polls every few seconds), so no single server call runs longer than the host allows.
+ * A failed section is retried in a later step (up to MAX_SECTION_TRIES) before the paper is marked failed.
+ */
+const stepwiseMode = () => !fixtureMode() && aiProvider() === 'groq';
+const LEASE_MS = 285_000;
+const STEP_BUDGET_MS = 100_000;
+const MAX_SECTION_TRIES = 3;
+/** Pause before retrying a failed part, so the per-minute allowance can refill. */
+const RETRY_DELAY_MS = 30_000;
+
+type Job = { usageId?: string; outcomes: (SectionOutcome | null)[]; tries: number[]; feedback: string[]; leaseUntil: number; lastActive: number };
+const jobOf = (content: unknown) => (content as { job?: Job } | null)?.job;
+
+/** Takes the lease if no other step holds it. Returns the job state, or null if busy or finished. */
+async function claimStep(paperId: string): Promise<Job | null> {
+  const now = Date.now();
+  const rows = await db.execute<{ content: { job: Job } }>(sql`
+    update papers set content = jsonb_set(content, '{job,leaseUntil}', to_jsonb(${now + LEASE_MS}::bigint))
+    where id = ${paperId} and status = 'generating' and content ? 'job'
+      and coalesce((content->'job'->>'leaseUntil')::bigint, 0) < ${now}
+    returning content`);
+  return rows[0]?.content.job ?? null;
+}
+
+async function saveJob(paperId: string, job: Job) {
+  await db.update(schema.papers).set({ content: { job } }).where(and(eq(schema.papers.id, paperId), eq(schema.papers.status, 'generating')));
+}
+
+export async function runPaperSteps(paperId: string, usageId?: string) {
+  const [paper] = await db.select().from(schema.papers).where(eq(schema.papers.id, paperId));
+  if (!paper || paper.status !== 'generating') return;
+  const cfg = PaperConfigSchema.parse(paper.config);
+  const plan = planFor(cfg);
+  const allowed = allowedTopicsFor(cfg);
+  if (!jobOf(paper.content)) {
+    const job: Job = { usageId, outcomes: plan.map(() => null), tries: plan.map(() => 0), feedback: plan.map(() => ''), leaseUntil: 0, lastActive: Date.now() };
+    await db.update(schema.papers).set({ content: { job } }).where(and(eq(schema.papers.id, paperId), sql`${schema.papers.content} is null`));
+  }
+
+  const started = Date.now();
+  while (Date.now() - started < STEP_BUDGET_MS) {
+    const job = await claimStep(paperId);
+    if (!job) return;
+    const i = job.outcomes.findIndex((o) => o === null);
+    const n = plan.length;
+    try {
+      if (!allowed.length) throw new AiOutputError('No valid topics were selected.');
+      if (i === -1) {
+        await setProgress(paperId, 'Final checks: totals, choices and labels', 95);
+        const outcomes = job.outcomes as SectionOutcome[];
+        const total = outcomes.reduce((a, o) => ({ inputTokens: a.inputTokens + o.usage.inputTokens, outputTokens: a.outputTokens + o.usage.outputTokens }), { inputTokens: 0, outputTokens: 0 });
+        await finalizePaper(paperId, cfg, plan, outcomes, total, job.usageId);
+        return;
+      }
+      job.tries[i]++;
+      job.lastActive = Date.now();
+      await saveJob(paperId, job);
+      const base = 5 + (i / n) * 88;
+      const label = n > 1 ? `${plan[i].title} (part ${i + 1} of ${n})` : plan[i].title;
+      await setProgress(paperId, `Writing ${label}`, base, job.tries[i] > 1 ? `Try ${job.tries[i]} of ${MAX_SECTION_TRIES}` : 'Using the free AI plan, so papers are written one part at a time.');
+      let stages = 0;
+      const o = await generateSection({
+        ...sectionArgs(cfg, plan, allowed, i),
+        maxAttempts: 1,
+        feedback: job.feedback[i] || undefined,
+        onStage: (stage) => setProgress(paperId, stage.replace(plan[i].title, label), base + Math.min(0.9, ++stages * 0.45) * (88 / n)),
+      });
+      job.outcomes[i] = o;
+      job.leaseUntil = 0;
+      job.lastActive = Date.now();
+      await saveJob(paperId, job);
+      await setProgress(paperId, `${label} ready`, 5 + ((i + 1) / n) * 88);
+    } catch (e) {
+      const retryable = i !== -1 && job.tries[i] < MAX_SECTION_TRIES && !(e instanceof AiUnavailableError) && !(e instanceof AiOutputError && e.fatal);
+      if (!retryable) return failPaper(paperId, e, job.usageId);
+      if (!(e instanceof AiOutputError)) console.error('[generate]', e);
+      if (e instanceof SectionRejected) job.feedback[i] = e.feedback;
+      job.leaseUntil = Date.now() + RETRY_DELAY_MS; // also blocks new steps until then
+      job.lastActive = Date.now();
+      await saveJob(paperId, job);
+      await setProgress(paperId, `Retrying ${plan[i].title} shortly`, 5 + (i / n) * 88, e instanceof AiOutputError ? e.message : undefined);
+      return; // the next progress check starts the retry, after the per-minute allowance has refilled a little
+    }
+  }
+}
+
+/** Starts the next step of any of this student's step-by-step papers that is waiting. Call from progress checks. */
+export async function resumePaperSteps(userId: string) {
+  if (!stepwiseMode()) return;
+  const rows = await db.select({ id: schema.papers.id, content: schema.papers.content }).from(schema.papers)
+    .where(and(eq(schema.papers.userId, userId), eq(schema.papers.status, 'generating')))
+    .orderBy(schema.papers.createdAt);
+  const next = rows.find((r) => (jobOf(r.content)?.leaseUntil ?? 0) < Date.now());
+  if (next) await runPaperSteps(next.id);
 }
 
 /** Papers stuck in "generating" (e.g. the server restarted mid-job) are marked failed. */
 export async function failStaleJobs(userId: string) {
+  const old = await db.select({ id: schema.papers.id, content: schema.papers.content }).from(schema.papers)
+    .where(and(eq(schema.papers.userId, userId), eq(schema.papers.status, 'generating'), lt(schema.papers.createdAt, new Date(Date.now() - STALE_AFTER_MS))));
+  // Step-by-step papers can take longer; they are only stale once nothing has happened for a while.
+  const stale = old.filter((r) => (jobOf(r.content)?.lastActive ?? 0) < Date.now() - STEP_STALE_MS).map((r) => r.id);
+  if (!stale.length) return;
   await db
     .update(schema.papers)
     .set({ status: 'failed', error: 'Generation was interrupted. Please try again.', progress: { stage: 'Failed', pct: 100 } })
-    .where(and(eq(schema.papers.userId, userId), eq(schema.papers.status, 'generating'), lt(schema.papers.createdAt, new Date(Date.now() - STALE_AFTER_MS))));
+    .where(and(inArray(schema.papers.id, stale), eq(schema.papers.status, 'generating')));
 }
+const STEP_STALE_MS = 10 * 60 * 1000;

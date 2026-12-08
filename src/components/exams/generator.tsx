@@ -43,12 +43,19 @@ export function ExamGenerator() {
   const sp = useSearchParams();
   const preset = useMemo(() => (sp.get('topics') ?? '').split(',').filter(Boolean), [sp]);
   const status = useAiStatus();
-  const [kind, setKind] = useState<Kind>(preset.length ? 'custom' : 'paper1');
+  const [chosenKind, setKind] = useState<Kind>(preset.length ? 'custom' : 'paper1');
+  // On the free AI plan only short custom papers fit within its limits.
+  const free = status?.freePlan ?? null;
+  const kind: Kind = free ? 'custom' : chosenKind;
+  // On the free plan the one available option goes first, so phones don't scroll past greyed-out cards.
+  const kinds = free ? [...KINDS].sort((a, b) => Number(b.id === 'custom') - Number(a.id === 'custom')) : KINDS;
   const [difficulty, setDifficulty] = useState<Difficulty>(user.preferences?.defaultDifficulty ?? 'standard');
   const [topics, setTopics] = useState<Set<string>>(new Set(preset));
   const [types, setTypes] = useState<Set<QType>>(new Set(['multiple-choice', 'calculation', 'explain', 'examine', 'evaluate']));
-  const [totalMarks, setTotalMarks] = useState(40);
-  const [questionCount, setQuestionCount] = useState(6);
+  const [marksPicked, setTotalMarks] = useState(40);
+  const [countPicked, setQuestionCount] = useState(6);
+  const totalMarks = free ? Math.min(marksPicked, free.maxMarks) : marksPicked;
+  const questionCount = free ? Math.min(countPicked, free.maxQuestions) : countPicked;
   const [timed, setTimed] = useState(true);
   const [calc, setCalc] = useState(true);
   const [openTheme, setOpenTheme] = useState<number | null>(null);
@@ -93,18 +100,25 @@ export function ExamGenerator() {
           </Notice>
         )}
 
+        {free && (
+          <Notice tone="info" title="Free AI plan">
+            This site uses a free AI service with a small per-minute allowance, so you can create custom papers of up to {free.maxQuestions} questions and {free.maxMarks} marks. They&apos;re usually ready in under a minute. Full 100-mark papers will be available when the site moves to the paid AI.
+          </Notice>
+        )}
+
         <section aria-labelledby="g-kind">
           <h2 id="g-kind" className="mb-3 text-sm font-medium text-ink-300">1 · Choose a paper</h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="g-kind" onKeyDown={(e) => rovingKeyDown(e, KINDS.map((x) => x.id), kind, setKind)}>
-            {KINDS.map((x, i) => (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="g-kind" onKeyDown={(e) => rovingKeyDown(e, kinds.map((x) => x.id), kind, setKind)}>
+            {kinds.map((x, i) => (
               <button key={x.id} role="radio" aria-checked={kind === x.id} tabIndex={rovingTabIndex(kind === x.id, i, true)} onClick={() => setKind(x.id)}
-                className={cn('group relative overflow-hidden rounded-2xl border p-4 text-left transition', kind === x.id ? 'border-brand-400/60 bg-brand-500/10' : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]')}>
+                disabled={!!free && x.id !== 'custom'}
+                className={cn('group relative overflow-hidden rounded-2xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-45', kind === x.id ? 'border-brand-400/60 bg-brand-500/10' : 'border-white/10 bg-white/[0.02] enabled:hover:border-white/20 enabled:hover:bg-white/[0.04]')}>
                 {kind === x.id && <motion.span layoutId="kind-glow" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_0%,rgba(124,92,255,.25),transparent_60%)]" />}
                 <span className="relative flex items-start justify-between gap-2">
                   <span>
                     <span className="flex items-center gap-2 font-semibold text-white">{x.id === 'mock' ? <FileStack className="size-4 text-cyan-300" /> : x.id === 'custom' ? <Wand2 className="size-4 text-cyan-300" /> : <Layers3 className="size-4 text-cyan-300" />}{x.title}</span>
                     <span className="mt-1 block text-sm text-ink-200">{x.sub}</span>
-                    <span className="mt-2 block text-xs text-ink-400">{x.meta}</span>
+                    <span className="mt-2 block text-xs text-ink-400">{free && x.id !== 'custom' ? 'Not available on the free AI plan' : x.meta}</span>
                   </span>
                   <span className={cn('grid size-5 shrink-0 place-items-center rounded-full ring-1', kind === x.id ? 'bg-white text-ink-950 ring-white' : 'ring-white/20')}>{kind === x.id && <Check className="size-3.5" />}</span>
                 </span>
@@ -193,11 +207,11 @@ export function ExamGenerator() {
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
                 <span className="flex justify-between text-sm text-ink-200"><span>Total marks</span><span className="font-mono text-white">{totalMarks}</span></span>
-                <input type="range" min={5} max={100} step={5} value={totalMarks} onChange={(e) => setTotalMarks(Number(e.target.value))} className="mt-3 w-full accent-[#7c5cff]" />
+                <input type="range" min={5} max={free?.maxMarks ?? 100} step={5} value={totalMarks} onChange={(e) => setTotalMarks(Number(e.target.value))} className="mt-3 w-full accent-[#7c5cff]" />
               </label>
               <label className="block">
                 <span className="flex justify-between text-sm text-ink-200"><span>Number of questions</span><span className="font-mono text-white">{questionCount}</span></span>
-                <input type="range" min={1} max={20} value={questionCount} onChange={(e) => setQuestionCount(Number(e.target.value))} className="mt-3 w-full accent-[#7c5cff]" />
+                <input type="range" min={1} max={free?.maxQuestions ?? 20} value={questionCount} onChange={(e) => setQuestionCount(Number(e.target.value))} className="mt-3 w-full accent-[#7c5cff]" />
               </label>
             </div>
           </section>

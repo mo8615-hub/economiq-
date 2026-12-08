@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import type { z } from 'zod';
 
-import { aiProvider, modelFor, supportsServerFallback, type AiFeature } from './models';
+import { aiProvider, modelFor, supportsServerFallback, FREE_PLAN, type AiFeature } from './models';
 
 /** Request fields for server-side refusal fallbacks, only on models that support them. */
 export function fallbackFields(model: string) {
@@ -16,6 +16,8 @@ export function fallbackFields(model: string) {
  */
 export const fixtureMode = () => process.env.AI_FIXTURES === '1' && process.env.E2E_TEST === '1';
 export const aiConfigured = () => aiProvider() !== null || fixtureMode();
+/** Limits that apply on the free Groq plan, or null when they don't. */
+export const freePlan = () => (!fixtureMode() && aiProvider() === 'groq' ? FREE_PLAN : null);
 /** Live web search for the tutor only works with Claude. */
 export const aiWebSearchAvailable = () => aiProvider() === 'anthropic';
 
@@ -24,7 +26,12 @@ export class AiUnavailableError extends Error {
     super('AI features are not configured on this server yet (no AI key set).');
   }
 }
-export class AiOutputError extends Error {}
+export class AiOutputError extends Error {
+  /** fatal: retrying soon won't help (e.g. daily allowance used up, key rejected). */
+  constructor(message: string, readonly fatal = false) {
+    super(message);
+  }
+}
 
 let client: Anthropic | null = null;
 export function getClient() {

@@ -73,7 +73,7 @@ Be rigorous and concrete. Recompute every calculation from the extract data. Che
 1 specification: each question assesses the stated 9EC0 topics, and only allowed topics;
 2 mathematics: calculations are solvable from the information given, the mark-scheme answer is correct, units are right;
 3 data-consistency: extract figures agree with each other and with the text; tables are complete;
-4 mark-scheme: matches the question, AO marks sum to the question marks, MCQ has exactly one correct answer;
+4 mark-scheme: matches the question, AO marks sum to the question marks, MCQ has exactly one correct answer. For EVERY multiple-choice question, judge each option A, B, C and D separately as true or false; if more than one option is true, or the keyed option is not true, that is critical;
 5 command-word: wording and demand fit the command word and tariff;
 6 clarity: unambiguous, answerable in the time available;
 7 originality: not a copy of a well-known past-paper question.

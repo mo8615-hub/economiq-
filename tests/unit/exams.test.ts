@@ -58,6 +58,24 @@ describe('section validator', () => {
     expect(r.errors.join(' ')).toMatch(/calculation but has no worked answer/);
     expect(r.errors.join(' ')).toMatch(/Questions must be exactly/);
   });
+  it('relabels harmless number slips but still rejects wrong numbers', () => {
+    const cplan = customPlan({ types: ['explain', 'examine'], totalMarks: 20, questionCount: 3 });
+    const sec = cplan[0];
+    const allowedC = ['1.2.3'];
+    const ok = fixtureSection(sec.slots, allowedC);
+    ok.questions[0].number = 'Q1';
+    ok.questions[1].number = '2(b)';
+    ok.questions[2].number = '3a';
+    const r = checkSection(ok, sec.slots, allowedC);
+    expect(r.errors.join(' ')).not.toMatch(/Questions must be exactly/);
+    expect(r.section.questions.map((q) => q.number)).toEqual(sec.slots.map((s) => s.number));
+    expect(r.fixes.join(' ')).toMatch(/Relabelled question "2\(b\)"/);
+    for (const wrong of ['3', '10', '0']) {
+      const bad = fixtureSection(sec.slots, allowedC);
+      bad.questions[0].number = wrong;
+      expect(checkSection(bad, sec.slots, allowedC).errors.join(' '), wrong).toMatch(/Questions must be exactly/);
+    }
+  });
   it('rejects invented data attributed to a real body', () => {
     const sec = plan[1];
     const bad = fixtureSection(sec.slots, allowed);

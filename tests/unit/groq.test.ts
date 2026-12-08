@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { z } from 'zod';
 import { strictJsonSchema, toGroqContent, retryAfterSeconds } from '@/lib/ai/groq-schema';
 import { aiProvider, groqModelFor } from '@/lib/ai/models';
-import { groqStructured, groqStream } from '@/lib/ai/groq';
+import { groqStructured, groqStream, replyCap } from '@/lib/ai/groq';
 import { AiOutputError } from '@/lib/ai/client';
 
 const Schema = z.object({ score: z.number().int(), note: z.string().nullable(), tags: z.array(z.string()) });
@@ -74,7 +74,7 @@ describe('groqStructured', () => {
     expect(calls[0].url).toBe('https://api.groq.com/openai/v1/chat/completions');
     const b = calls[0].body as { model: string; reasoning_effort: string; max_completion_tokens: number; response_format: { json_schema: { strict: boolean } } };
     expect(b.model).toBe('openai/gpt-oss-120b');
-    expect(b.reasoning_effort).toBe('high');
+    expect(b.reasoning_effort).toBe('medium'); // free plan: fixed per feature, not the caller's 'high'
     expect(b.max_completion_tokens).toBe(900);
     expect(b.response_format.json_schema.strict).toBe(true);
   });
@@ -109,7 +109,35 @@ describe('groqStructured', () => {
 
   it('explains a long rate limit instead of hanging', async () => {
     mockFetch(new Response('', { status: 429, headers: { 'retry-after': '3600' } }));
-    await expect(call()).rejects.toThrow(/limit/);
+    await expect(call()).rejects.toThrow(/busy/);
+  });
+
+  it('marks a daily-limit refusal and a rejected key as not worth retrying soon', async () => {
+    mockFetch(new Response('{"error":{"message":"Rate limit reached on tokens per day (TPD): Limit 200000"}}', { status: 429 }));
+    await expect(call()).rejects.toMatchObject({ fatal: true, message: expect.stringMatching(/used up for now/) });
+    mockFetch(new Response('', { status: 401 }));
+    await expect(call()).rejects.toMatchObject({ fatal: true });
+  });
+
+  it('treats a reply that ran out of room as cut off, not a service error', async () => {
+    mockFetch(new Response('{"error":{"code":"json_validate_failed","message":"Failed to validate JSON"}}', { status: 400 }));
+    await expect(call()).rejects.toThrow(/cut off/);
+  });
+
+  it('caps the allowed reply so input plus reply fits the per-minute allowance', async () => {
+    mockFetch(ok('{"score":1,"note":null,"tags":[]}'));
+    await groqStructured({ feature: 'exams', schema: Schema, system: 's', content: 'x'.repeat(9000), maxTokens: 20000 });
+    const max = calls[0].body.max_completion_tokens as number;
+    expect(max).toBeLessThan(20000);
+    expect(max + 9000 / 3).toBeLessThanOrEqual(7600);
+    expect(replyCap('short', 900)).toBe(900);
+    expect(replyCap('x'.repeat(60000), 20000)).toBe(800); // never below a usable minimum
+  });
+
+  it('uses a separate model for checking', async () => {
+    mockFetch(ok('{"score":1,"note":null,"tags":[]}'));
+    await groqStructured({ feature: 'review', schema: Schema, system: 's', content: 'c' });
+    expect(calls[0].body.model).toBe('openai/gpt-oss-20b');
   });
 
   it('reports a rejected key and cut-off output', async () => {
@@ -150,5 +178,15 @@ describe('groqStream', () => {
     expect(r.value).toEqual({ inputTokens: 7, outputTokens: 2 });
     expect((calls[0].body.messages as { role: string }[])[0].role).toBe('system');
     expect(calls[0].body.stream).toBe(true);
+  });
+
+  it('switches the tutor to the smaller model when the main model is out of daily allowance', async () => {
+    const body = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Hi"}}]}\n\ndata: [DONE]\n\n')); c.close(); } });
+    mockFetch(new Response('{"error":{"message":"Rate limit reached on tokens per day (TPD)"}}', { status: 429 }), new Response(body, { status: 200 }));
+    const gen = groqStream({ feature: 'tutor', system: 's', history: [{ role: 'user', content: 'hi' }] });
+    let text = '';
+    for (let r = await gen.next(); !r.done; r = await gen.next()) text += r.value;
+    expect(text).toBe('Hi');
+    expect(calls.map((x) => x.body.model)).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
   });
 });

@@ -20,8 +20,19 @@ export function checkSection(input: GeneratedSection, slots: Slot[], allowedTopi
   const usesExtracts = slots.some((s) => s.usesExtracts);
 
   // Question set must match the blueprint exactly (same numbers, same order).
-  const got = section.questions.map((q) => q.number.trim());
   const want = slots.map((s) => s.number);
+  // Harmless label slips are corrected: "Q4", "4 " or "4(b)" where the blueprint has plain "4".
+  if (section.questions.length === want.length) {
+    section.questions.forEach((q, i) => {
+      const n = q.number.trim().replace(/^Q\.?\s*/i, '').replace(/\s+/g, '');
+      const loose = n === want[i] || (/^\d+$/.test(want[i]) && new RegExp(`^${want[i]}(?!\\d)`).test(n));
+      if (loose && q.number !== want[i]) {
+        fixes.push(`Relabelled question "${q.number}" as ${want[i]}.`);
+        q.number = want[i];
+      }
+    });
+  }
+  const got = section.questions.map((q) => q.number.trim());
   if (got.length !== want.length || got.some((n, i) => n !== want[i])) {
     errors.push(`Questions must be exactly ${want.join(', ')} in order; got ${got.join(', ') || 'none'}.`);
   }

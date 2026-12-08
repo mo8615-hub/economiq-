@@ -20,6 +20,6 @@ export type AttemptRow = {
   choices: Record<string, string>; startedAt: string; submittedAt: string | null; score: number | null; maxScore: number | null;
 };
 export type AnswerRow = { questionId: string; text: string; selectedOption: string | null; source: 'typed' | 'handwriting' | 'pdf'; updatedAt: string };
-export type AiStatus = { configured: boolean; testMode: boolean; usage: Record<'paper' | 'marking' | 'tutor' | 'ocr', { used: number; limit: number }> };
+export type AiStatus = { configured: boolean; testMode: boolean; freePlan: { maxQuestions: number; maxMarks: number } | null; usage: Record<'paper' | 'marking' | 'tutor' | 'ocr', { used: number; limit: number }> };
 
 export const KIND_LABEL: Record<string, string> = { paper1: 'Paper 1', paper2: 'Paper 2', paper3: 'Paper 3', custom: 'Custom' };

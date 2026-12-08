@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { modelFor, supportsServerFallback, webSearchToolType, DEFAULT_MODEL } from '@/lib/ai/models';
+import { modelFor, supportsServerFallback, webSearchToolType, DEFAULT_MODEL, FREE_PLAN } from '@/lib/ai/models';
 
 describe('model setting', () => {
   it('defaults to the low-cost Haiku model', () => {
@@ -23,5 +23,12 @@ describe('model setting', () => {
     expect(supportsServerFallback('claude-sonnet-5-5')).toBe(true);
     expect(webSearchToolType('claude-haiku-5-5')).toBe('web_search_20250305');
     expect(webSearchToolType('claude-opus-5-5')).toBe('web_search_20260209');
+  });
+  it('checks exam sections with the exam model unless set separately', () => {
+    expect(modelFor('review', { ECONOMIQ_MODEL_EXAMS: 'sonnet' })).toBe('claude-sonnet-5-5');
+    expect(modelFor('review', { ECONOMIQ_MODEL_EXAMS: 'sonnet', ECONOMIQ_MODEL_REVIEW: 'opus' })).toBe('claude-opus-5-5');
+  });
+  it('free plan limits match what was measured to fit', () => {
+    expect(FREE_PLAN).toEqual({ maxQuestions: 6, maxMarks: 40 });
   });
 });
