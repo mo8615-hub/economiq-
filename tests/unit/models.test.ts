@@ -29,6 +29,6 @@ describe('model setting', () => {
     expect(modelFor('review', { ECONOMIQ_MODEL_EXAMS: 'sonnet', ECONOMIQ_MODEL_REVIEW: 'opus' })).toBe('claude-opus-5-5');
   });
   it('free plan limits match what was measured to fit', () => {
-    expect(FREE_PLAN).toEqual({ maxQuestions: 3, maxMarks: 25 });
+    expect(FREE_PLAN).toEqual({ maxQuestions: 6, maxMarks: 40 });
   });
 });

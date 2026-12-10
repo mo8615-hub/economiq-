@@ -102,7 +102,7 @@ export function ExamGenerator() {
 
         {free && (
           <Notice tone="info" title="Practice questions">
-            This site uses a free AI service shared by everyone, so instead of full papers you generate sets of up to {free.maxQuestions} exam-style questions ({free.maxMarks} marks), marked by the AI. They&apos;re usually ready in under a minute. You can make {status?.usage.paper.limit ?? 2} sets a day. Full 100-mark papers will come when the site moves to the paid AI.
+            This site uses a free AI service shared by everyone, so instead of full papers you generate sets of up to {free.maxQuestions} exam-style questions ({free.maxMarks} marks), marked by the AI. They&apos;re usually ready in under a minute. You can make {status?.usage.paper.limit ?? 4} sets a day. Full 100-mark papers will come when the site moves to the paid AI.
           </Notice>
         )}
 

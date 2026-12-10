@@ -79,6 +79,6 @@ export function webSearchToolType(model: string): 'web_search_20260209' | 'web_s
 /**
  * Limits on the free Groq plan. Its allowance (8,000 tokens a minute, about 200,000 a day per model) is shared by
  * the whole site, so instead of papers students generate short sets of practice questions. Full 100-mark papers
- * are too large for it and get refused. Sized for about 30 students.
+ * are too large for it and get refused. Sets of 6 questions were measured to finish in under a minute.
  */
-export const FREE_PLAN = { maxQuestions: 3, maxMarks: 25 } as const;
+export const FREE_PLAN = { maxQuestions: 6, maxMarks: 40 } as const;

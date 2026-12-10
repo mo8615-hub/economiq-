@@ -7,7 +7,7 @@ describe('daily limits', () => {
   it('uses the lower free-AI-plan limits only when the site runs on Groq', () => {
     vi.stubEnv('ANTHROPIC_API_KEY', '');
     vi.stubEnv('GROQ_API_KEY', 'gsk_test');
-    expect([limitFor('free', 'paper'), limitFor('free', 'marking'), limitFor('free', 'tutor'), limitFor('free', 'ocr')]).toEqual([2, 2, 15, 5]);
+    expect([limitFor('free', 'paper'), limitFor('free', 'marking'), limitFor('free', 'tutor'), limitFor('free', 'ocr')]).toEqual([4, 4, 30, 10]);
     vi.stubEnv('GROQ_API_KEY', '');
     vi.stubEnv('ANTHROPIC_API_KEY', 'sk-ant-test');
     expect([limitFor('free', 'paper'), limitFor('free', 'marking'), limitFor('free', 'tutor'), limitFor('free', 'ocr')]).toEqual([5, 8, 60, 20]);
