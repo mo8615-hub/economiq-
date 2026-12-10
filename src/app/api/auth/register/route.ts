@@ -1,11 +1,10 @@
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
-import { headers } from 'next/headers';
 import { db, schema } from '@/lib/db';
 import { ApiError, handler, json } from '@/lib/api';
 import { createSession } from '@/lib/auth/session';
 import { hashPassword, passwordProblems } from '@/lib/auth/password';
-import { recordAttempt, tooManyAttempts } from '@/lib/auth/rate-limit';
+import { clientIp, recordAttempt, tooManyAttempts } from '@/lib/auth/rate-limit';
 
 const Body = z.object({
   email: z.string().trim().toLowerCase().email('Enter a valid email address.').max(254),
@@ -16,7 +15,7 @@ const Body = z.object({
 });
 
 export const POST = handler({ auth: false, mutate: true, schema: Body }, async ({ body }) => {
-  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+  const ip = await clientIp();
   if (await tooManyAttempts(`register:${ip}`, 10, 60)) throw new ApiError(429, 'Too many sign-up attempts. Please wait a while and try again.', 'rate_limited');
   await recordAttempt(`register:${ip}`);
   const problem = passwordProblems(body.password);

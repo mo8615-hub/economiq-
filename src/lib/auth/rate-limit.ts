@@ -18,8 +18,21 @@ export async function clearAttempts(rawKey: string) {
   await db.delete(schema.loginAttempts).where(eq(schema.loginAttempts.key, hashKey(rawKey)));
 }
 
-/** Best-effort client IP for rate-limit keys (first X-Forwarded-For hop, as set by the hosting proxy). */
+/**
+ * Client IP for rate-limit keys, from a header the browser cannot forge.
+ * On Vercel, x-real-ip is set by Vercel's edge from the actual connection; anything the browser sends is
+ * replaced. Elsewhere, fall back to the first X-Forwarded-For hop, which is only trustworthy if the hosting
+ * proxy overwrites it.
+ */
+export function ipFrom(h: Pick<Headers, 'get'>, onVercel = !!process.env.VERCEL) {
+  if (onVercel) {
+    const ip = h.get('x-real-ip')?.trim() || h.get('x-vercel-forwarded-for')?.split(',')[0]?.trim();
+    if (ip) return ip;
+  }
+  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
+}
+
 export async function clientIp() {
   const { headers } = await import('next/headers');
-  return (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+  return ipFrom(await headers());
 }
