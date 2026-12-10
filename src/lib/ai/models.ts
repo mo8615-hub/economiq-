@@ -82,3 +82,14 @@ export function webSearchToolType(model: string): 'web_search_20260209' | 'web_s
  * are too large for it and get refused. Sets of 6 questions were measured to finish in under a minute.
  */
 export const FREE_PLAN = { maxQuestions: 6, maxMarks: 40 } as const;
+
+/**
+ * Models to try in order on the free Groq plan. Each has its own daily allowance, so when one runs out the next
+ * takes over (a "backup"). Handwriting has no backup: only the vision model can read photos.
+ */
+export function groqModelChain(feature: AiFeature, env: Env = process.env): string[] {
+  const first = groqModelFor(feature, env);
+  if (feature === 'ocr') return [first];
+  const backups = feature === 'review' ? [GROQ_VISION_MODEL, GROQ_TEXT_MODEL] : [GROQ_REVIEW_MODEL, GROQ_VISION_MODEL];
+  return [...new Set([first, ...backups])];
+}

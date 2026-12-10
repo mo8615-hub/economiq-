@@ -98,7 +98,8 @@ async function setProgress(paperId: string, stage: string, pct: number, detail?:
   await db.update(schema.papers).set({ progress: { stage, pct: Math.round(pct), detail } }).where(eq(schema.papers.id, paperId));
 }
 
-type SectionOutcome = { section: GeneratedSection; review: Review | null; attempts: number; fixes: string[]; usage: Usage };
+/** backup: a backup AI model wrote or checked this section (the main model's daily allowance was used up). */
+type SectionOutcome = { section: GeneratedSection; review: Review | null; attempts: number; fixes: string[]; usage: Usage; backup?: boolean };
 
 async function generateSection(opts: {
   paperTitle: string;
@@ -172,7 +173,7 @@ async function generateSection(opts: {
       feedback = critical.map((i) => `- [${i.check}] ${i.number}: ${i.problem} FIX: ${i.fix}`).join('\n');
       continue;
     }
-    return { section: checked.section, review: rev.data, attempts: attempt, fixes: checked.fixes, usage };
+    return { section: checked.section, review: rev.data, attempts: attempt, fixes: checked.fixes, usage, backup: !!(gen.backup || rev.backup) };
   }
   throw new SectionRejected(`${opts.plan.title} could not be validated after ${maxAttempts} attempt${maxAttempts === 1 ? '' : 's'}. Last problem: ${lastProblem.slice(0, 400)}`, feedback ?? '');
 }
@@ -215,6 +216,7 @@ async function finalizePaper(paperId: string, cfg: PaperConfig, plan: Plan, outc
       cover: frontCover(cfg, plan, totalMarks, minutes),
       sections: plan.map((s, i) => ({ id: s.id, title: s.title, instructions: s.instructions, marks: s.marks, contextTitle: outcomes[i].section.contextTitle, extracts: outcomes[i].section.extracts })),
       generatedWith: fixtureMode() ? 'fixture' : 'ai',
+      backupAI: outcomes.some((o) => o.backup),
     };
     const validation = {
       passed: true,

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { z } from 'zod';
 import { strictJsonSchema, toGroqContent, retryAfterSeconds } from '@/lib/ai/groq-schema';
-import { aiProvider, groqModelFor } from '@/lib/ai/models';
-import { groqStructured, groqStream, replyCap } from '@/lib/ai/groq';
+import { aiProvider, groqModelFor, groqModelChain } from '@/lib/ai/models';
+import { groqStructured, groqStream, replyCap, BACKUP_TUTOR_NOTE } from '@/lib/ai/groq';
 import { AiOutputError } from '@/lib/ai/client';
 
 const Schema = z.object({ score: z.number().int(), note: z.string().nullable(), tags: z.array(z.string()) });
@@ -113,7 +113,8 @@ describe('groqStructured', () => {
   });
 
   it('marks a daily-limit refusal and a rejected key as not worth retrying soon', async () => {
-    mockFetch(new Response('{"error":{"message":"Rate limit reached on tokens per day (TPD): Limit 200000"}}', { status: 429 }));
+    const tpd = () => new Response('{"error":{"message":"Rate limit reached on tokens per day (TPD): Limit 200000"}}', { status: 429 });
+    mockFetch(tpd(), tpd(), tpd()); // main model and both backups
     await expect(call()).rejects.toMatchObject({ fatal: true, message: expect.stringMatching(/used up for now/) });
     mockFetch(new Response('', { status: 401 }));
     await expect(call()).rejects.toMatchObject({ fatal: true });
@@ -186,7 +187,59 @@ describe('groqStream', () => {
     const gen = groqStream({ feature: 'tutor', system: 's', history: [{ role: 'user', content: 'hi' }] });
     let text = '';
     for (let r = await gen.next(); !r.done; r = await gen.next()) text += r.value;
-    expect(text).toBe('Hi');
+    expect(text).toBe('Hi' + BACKUP_TUTOR_NOTE);
     expect(calls.map((x) => x.body.model)).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+  });
+
+});
+
+describe('backup models', () => {
+  const daily = () => new Response('{"error":{"message":"Rate limit reached on tokens per day (TPD)"}}', { status: 429 });
+  const call = (feature: 'marking' | 'review' | 'ocr' = 'marking') => groqStructured({ feature, schema: Schema, system: 's', content: feature === 'ocr' ? [{ type: 'text', text: 'c' }] : 'c' });
+
+  it('tries the main model, then the backups, each with its own allowance', () => {
+    expect(groqModelChain('marking', {})).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']);
+    expect(groqModelChain('review', {})).toEqual(['openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-120b']);
+    expect(groqModelChain('ocr', {})).toEqual(['qwen/qwen3.8-27b']);
+  });
+
+  it('is not used while the main model has allowance', async () => {
+    mockFetch(ok('{"score":1,"note":null,"tags":[]}'));
+    const r = await call();
+    expect(r.backup).toBe(false);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('switches to a backup when the main model is out for the day, and says so', async () => {
+    mockFetch(daily(), ok('{"score":2,"note":null,"tags":[]}'));
+    const r = await call();
+    expect(r).toMatchObject({ data: { score: 2 }, backup: true });
+    expect(calls.map((c) => c.body.model)).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+  });
+
+  it('works down the whole chain, leaving out settings a model does not take', async () => {
+    mockFetch(daily(), daily(), ok('{"score":3,"note":null,"tags":[]}'));
+    const r = await call();
+    expect(r.backup).toBe(true);
+    expect(calls[2].body.model).toBe('qwen/qwen3.8-27b');
+    expect(calls[2].body.reasoning_effort).toBeUndefined();
+  });
+
+  it('gives the daily message only when every model is out', async () => {
+    mockFetch(daily(), daily(), daily());
+    await expect(call()).rejects.toThrow(/used up for now/);
+    expect(calls).toHaveLength(3);
+  });
+
+  it('does not switch models for other errors', async () => {
+    mockFetch(new Response('', { status: 401 }));
+    await expect(call()).rejects.toThrow(/key was rejected/);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('has no backup for handwriting', async () => {
+    mockFetch(daily());
+    await expect(call('ocr')).rejects.toThrow(/used up for now/);
+    expect(calls).toHaveLength(1);
   });
 });

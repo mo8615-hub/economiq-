@@ -4,7 +4,8 @@ export type Cover = {
   brand: string; qualification: string; paperCode: string; title: string; difficulty: string; time: string; totalMarks: number;
   instructions: string[]; information: string[]; disclaimer: string; syntheticData: string;
 };
-export type PaperContent = { cover: Cover; sections: PaperSection[]; generatedWith: 'ai' | 'fixture' };
+/** backupAI: written while the main AI's daily allowance was used up, by a less accurate backup model. */
+export type PaperContent = { cover: Cover; sections: PaperSection[]; generatedWith: 'ai' | 'fixture'; backupAI?: boolean };
 export type Question = {
   id: string; number: string; questionGroup: string; section: string; sortOrder: number; type: string; commandWord: string; marks: number;
   choiceGroup: string | null; topicCodes: string[];

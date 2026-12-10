@@ -92,6 +92,11 @@ export function PaperView({ id }: { id: string }) {
     <div className="mx-auto max-w-3xl">
       <BackLink />
       <TestModeBanner show={content.generatedWith === 'fixture'} />
+      {content.backupAI && (
+        <Notice tone="warn" title="Written by the backup AI" className="mb-4">
+          Today&apos;s main AI allowance was used up, so a backup AI wrote these questions. It&apos;s less accurate: if a question or mark scheme looks wrong, trust your notes and ask your teacher.
+        </Notice>
+      )}
       {/* Front cover */}
       <section className="card relative overflow-hidden p-6 sm:p-8" aria-label="Front cover">
         <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand-500/15 blur-3xl" />

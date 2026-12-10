@@ -118,6 +118,7 @@ export async function runMarking(attemptId: string, usageId?: string) {
       const a = answers.get(q.id);
       const text = a?.text ?? '';
       let raw: MarkResult;
+      let backup = false;
       let markedBy: 'ai' | 'auto' = 'ai';
       if (q.type === 'multiple-choice') {
         raw = autoMcq(q, scheme, a?.selectedOption ?? null);
@@ -133,11 +134,12 @@ export async function runMarking(attemptId: string, usageId?: string) {
         usage.inputTokens += r.usage.inputTokens;
         usage.outputTokens += r.usage.outputTokens;
         raw = r.data;
+        backup = !!r.backup;
       }
       const n = normaliseMark(raw, { max: q.marks, aoMax: scheme.aoMarks as AO, answer: q.type === 'multiple-choice' ? (a?.selectedOption ?? '') : text });
       done++;
       await db.update(schema.attempts).set({ summary: { progress: { done, total: required.length } } }).where(eq(schema.attempts.id, attempt.id));
-      return { q, raw, n, markedBy, source: a?.source ?? 'typed' };
+      return { q, raw, n, markedBy, source: a?.source ?? 'typed', backup };
     });
 
     let score = 0;
@@ -157,7 +159,7 @@ export async function runMarking(attemptId: string, usageId?: string) {
           attemptId: attempt.id, questionId: r.q.id, awarded: r.n.awarded, maxMarks: r.q.marks, aoBreakdown: r.n.ao,
           flagged: r.n.flagged, flagReason: r.n.flagReason, confidence: r.raw.confidence, markedBy: r.markedBy,
         }).returning({ id: schema.marks.id });
-        await tx.insert(schema.feedback).values({ markId: m.id, content: { ...r.raw, awarded: r.n.awarded, aoAwarded: r.n.ao, source: r.source } });
+        await tx.insert(schema.feedback).values({ markId: m.id, content: { ...r.raw, awarded: r.n.awarded, aoAwarded: r.n.ao, source: r.source, ...(r.backup ? { backupAI: true } : {}) } });
         const lost = r.raw.lostMarks.filter((l) => l.marksLost > 0);
         for (const l of lost) {
           byCategory[l.category] = (byCategory[l.category] ?? 0) + l.marksLost;

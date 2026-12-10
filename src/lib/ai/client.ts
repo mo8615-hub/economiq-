@@ -53,7 +53,7 @@ export async function structured<S extends z.ZodType>(opts: {
   content: Anthropic.Beta.BetaContentBlockParam[] | string;
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
-}): Promise<{ data: z.infer<S>; usage: Usage }> {
+}): Promise<{ data: z.infer<S>; usage: Usage; backup?: boolean }> {
   if (aiProvider() === 'groq') {
     const { groqStructured } = await import('./groq');
     return groqStructured(opts);

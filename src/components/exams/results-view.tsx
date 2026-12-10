@@ -18,7 +18,7 @@ type Feedback = {
   awarded: number; levelReached: string | null; aoAwarded: Record<string, number>; assessment: string; strengths: string[];
   lostMarks: { issue: string; category: string; topicCode: string | null; marksLost: number }[]; improvements: string[]; improvedAnswer: string;
   examinerInsight: string; calculationCheck: { studentAnswer: string; correctAnswer: string; methodCorrect: boolean; unitsCorrect: boolean; comment: string } | null;
-  diagramCheck: string | null; confidence: 'high' | 'medium' | 'low'; needsReview: boolean; reviewReason: string | null; source?: string;
+  diagramCheck: string | null; confidence: 'high' | 'medium' | 'low'; needsReview: boolean; reviewReason: string | null; source?: string; backupAI?: boolean;
 };
 type MarkRow = { id: string; questionId: string; awarded: number; maxMarks: number; flagged: boolean; flagReason: string | null; markedBy: 'ai' | 'auto'; feedback: Feedback | null };
 type Summary = {
@@ -113,6 +113,7 @@ function Report({ data, back }: { data: Data; back: React.ReactNode }) {
   const max = attempt.maxScore ?? 1;
   const p = pct(score, max);
   const marksByQ = new Map(data.marks.map((m) => [m.questionId, m]));
+  const backupMarked = data.marks.filter((m) => m.feedback?.backupAI).length;
   const marked = data.questions.filter((q) => marksByQ.has(q.id));
   const weakest = useMemo(
     () => Object.entries(s.byTopic ?? {}).filter(([, v]) => v.max > 0).sort((a, b) => a[1].awarded / a[1].max - b[1].awarded / b[1].max).slice(0, 4),
@@ -133,6 +134,7 @@ function Report({ data, back }: { data: Data; back: React.ReactNode }) {
             <h1 className="mt-1 text-2xl font-semibold text-white sm:text-3xl">{data.paper.title}</h1>
             <p className="mt-2 text-sm text-ink-300">Indicative grade on this paper: <span className="font-semibold text-white">{roughGrade(p)}</span> <span className="text-ink-400">(rough guide only; real grade boundaries vary by series)</span></p>
             {!!s.flagged && <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-amber-400 sm:justify-start"><Flag className="size-4" />{s.flagged} answer{s.flagged > 1 ? 's' : ''} flagged for caution. See below.</p>}
+            {!!backupMarked && <p className="mt-2 flex items-start justify-center gap-1.5 text-sm text-amber-400 sm:justify-start"><Flag className="mt-0.5 size-4 shrink-0" /><span>{backupMarked} answer{backupMarked > 1 ? 's' : ''} marked by the backup AI. Double-check {backupMarked > 1 ? 'them' : 'it'}.</span></p>}
           </div>
         </div>
         <p className="relative mt-6 rounded-xl bg-white/[0.03] p-3 text-xs text-ink-400">{DISCLAIMERS.marking}</p>
@@ -222,6 +224,7 @@ function QuestionFeedback({ q, mark, answer, scheme }: { q: Question; mark: Mark
       {open && f && (
         <div className="space-y-5 border-t hairline p-4 sm:p-5">
           {mark.flagged && <Notice tone="warn" title="Treat this mark with caution">{mark.flagReason}</Notice>}
+          {mark.feedback?.backupAI && <Notice tone="warn" title="Marked by the backup AI">Today&apos;s main AI allowance was used up, so a less accurate backup AI marked this answer. Double-check the mark against the mark scheme, or ask your teacher.</Notice>}
           <Block title="Question"><Rich text={q.content.stem} /></Block>
           <Block title={`Your response${answer?.source && answer.source !== 'typed' ? ` (from ${answer.source})` : ''}`}>
             {studentText.trim() ? <div className="max-h-72 overflow-y-auto rounded-xl bg-white/[0.03] p-3 text-sm"><Rich text={studentText} /></div> : <p className="text-ink-400">No answer given.</p>}

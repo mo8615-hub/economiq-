@@ -1,6 +1,6 @@
 import 'server-only';
 import type { z } from 'zod';
-import { groqModelFor, groqSupportsReasoningEffort, GROQ_REVIEW_MODEL, type AiFeature } from './models';
+import { groqModelChain, groqSupportsReasoningEffort, type AiFeature } from './models';
 import { retryAfterSeconds, strictJsonSchema, toGroqContent, UnsupportedContentError } from './groq-schema';
 import { AiOutputError, AiUnavailableError, type Usage } from './client';
 
@@ -73,18 +73,39 @@ type Completion = {
   usage?: { prompt_tokens: number; completion_tokens: number };
 };
 
-/** Schemas Groq refused in strict mode; later calls go straight to best-effort JSON. */
-const strictRejected = new WeakSet<object>();
+/** Per model: schemas Groq refused in strict mode; later calls go straight to best-effort JSON. */
+const strictRejected = new Map<string, WeakSet<object>>();
 
-export async function groqStructured<S extends z.ZodType>(opts: {
+const isDaily = (e: unknown) => e instanceof AiOutputError && e.message === DAILY_MSG;
+
+type StructuredOpts<S extends z.ZodType> = {
   feature: AiFeature;
   schema: S;
   system: string;
   content: string | readonly unknown[];
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
-}): Promise<{ data: z.infer<S>; usage: Usage }> {
-  const model = groqModelFor(opts.feature);
+};
+
+/**
+ * One structured call. Uses the feature's main model; if that model's daily allowance is used up, moves on to
+ * the backup models. `backup` is true when a backup model produced the result, so the UI can say so.
+ */
+export async function groqStructured<S extends z.ZodType>(opts: StructuredOpts<S>): Promise<{ data: z.infer<S>; usage: Usage; backup: boolean }> {
+  const chain = groqModelChain(opts.feature);
+  for (const [i, model] of chain.entries()) {
+    try {
+      return { ...(await structuredWith(model, opts)), backup: i > 0 };
+    } catch (e) {
+      if (!isDaily(e) || i === chain.length - 1) throw e;
+    }
+  }
+  throw new AiOutputError(DAILY_MSG, true);
+}
+
+async function structuredWith<S extends z.ZodType>(model: string, opts: StructuredOpts<S>): Promise<{ data: z.infer<S>; usage: Usage }> {
+  let rejected = strictRejected.get(model);
+  if (!rejected) strictRejected.set(model, (rejected = new WeakSet()));
   let content: unknown;
   try {
     content = toGroqContent(opts.content);
@@ -100,7 +121,7 @@ export async function groqStructured<S extends z.ZodType>(opts: {
   ];
 
   for (let attempt = 0; attempt < 2; attempt++) {
-    const strict = !strictRejected.has(opts.schema);
+    const strict = !rejected.has(opts.schema);
     const body = {
       model,
       messages,
@@ -114,7 +135,7 @@ export async function groqStructured<S extends z.ZodType>(opts: {
     } catch (e) {
       // Strict mode isn't available on every model: fall back to best-effort JSON once.
       if (strict && (e as { status?: number }).status === 400 && /strict|schema/i.test((e as Error).message)) {
-        strictRejected.add(opts.schema);
+        rejected.add(opts.schema);
         attempt--;
         continue;
       }
@@ -146,6 +167,8 @@ export async function groqStructured<S extends z.ZodType>(opts: {
   throw new AiOutputError('The AI returned output in an unexpected format.');
 }
 
+export const BACKUP_TUTOR_NOTE = "\n\n*Answered by the backup AI because today's main AI allowance is used up. Double-check key facts.*";
+
 /** Streams a plain chat reply (the tutor). Yields text pieces; returns token usage at the end. */
 export async function* groqStream(opts: { feature: AiFeature; system: string; history: { role: 'user' | 'assistant'; content: string }[] }): AsyncGenerator<string, Usage> {
   const request = (model: string) => post({
@@ -156,16 +179,20 @@ export async function* groqStream(opts: { feature: AiFeature; system: string; hi
     messages: [{ role: 'system', content: opts.system }, ...opts.history],
     ...(groqSupportsReasoningEffort(model) ? { reasoning_effort: FREE_EFFORT[opts.feature] } : {}),
   });
-  const model = groqModelFor(opts.feature);
-  let res: Response;
-  try {
-    res = await request(model);
-  } catch (e) {
-    // When the main model's daily allowance is used up, the tutor carries on with the smaller model,
-    // which has its own allowance. (Exams and marking stay on the main model for accuracy.)
-    if (!(e instanceof AiOutputError && e.message === DAILY_MSG) || model === GROQ_REVIEW_MODEL) throw e;
-    res = await request(GROQ_REVIEW_MODEL);
+  // When a model's daily allowance is used up, carry on with the next one (each has its own allowance).
+  const chain = groqModelChain(opts.feature);
+  let res: Response | undefined;
+  let backup = false;
+  for (const [i, model] of chain.entries()) {
+    try {
+      res = await request(model);
+      backup = i > 0;
+      break;
+    } catch (e) {
+      if (!isDaily(e) || i === chain.length - 1) throw e;
+    }
   }
+  if (!res) throw new AiOutputError(DAILY_MSG, true);
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
   let buf = '';
@@ -179,7 +206,10 @@ export async function* groqStream(opts: { feature: AiFeature; system: string; hi
       buf = buf.slice(nl + 1);
       if (!line.startsWith('data:')) continue;
       const data = line.slice(5).trim();
-      if (data === '[DONE]') return usage;
+      if (data === '[DONE]') {
+        if (backup) yield BACKUP_TUTOR_NOTE;
+        return usage;
+      }
       let ev: { choices?: { delta?: { content?: string | null } }[]; usage?: Completion['usage']; x_groq?: { usage?: Completion['usage'] } };
       try { ev = JSON.parse(data); } catch { continue; }
       const u = ev.usage ?? ev.x_groq?.usage;
@@ -188,5 +218,6 @@ export async function* groqStream(opts: { feature: AiFeature; system: string; hi
       if (t) yield t;
     }
   }
+  if (backup) yield BACKUP_TUTOR_NOTE;
   return usage;
 }
